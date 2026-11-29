@@ -99,6 +99,7 @@
       "type": "promo-banner",
       "name": "Promotional banner",
       "settings": {
+        "image": "shopify://shop_images/metabolae-new-foto-pdp-4.webp",
         "eyebrow": "New season",
         "heading": "A fresh perspective",
         "text": "<p>Discover pieces made to bring something special to every day.</p>",
