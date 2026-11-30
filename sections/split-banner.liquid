@@ -1,0 +1,64 @@
+<section
+  class="split-banner split-banner--image-{{ section.settings.image_position }}"
+  style="--sb-bg: {{ section.settings.background_color }}; --sb-text: {{ section.settings.text_color }}; --sb-ratio: {{ section.settings.image_ratio }};"
+>
+  <div class="split-banner__media">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw', class: 'split-banner__image', loading: 'lazy' }}
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'split-banner__image split-banner__placeholder' }}
+    {% endif %}
+  </div>
+  <div class="split-banner__content">
+    {% if section.settings.eyebrow != blank %}<p class="split-banner__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+    {% if section.settings.heading != blank %}<h2 class="split-banner__heading">{{ section.settings.heading | escape }}</h2>{% endif %}
+    {% if section.settings.text != blank %}<div class="split-banner__text">{{ section.settings.text }}</div>{% endif %}
+    {% if section.settings.button_label != blank and section.settings.link != blank %}
+      <a class="split-banner__button" href="{{ section.settings.link }}">{{ section.settings.button_label | escape }}</a>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .split-banner {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--sb-bg);
+    color: var(--sb-text);
+  }
+  .split-banner__media { position: relative; aspect-ratio: var(--sb-ratio); overflow: hidden; background: #e9e5df; }
+  .split-banner__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .split-banner__content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(28px, 6vw, 88px); }
+  .split-banner__eyebrow { margin: 0 0 12px; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .split-banner__heading { margin: 0; font-size: clamp(2rem, 4.5vw, 4rem); line-height: 1.02; }
+  .split-banner__text { max-width: 34rem; margin-top: 16px; font-size: clamp(1rem, 1.4vw, 1.15rem); }
+  .split-banner__text p { margin: 0; }
+  .split-banner__button { display: inline-flex; margin-top: 24px; padding: 13px 28px; border: 1px solid currentColor; color: inherit; font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .split-banner__button:hover { background: var(--sb-text); color: var(--sb-bg); }
+  @media (min-width: 750px) {
+    .split-banner { grid-template-columns: 1fr 1fr; }
+    .split-banner__media { aspect-ratio: auto; min-height: 480px; }
+    .split-banner--image-right .split-banner__media { order: 2; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Split banner",
+  "tag": "section",
+  "class": "section-split-banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "image_position", "label": "Image position", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] },
+    { "type": "select", "id": "image_ratio", "label": "Image ratio (mobile)", "default": "4 / 3", "options": [ { "value": "1 / 1", "label": "Square" }, { "value": "4 / 3", "label": "Landscape" }, { "value": "3 / 4", "label": "Portrait" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Featured" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made to be loved" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share a story about your brand, a collection, or an offer.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore" },
+    { "type": "url", "id": "link", "label": "Button link" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f5f1ea" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#1a1a1a" }
+  ],
+  "presets": [ { "name": "Split banner" } ]
+}
+{% endschema %}
