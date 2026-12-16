@@ -658,6 +658,100 @@
         "padding": 48
       }
     },
+    "ugc_testimonials": {
+      "type": "cro-ugc",
+      "blocks": {
+        "testimonial_TWqjNQ": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "",
+            "name": "",
+            "disclosure": "",
+            "permission": false
+          }
+        },
+        "testimonial_XbyRtm": {
+          "type": "testimonial",
+          "settings": {
+            "photo": "shopify://shop_images/Gemini_Generated_Image_9q8ial9q8ial9q8i.png",
+            "quote": "",
+            "name": "",
+            "disclosure": "",
+            "permission": false
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_TWqjNQ",
+        "testimonial_XbyRtm"
+      ],
+      "settings": {
+        "eyebrow": "Customer testimonials",
+        "heading": "Real people. Real mornings.",
+        "text": "",
+        "results_note": "<p>Testimonials reflect individual experiences. Results vary. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>",
+        "show_empty": true,
+        "empty_eyebrow": "The Shrevara community",
+        "empty_heading": "Show us your morning ritual",
+        "empty_text": "<p>This space is for our customers: their kitchens, their coffee, their words. Be one of the first to be featured.</p>",
+        "step_1_title": "Take a moment",
+        "step_1_text": "Snap a photo or film a short clip of Shrevara in your day.",
+        "step_2_title": "Tell it your way",
+        "step_2_text": "No script. Say what you honestly think, good or bad.",
+        "step_3_title": "You decide",
+        "step_3_text": "We only feature you with your permission.",
+        "button_label": "Share your story",
+        "button_link": "/pages/contact",
+        "bg_color": "#241b17",
+        "text_color": "#f7f3ed",
+        "accent_color": "#c5a880",
+        "padding": 48
+      }
+    },
+    "reviews": {
+      "type": "cro-reviews",
+      "blocks": {
+        "review_F4E4GK": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "h",
+            "quote": "hh",
+            "name": "",
+            "date": "",
+            "verified": false,
+            "disclosure": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_F4E4GK"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "In their own words",
+        "text": "",
+        "verified_label": "Verified buyer",
+        "results_note": "<p>Reviews reflect individual experiences. Results vary. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>",
+        "show_empty": true,
+        "empty_heading": "We'd rather show you no reviews than fake ones",
+        "empty_text": "<p>Shrevara is new, and our first customers are just getting started. As their reviews come in, they'll appear right here.</p>",
+        "promise_1_title": "Real customers only",
+        "promise_1_text": "No paid actors, no invented names, no stock photos.",
+        "promise_2_title": "The critical ones too",
+        "promise_2_text": "We won't hide a review because it isn't five stars.",
+        "promise_3_title": "90 days to judge for yourself",
+        "promise_3_text": "Until you can read their experience, try your own, covered by our guarantee.",
+        "button_label": "Share your experience",
+        "button_link": "/pages/contact",
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "star_color": "#c98a2b",
+        "padding": 48
+      }
+    },
     "faq": {
       "type": "pure-ceylon-faq",
       "blocks": {
@@ -815,14 +909,6 @@
         "button_color": "#8a5436",
         "button_text_color": "#ffffff"
       }
-    },
-    "ugc_testimonials": {
-      "type": "cro-ugc",
-      "settings": {}
-    },
-    "reviews": {
-      "type": "cro-reviews",
-      "settings": {}
     }
   },
   "order": [
