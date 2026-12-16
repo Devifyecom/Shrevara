@@ -323,6 +323,52 @@
         "media_position": "center center"
       }
     },
+    "pure_ceylon_research_KJgWpA": {
+      "type": "pure-ceylon-research",
+      "blocks": {
+        "study_ihA7tp": {
+          "type": "study",
+          "settings": {
+            "eyebrow": "2014 · Healthy adults",
+            "title": "A closer look",
+            "title_2": "at meal response.",
+            "text": "<p>A small crossover study gave healthy adults a standardised Ceylon extract before a carbohydrate-rich meal. Results varied by measurement window.</p>",
+            "link": "",
+            "link_label": "Read the study"
+          }
+        },
+        "study_qcCdNF": {
+          "type": "study",
+          "settings": {
+            "eyebrow": "2025 · 12-week trial",
+            "title": "A longer view",
+            "title_2": "of glucose handling.",
+            "text": "<p>A randomised trial reported a difference in fasting glucose, while other measured outcomes were not significant.&nbsp;</p>",
+            "link": "",
+            "link_label": "Read the study"
+          }
+        }
+      },
+      "block_order": [
+        "study_ihA7tp",
+        "study_qcCdNF"
+      ],
+      "name": "Pure Ceylon Research",
+      "settings": {
+        "eyebrow": "Behind the ingredient",
+        "heading": "Curious?",
+        "heading_2": "So were the researchers.",
+        "text": "<p>You deserve to know why you're taking something every day. Human studies have looked at specific Ceylon preparations and how the body handles glucose.</p>",
+        "note": "",
+        "bg_color": "#f3ece6",
+        "text_color": "#2b212a",
+        "accent_color": "#af5936",
+        "load_fonts": true,
+        "max_width": 1168,
+        "padding_top": 66,
+        "padding_bottom": 66
+      }
+    },
     "ceylon_vs_cassia": {
       "type": "cro-ceylon-vs-cassia",
       "blocks": {
@@ -923,6 +969,7 @@
     "pure_ceylon_species_BRHfU8",
     "benefit_sections",
     "pure_ceylon_science_Cxe7Yx",
+    "pure_ceylon_research_KJgWpA",
     "ceylon_vs_cassia",
     "formula",
     "facts_anchor",
