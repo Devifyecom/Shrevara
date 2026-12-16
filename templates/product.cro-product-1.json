@@ -606,6 +606,80 @@
         "padding_bottom": 80
       }
     },
+    "pure_ceylon_journey_cxeqWd": {
+      "type": "pure-ceylon-journey",
+      "blocks": {
+        "step_FpDm9C": {
+          "type": "step",
+          "settings": {
+            "label": "Week 1-2: Easy Start",
+            "image_alt": "",
+            "image_ratio": "wide",
+            "bullets": "One softgel a day slips easily into your routine\nNo aftertaste, no stomach fuss\nYour body begins its daily Ceylon support\nYou start the habit that makes everything else easier"
+          }
+        },
+        "step_CwLPmb": {
+          "type": "step",
+          "settings": {
+            "label": "Week 3–4: Finding Your Rhythm",
+            "image_alt": "",
+            "image_ratio": "wide",
+            "bullets": "The daily habit starts to feel natural\nSome people notice steadier energy after meals\nSome notice fewer cravings in the evening\nConsistency gets easier"
+          }
+        },
+        "step_BiDrUF": {
+          "type": "step",
+          "settings": {
+            "label": "Week 5–6: Steady Support",
+            "image_alt": "",
+            "image_ratio": "wide",
+            "bullets": "Supports healthy glucose metabolism within the normal range*\nYou may feel more confident in your daily energy\nBenefits build with continued use"
+          }
+        },
+        "step_zVXcWn": {
+          "type": "step",
+          "settings": {
+            "label": "Week 7–8+: Long-Term Wellness",
+            "image_alt": "",
+            "image_ratio": "wide",
+            "bullets": "Ongoing metabolic and antioxidant support*\nMade for consistent, long-term daily use\nFocused on steady support, not quick fixes\nResults depend on individual health, diet and lifestyle"
+          }
+        }
+      },
+      "block_order": [
+        "step_FpDm9C",
+        "step_CwLPmb",
+        "step_BiDrUF",
+        "step_zVXcWn"
+      ],
+      "name": "Ceylon Wellness journey",
+      "settings": {
+        "show_banner": true,
+        "banner_image": "shopify://shop_images/Gemini_Generated_Image_gg8fmjgg8fmjgg8f.png",
+        "banner_alt": "Your wellness journey with Pure Ceylon",
+        "banner_text": "Pure Ceylon",
+        "subtitle": "Your Wellness",
+        "heading": "Journey with Shrevara",
+        "text": "<p>Real change comes from small daily habits. Take one softgel with a meal, pair it with balanced eating and gentle movement, and give your body time to respond.</p>",
+        "button_label": "Start My Routine",
+        "button_link": "",
+        "guarantee_text": "90-day money back guarantee",
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "brand_color": "#b87d56",
+        "label_text_color": "#f7f3ed",
+        "track_color": "#ece4d8",
+        "button_color": "#8a5436",
+        "button_hover_color": "#704229",
+        "button_text_color": "#f7f3ed",
+        "load_fonts": true,
+        "max_width": 980,
+        "step_image_radius": 8,
+        "sticky_offset": 100,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
     "facts_anchor": {
       "type": "cro-content",
       "settings": {
@@ -1039,6 +1113,7 @@
     "ceylon_vs_cassia",
     "formula",
     "pure_ceylon_real_life_LAWF39",
+    "pure_ceylon_journey_cxeqWd",
     "facts_anchor",
     "supplement_facts",
     "timeline",
