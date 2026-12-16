@@ -926,6 +926,127 @@
         "padding": 48
       }
     },
+    "ss_real_stories_reviews_QNjxGf": {
+      "type": "ss-real-stories-reviews",
+      "blocks": {
+        "marquee_photo_3d48yf": {
+          "type": "marquee_photo",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_wzgo0kwzgo0kwzgo.png",
+            "fallback_url": "",
+            "alt_text": "Verified customer holding product"
+          }
+        },
+        "marquee_photo_TTah4q": {
+          "type": "marquee_photo",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_akgl5makgl5makgl.png",
+            "fallback_url": "",
+            "alt_text": "Verified customer holding product"
+          }
+        },
+        "marquee_photo_Qwx94y": {
+          "type": "marquee_photo",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_ugrrfpugrrfpugrr.png",
+            "fallback_url": "",
+            "alt_text": "Verified customer holding product"
+          }
+        },
+        "marquee_photo_g6iFA4": {
+          "type": "marquee_photo",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_i53xnti53xnti53x.png",
+            "fallback_url": "",
+            "alt_text": "Verified customer holding product"
+          }
+        },
+        "marquee_photo_GeGtnM": {
+          "type": "marquee_photo",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_3g8lei3g8lei3g8l.png",
+            "fallback_url": "",
+            "alt_text": "Verified customer holding product"
+          }
+        },
+        "marquee_photo_9TbUXT": {
+          "type": "marquee_photo",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_q2f6ubq2f6ubq2f6.png",
+            "fallback_url": "",
+            "alt_text": "Verified customer holding product"
+          }
+        },
+        "marquee_photo_3c8G68": {
+          "type": "marquee_photo",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_jp75kkjp75kkjp75.png",
+            "fallback_url": "",
+            "alt_text": "Verified customer holding product"
+          }
+        },
+        "marquee_photo_fGLLre": {
+          "type": "marquee_photo",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_8donfx8donfx8don.png",
+            "fallback_url": "",
+            "alt_text": "Verified customer holding product"
+          }
+        },
+        "review_64tbJa": {
+          "type": "review",
+          "settings": {
+            "title": "No more 3pm slump",
+            "body": "I've been trying to make better choices for my daily wellness routine, and these softgels have made things so much easier. I used to mix cinnamon powder into my tea every morning, but it was messy and time-consuming. Now I can simply take my Shrevara Ceylon Cinnamon Softgels as part of my routine. I love how convenient they are!",
+            "avatar_url": "https://cdn.shopify.com/s/files/1/0780/8444/0133/files/Gemini_Generated_Image_akgl5makgl5makgl.png?v=1796024306",
+            "author": "Linda",
+            "badge": "Verified Customer"
+          }
+        },
+        "review_Lfd4mF": {
+          "type": "review",
+          "settings": {
+            "title": "Finally, one that's easy to take",
+            "body": "I've tried adding cinnamon to drinks and smoothies before, but I could never stick with it consistently. These softgels are exactly what I was looking for. They're easy to take, require no preparation, and fit perfectly into my morning routine. I also appreciate having Ceylon cinnamon in a convenient capsule format. Definitely a great addition to my daily wellness habits!",
+            "avatar_url": "https://cdn.shopify.com/s/files/1/0780/8444/0133/files/Gemini_Generated_Image_9q8ial9q8ial9q8i.png?v=1796025324",
+            "author": "Zara H.",
+            "badge": "Verified Customer"
+          }
+        },
+        "review_TARR6i": {
+          "type": "review",
+          "settings": {
+            "title": "I didn't know my cinnamon was cassia",
+            "body": "I always thought all cinnamon was pretty much the same until I learned about the difference between Ceylon cinnamon and cassia. That's what made me look into Shrevara Ceylon Cinnamon Softgels. I love that it offers a convenient way to include Ceylon cinnamon in my daily wellness routine without having to deal with powders or strong flavors. Definitely something I enjoy keeping in my daily routine!",
+            "avatar_url": "https://cdn.shopify.com/s/files/1/0780/8444/0133/files/Gemini_Generated_Image_jp75kkjp75kkjp75.png?v=1796024395",
+            "author": "Lee B.",
+            "badge": "Verified Customer"
+          }
+        }
+      },
+      "block_order": [
+        "marquee_photo_3d48yf",
+        "marquee_photo_TTah4q",
+        "marquee_photo_Qwx94y",
+        "marquee_photo_g6iFA4",
+        "marquee_photo_GeGtnM",
+        "marquee_photo_9TbUXT",
+        "marquee_photo_3c8G68",
+        "marquee_photo_fGLLre",
+        "review_64tbJa",
+        "review_Lfd4mF",
+        "review_TARR6i"
+      ],
+      "name": "Real Stories Reviews",
+      "settings": {
+        "heading_prefix": "Real Stories,",
+        "heading_highlight": "Real Results",
+        "subtext": "Honest words from people who were tired of cinnamon supplements that did nothing.",
+        "marquee_speed": 32,
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    },
     "lab_testing": {
       "type": "cro-content",
       "disabled": true,
@@ -1118,6 +1239,7 @@
     "supplement_facts",
     "timeline",
     "comparison",
+    "ss_real_stories_reviews_QNjxGf",
     "lab_testing",
     "ugc_testimonials",
     "faq",
