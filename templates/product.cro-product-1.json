@@ -621,6 +621,7 @@
         "step_2",
         "step_3"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "A habit first. Then give it time.",
