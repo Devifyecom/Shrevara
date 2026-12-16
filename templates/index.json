@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -7,6 +16,7 @@
         "image": "shopify://shop_images/Gemini_Generated_Image_6rz1yp6rz1yp6rz1.png",
         "rating_text": "",
         "heading": "The cinnamon in your pantry probably isn't true cinnamon.",
+        "heading_tag": "h1",
         "text": "<p>Most US cinnamon is cassia, which is much higher in a compound called coumarin. Shrevara is true Ceylon from Sri Lanka, 7,200 mg worth in one small daily softgel, to support a healthy metabolism.*</p>",
         "guarantee_text": "90-day money-back guarantee",
         "button_label": "Try Shrevara for 90 days",
@@ -18,8 +28,6 @@
         "badge_link_label": "",
         "badge_link_label_mobile": "",
         "badge_link": "",
-        "avatar_1": "",
-        "avatar_2": "",
         "bg_color": "#f7f3ed",
         "text_color": "#241b17",
         "cta_color": "#8a5436",
@@ -29,18 +37,11 @@
         "load_fonts": false,
         "max_width": 1254,
         "padding_top": 12,
-        "padding_bottom": 20,
-        "heading_tag": "h1"
+        "padding_bottom": 20
       }
     },
     "trust_strip": {
       "type": "cro-benefits-grid",
-      "settings": {
-        "heading": "",
-        "layout": "strip",
-        "bg_color": "#FFFFFF",
-        "padding": 16
-      },
       "blocks": {
         "item_1": {
           "type": "item",
@@ -80,30 +81,41 @@
         "item_2",
         "item_3",
         "item_4"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "layout": "strip",
+        "button_label": "",
+        "button_link": "",
+        "small_print": "",
+        "bg_color": "#ffffff",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "",
+        "padding": 16
+      }
     },
     "story": {
       "type": "cro-content",
       "settings": {
+        "eyebrow": "",
         "heading": "You tried to do the healthy thing.",
         "text": "<p>You bought the cinnamon. You stirred it into your coffee. It clumped, it floated, it tasted like a dare. After two weeks the jar went back in the cupboard.</p><p>And there’s a part nobody mentioned. That jar was probably cassia. It’s fine on apple pie. It’s not what you want a lot of, every single day.</p><p>So we made the easy version. True Ceylon cinnamon, concentrated, in one smooth softgel you take with a meal. No spoon. No powder. No guessing which cinnamon you got.</p>",
+        "image_alt": "",
         "button_label": "See how it works",
         "button_link": "#how-it-works",
-        "bg_color": "#F7F3ED"
+        "small_print": "",
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "",
+        "padding": 48
       }
     },
     "ceylon_vs_cassia": {
       "type": "cro-ceylon-vs-cassia",
-      "settings": {
-        "eyebrow": "Same name. Different tree.",
-        "heading": "Is your cinnamon Ceylon or cassia?",
-        "col_1": "Ceylon",
-        "col_2": "Cassia",
-        "callout_title": "Try the 10-second test",
-        "callout_text": "<p>Go grab a cinnamon stick from your kitchen. Press it between your fingers. If it flakes into thin layers, it’s likely Ceylon. If it feels like a piece of wood, it’s likely cassia.</p>",
-        "small_print": "<p>Coumarin figures: <a href=\"https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/faq-on-coumarin-in-cinnamon-and-other-foods/\" target=\"_blank\" rel=\"noopener\">German Federal Institute for Risk Assessment (BfR)</a>. They describe cinnamon bark in general and are not a test result for this product.</p>",
-        "bg_color": "#FFFFFF"
-      },
       "blocks": {
         "row_1": {
           "type": "row",
@@ -161,14 +173,27 @@
         "row_4",
         "row_5",
         "row_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Same name. Different tree.",
+        "heading": "Is your cinnamon Ceylon or cassia?",
+        "text": "",
+        "col_1": "Ceylon",
+        "col_2": "Cassia",
+        "callout_title": "Try the 10-second test",
+        "callout_text": "<p>Go grab a cinnamon stick from your kitchen. Press it between your fingers. If it flakes into thin layers, it’s likely Ceylon. If it feels like a piece of wood, it’s likely cassia.</p>",
+        "button_label": "",
+        "button_link": "",
+        "small_print": "<p>Coumarin figures: <a href=\"https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/faq-on-coumarin-in-cinnamon-and-other-foods/\" target=\"_blank\" rel=\"noopener\">German Federal Institute for Risk Assessment (BfR)</a>. They describe cinnamon bark in general and are not a test result for this product.</p>",
+        "bg_color": "#ffffff",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "",
+        "padding": 48
+      }
     },
     "benefits": {
       "type": "cro-benefits-grid",
-      "settings": {
-        "heading": "Small softgel. A lot going for it.",
-        "bg_color": "#F7F3ED"
-      },
       "blocks": {
         "item_1": {
           "type": "item",
@@ -226,15 +251,24 @@
         "item_4",
         "item_5",
         "item_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Small softgel. A lot going for it.",
+        "text": "",
+        "layout": "cards",
+        "button_label": "",
+        "button_link": "",
+        "small_print": "",
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "",
+        "padding": 48
+      }
     },
     "ritual": {
       "type": "cro-timeline",
-      "settings": {
-        "heading": "The easiest healthy thing you’ll do today.",
-        "bg_color": "#FFFFFF",
-        "anchor": "how-it-works"
-      },
       "blocks": {
         "step_1": {
           "type": "step",
@@ -265,7 +299,20 @@
         "step_1",
         "step_2",
         "step_3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "The easiest healthy thing you’ll do today.",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "small_print": "",
+        "bg_color": "#ffffff",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "how-it-works",
+        "padding": 48
+      }
     },
     "origin": {
       "type": "cro-content",
@@ -273,18 +320,34 @@
         "eyebrow": "From Sri Lanka",
         "heading": "You should know what you’re swallowing.",
         "text": "<p>We concentrate Ceylon cinnamon bark 12 to 1. So 600 mg of extract comes from 7,200 mg of Ceylon cinnamon. Then we blend it with coconut MCT oil and seal it in a softgel.</p><p>That’s it. Extract, MCT oil, and a shell made of gelatin, glycerin and water.</p>",
+        "image_alt": "",
         "button_label": "See the full label",
         "button_link": "/products/ceylon-cinnamon-softgels#supplement-facts",
-        "bg_color": "#F7F3ED"
+        "small_print": "",
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "",
+        "padding": 48
       }
     },
     "offer": {
       "type": "cro-offer",
       "settings": {
+        "eyebrow": "",
         "heading": "Start with 90 days on us if it’s not for you.",
+        "text": "",
         "product": "ceylon-cinnamon-softgels",
-        "bg_color": "#FFFFFF",
-        "anchor": "shop"
+        "from_label": "From",
+        "note": "90-day money-back guarantee",
+        "cta_label": "Choose your supply",
+        "button_label": "",
+        "button_link": "",
+        "bg_color": "#ffffff",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "shop",
+        "padding": 48
       }
     },
     "reviews_interim": {
@@ -293,19 +356,19 @@
         "eyebrow": "In their words",
         "heading": "New here? Be one of the first to tell us.",
         "text": "<p>Shrevara is young. We won’t show you reviews we don’t have. Try it for 90 days and tell us what you honestly think.</p>",
-        "bg_color": "#F7F3ED"
+        "image_alt": "",
+        "button_label": "",
+        "button_link": "",
+        "small_print": "",
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "",
+        "padding": 48
       }
     },
     "comparison": {
       "type": "cro-comparison",
-      "settings": {
-        "heading": "What to check before you buy any cinnamon supplement",
-        "col_1": "Shrevara",
-        "col_2": "Many others",
-        "button_label": "Choose your supply",
-        "button_link": "/products/ceylon-cinnamon-softgels",
-        "bg_color": "#FFFFFF"
-      },
       "blocks": {
         "row_1": {
           "type": "row",
@@ -354,32 +417,45 @@
         "row_3",
         "row_4",
         "row_5"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "What to check before you buy any cinnamon supplement",
+        "text": "",
+        "col_1": "Shrevara",
+        "col_2": "Many others",
+        "callout_title": "",
+        "callout_text": "",
+        "button_label": "Choose your supply",
+        "button_link": "/products/ceylon-cinnamon-softgels",
+        "small_print": "",
+        "bg_color": "#ffffff",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "",
+        "padding": 48
+      }
     },
     "guarantee": {
       "type": "cro-guarantee",
       "settings": {
+        "eyebrow": "",
         "heading": "90 days to make up your mind.",
         "text": "<p>Take it every day. See how it fits. If it isn’t for you, email us within 90 days and we’ll refund you. No forms to hunt down. No speech about why you should stay.</p>",
-        "bg_color": "#F7F3ED",
-        "anchor": "guarantee"
+        "days": "90",
+        "days_label": "days",
+        "button_label": "",
+        "button_link": "",
+        "small_print": "",
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "guarantee",
+        "padding": 48
       }
     },
     "faq": {
       "type": "pure-ceylon-faq",
-      "settings": {
-        "heading": "Fair questions",
-        "text": "<p>Straight answers, including the ones that might talk you out of it.</p>",
-        "open_first": false,
-        "one_at_a_time": false,
-        "bg_color": "#ffffff",
-        "text_color": "#241b17",
-        "icon_color": "#8a5436",
-        "load_fonts": false,
-        "max_width": 1200,
-        "padding_top": 36,
-        "padding_bottom": 36
-      },
       "blocks": {
         "q_1": {
           "type": "question",
@@ -463,22 +539,46 @@
         "q_8",
         "q_9",
         "q_10"
-      ]
+      ],
+      "settings": {
+        "heading": "Fair questions",
+        "text": "<p>Straight answers, including the ones that might talk you out of it.</p>",
+        "open_first": false,
+        "one_at_a_time": false,
+        "bg_color": "#ffffff",
+        "text_color": "#241b17",
+        "icon_color": "#8a5436",
+        "load_fonts": false,
+        "max_width": 1200,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     },
     "final_cta": {
       "type": "cro-content",
       "settings": {
+        "eyebrow": "",
         "heading": "Same morning. Better cinnamon.",
         "text": "<p>One softgel. True Ceylon. 90 days to decide.</p>",
+        "image_alt": "",
         "button_label": "Try Shrevara risk-free",
         "button_link": "/products/ceylon-cinnamon-softgels",
         "small_print": "<p>90-day money-back guarantee · Secure checkout</p>",
-        "bg_color": "#F7F3ED"
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "",
+        "padding": 48
       }
     },
     "disclaimer": {
       "type": "cro-disclaimer",
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "text": "<p>*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>",
+        "bg_color": "#f7f3ed",
+        "text_color": "#4f433c"
+      }
     }
   },
   "order": [
