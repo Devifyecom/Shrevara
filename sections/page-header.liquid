@@ -427,7 +427,7 @@
         </a>
       {%- endif -%}
 
-      {%- if request.page_type == 'index' -%}
+      {%- if request.page_type == 'index' and section.settings.logo_h1_on_home -%}
         <h1 itemscope itemtype="http://schema.org/Organization" class="wt-header__logo">
       {% else %}
         <div itemscope itemtype="http://schema.org/Organization" class="wt-header__logo">
@@ -491,7 +491,7 @@
         {%- endif -%}
       </a>
 
-      {%- if request.page_type == 'index' -%}
+      {%- if request.page_type == 'index' and section.settings.logo_h1_on_home -%}
         </h1>
       {% else %}
         </div>
@@ -742,6 +742,13 @@
     {
       "type": "header",
       "content": "t:settings_schema.layout.settings.header_logo.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_h1_on_home",
+      "label": "Use the logo as the H1 on the home page",
+      "info": "Turn off if a section on the home page already has the H1.",
+      "default": true
     },
     {
       "type": "image_picker",

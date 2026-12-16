@@ -1,0 +1,144 @@
+{%- assign s = section.settings -%}{%- assign sid = section.id -%}
+{%- style -%}
+  #cro-{{ sid }} { background: {{ s.bg_color }}; color: {{ s.text_color }}; padding: {{ s.padding | times: 0.75 | round }}px 20px; scroll-margin-top: 90px; }
+  #cro-{{ sid }} * { box-sizing: border-box; }
+  #cro-{{ sid }} .cro-wrap { max-width: 1100px; margin: 0 auto; }
+  #cro-{{ sid }} .cro-head { text-align: center; max-width: 680px; margin: 0 auto 28px; }
+  #cro-{{ sid }} .cro-eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: {{ s.accent_color }}; }
+  #cro-{{ sid }} .cro-h { margin: 0; font-size: 26px; line-height: 1.25; color: inherit; text-wrap: balance; }
+  #cro-{{ sid }} .cro-intro { margin-top: 12px; font-size: 16px; line-height: 1.65; }
+  #cro-{{ sid }} .cro-intro p { margin: 0 0 12px; }
+  #cro-{{ sid }} .cro-intro p:last-child { margin-bottom: 0; }
+  #cro-{{ sid }} .cro-btn-wrap { margin-top: 26px; text-align: center; }
+  #cro-{{ sid }} .cro-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; width: 100%; max-width: 360px; padding: 12px 28px; border-radius: 30px; background: {{ s.accent_color }}; color: #fff; font-weight: 600; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; transition: filter .2s; }
+  #cro-{{ sid }} .cro-btn:hover { filter: brightness(.88); color: #fff; }
+  #cro-{{ sid }} .cro-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  #cro-{{ sid }} .cro-small { margin: 14px auto 0; max-width: 680px; font-size: 12.5px; line-height: 1.55; text-align: center; opacity: .88; }
+  @media (min-width: 750px) {
+    #cro-{{ sid }} { padding: {{ s.padding }}px 32px; }
+    #cro-{{ sid }} .cro-h { font-size: 34px; }
+  }
+
+  #cro-{{ sid }} .cro-head { margin-bottom: 0; max-width: 640px; }
+  #cro-{{ sid }} .cro-img { max-width: 680px; margin: 24px auto 0; }
+  #cro-{{ sid }} .cro-img img { display: block; width: 100%; height: auto; border-radius: 16px; }
+{%- endstyle -%}
+<div id="cro-{{ sid }}"><div class="cro-wrap"{% if s.anchor != blank %} id="{{ s.anchor | remove: '#' | handleize }}"{% endif %}>
+  {%- if s.heading != blank or s.eyebrow != blank or s.text != blank -%}
+    <div class="cro-head">
+      {%- if s.eyebrow != blank -%}<p class="cro-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="cro-h">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="cro-intro">{{ s.text }}</div>{%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if s.image != blank -%}
+    <div class="cro-img">{{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 750, 1100, 1400', sizes: '(min-width: 750px) 680px, 100vw', alt: s.image_alt }}</div>
+  {%- endif -%}
+  {%- if s.button_label != blank -%}
+    <div class="cro-btn-wrap"><a class="cro-btn" href="{{ s.button_link | default: '#' | escape }}">{{ s.button_label | escape }}</a></div>
+  {%- endif -%}
+  {%- if s.small_print != blank -%}<div class="cro-small">{{ s.small_print }}</div>{%- endif -%}
+</div></div>
+
+{% schema %}
+{
+  "name": "CRO Text + CTA",
+  "tag": "section",
+  "class": "cro-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "CRO Text + CTA"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Label"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Link",
+      "info": "A URL or an anchor such as #how-it-works"
+    },
+    {
+      "type": "richtext",
+      "id": "small_print",
+      "label": "Small print"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F7F3ED"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#241B17"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#8A5436"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID (optional)",
+      "info": "Lets buttons link to this section, e.g. #how-it-works"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Vertical padding",
+      "default": 48,
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CRO Text + CTA"
+    }
+  ]
+}
+{% endschema %}

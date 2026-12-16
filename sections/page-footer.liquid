@@ -285,7 +285,7 @@
 
   {% if section.settings['big-logo'] != null %}
     <div class="wt-footer__big-logo">
-      {% assign big_logo = section.settings['big-logo'] | get_image %}
+      {% assign big_logo = section.settings['big-logo'] %}
       {% assign alt_text = big_logo.alt | escape | default: "" %}
       {{
         section.settings['big-logo']

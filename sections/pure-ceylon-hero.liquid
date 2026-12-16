@@ -55,7 +55,7 @@
   #pch-{{ sid }} .pch-rating-text strong { font-weight: 700; }
 
   /* Headline */
-  #pch-{{ sid }} h2.pch-title {
+  #pch-{{ sid }} .pch-title {
     margin: 15px 0; font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
     font-weight: 700; font-size: 36px; line-height: 1.2; letter-spacing: 0; text-transform: none;
     color: var(--pch-text); text-align: left; word-break: break-word;
@@ -110,7 +110,7 @@
   #pch-{{ sid }} .pch-guarantee svg { width: 18px; height: 18px; flex: 0 0 18px; }
 
   @media (max-width: 1024px) and (min-width: 750px) {
-    #pch-{{ sid }} h2.pch-title { font-size: 32px; }
+    #pch-{{ sid }} .pch-title { font-size: 32px; }
     #pch-{{ sid }} .pch-body { font-size: 14px; }
     #pch-{{ sid }} .pch-rating-text { font-size: 13px; }
     #pch-{{ sid }} .pch-btn { font-size: 16px; line-height: 1.8; }
@@ -121,7 +121,7 @@
     #pch-{{ sid }} .pch-grid { grid-template-columns: minmax(0, 12fr); }
     #pch-{{ sid }} .pch-rating-text { font-size: 13px; }
     #pch-{{ sid }} .pch-stars svg { width: 17px; height: 17px; }
-    #pch-{{ sid }} h2.pch-title { font-size: 22px; }
+    #pch-{{ sid }} .pch-title { font-size: 22px; }
     #pch-{{ sid }} .pch-body { font-size: 13px; line-height: 1.8; }
     #pch-{{ sid }} .pch-badge { margin-bottom: 0; }
     #pch-{{ sid }} .pch-badge-head { font-size: 18px; }
@@ -157,7 +157,7 @@
         </div>
       {%- endif -%}
 
-      {%- if s.heading != blank -%}<h2 class="pch-title">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.heading != blank -%}<{{ s.heading_tag | default: 'h2' }} class="pch-title">{{ s.heading | escape }}</{{ s.heading_tag | default: 'h2' }}>{%- endif -%}
       {%- if s.text != blank -%}<div class="pch-body">{{ s.text }}</div>{%- endif -%}
 
       {%- if s.button_label != blank -%}
@@ -218,6 +218,7 @@
     { "type": "image_picker", "id": "image", "label": "Image", "info": "Landscape, 1672 x 941 px like the reference." },
     { "type": "inline_richtext", "id": "rating_text", "label": "Rating text", "info": "Use only a rating and count your real reviews support.", "default": "<strong>Rated 4.8 / 5</strong> | Loved By Home Cooks & Tea Drinkers" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Not All Cinnamon Is True Cinnamon. Taste The Ceylon Difference." },
+    { "type": "select", "id": "heading_tag", "label": "Heading level", "info": "Use H1 when this is the first section on the home page.", "options": [{ "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }], "default": "h2" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>No cassia blends, no fillers, no harsh bite. Just hand-rolled Ceylon quills from Sri Lanka, ground into a sweet, delicate spice for your coffee, oats and baking.</p>" },
     { "type": "text", "id": "guarantee_text", "label": "Guarantee line", "default": "90-day money-back guarantee" },
 

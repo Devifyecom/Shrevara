@@ -1,0 +1,7 @@
+extends: theme-check:recommended
+ignore:
+  - _backup/**
+  - cro-work/**
+# The purchased theme ships ~29,000 locale strings with no English counterpart.
+MatchingTranslations:
+  enabled: false

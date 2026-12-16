@@ -52,7 +52,7 @@
   {% assign width_line = 'wt-section__wrapper' %}
 {% endif %}
 
-<script src="{{ 'products-slider.js' | asset_url }}"></script>
+<script src="{{ 'products-slider.js' | asset_url }}" defer="defer"></script>
 <script type="module" src="{{ 'slider.js' | asset_url }}" defer="defer"></script>
 
 <div class="wt-products-slider__section-wrapper" id="{{ section.id }}" data-section-id="{{ section.id }}">

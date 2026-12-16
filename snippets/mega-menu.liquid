@@ -117,7 +117,7 @@
                               {% else %}
                                 {% assign alt_text = mega_block.settings[text_key] %}
                               {% endif %}
-                            <img
+                            <img width="400" height="400"
                               class="mega-menu__gallery__img"
                               srcset="
                                 {% if mega_block.settings[key].width >= 400 %}{{ mega_block.settings[key] | image_url: width: 400 }} 400w, {% endif %}

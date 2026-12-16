@@ -1,0 +1,28 @@
+{%- assign micro = block.settings.microcopy | newline_to_br | split: '<br />' -%}
+{%- assign badges = block.settings.badges | newline_to_br | split: '<br />' -%}
+<div class="cro-bb-trust" {{ block.shopify_attributes }}>
+  {%- if block.settings.microcopy != blank -%}
+    <ul class="cro-bb-micro">
+      {%- for item in micro -%}{%- assign line = item | strip -%}{%- if line != blank -%}
+        <li>{% render 'cro-icon', icon: 'check' %}<span>{{ line | escape }}</span></li>
+      {%- endif -%}{%- endfor -%}
+    </ul>
+  {%- endif -%}
+  {%- if block.settings.badges != blank -%}
+    <ul class="cro-bb-badges">
+      {%- for item in badges -%}{%- assign line = item | strip -%}{%- if line != blank -%}
+        <li>{{ line | escape }}</li>
+      {%- endif -%}{%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+<style>
+  .cro-bb-trust { margin: 12px 0 18px; }
+  .cro-bb-trust ul { list-style: none; margin: 0 !important; padding: 0 !important; }
+  .cro-bb-trust li { margin: 0 !important; }
+  .cro-bb-micro { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+  .cro-bb-micro li { display: flex; gap: 5px; align-items: center; font-size: 12.5px; }
+  .cro-bb-micro svg { width: 16px; height: 16px; color: #8A5436; }
+  .cro-bb-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px !important; }
+  .cro-bb-badges li { padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.3; background: #F7F3ED; color: #241B17; border-radius: 12px; }
+</style>

@@ -1,0 +1,45 @@
+{%- comment -%} Variant-based bundle selector. Each card links to ?variant=ID, so price and form are rendered by Shopify. {%- endcomment -%}
+{%- if product.variants.size > 1 -%}
+  {%- assign days = block.settings.days | split: ',' -%}
+  {%- assign current = product.selected_or_first_available_variant -%}
+  {%- assign base = product.variants.first -%}
+  {%- assign base_days = days[0] | plus: 0 -%}
+  <div class="cro-bb-bundle" {{ block.shopify_attributes }}>
+    {%- if block.settings.label != blank -%}<p class="cro-bb-bundle-label">{{ block.settings.label | escape }}</p>{%- endif -%}
+    {%- for variant in product.variants -%}
+      {%- assign d = days[forloop.index0] | plus: 0 -%}
+      {%- assign tag = '' -%}
+      {%- if forloop.index == block.settings.popular_position -%}{%- assign tag = block.settings.popular_label -%}
+      {%- elsif forloop.index == block.settings.value_position -%}{%- assign tag = block.settings.value_label -%}{%- endif -%}
+      <a class="cro-bb-option{% if variant.id == current.id %} is-selected{% endif %}{% if forloop.index == block.settings.popular_position %} is-popular{% endif %}"
+         href="{{ product.url }}?variant={{ variant.id }}"{% if variant.id == current.id %} aria-current="true"{% endif %}>
+        {%- if tag != blank -%}<span class="cro-bb-tag">{{ tag | escape }}</span>{%- endif -%}
+        <span class="cro-bb-name">{{ variant.title | escape }}{% unless variant.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}</span>
+        <span class="cro-bb-price">
+          <strong>{{ variant.price | money }}</strong>
+          {%- if d > 0 -%}
+            {%- assign per_day = variant.price | divided_by: d | round -%}
+            <span>{{ per_day | money }}{{ block.settings.per_day_suffix | escape }}</span>
+            {%- if base_days > 0 and forloop.index > 1 -%}
+              {%- assign full = base.price | times: d | divided_by: base_days | round -%}
+              {%- assign saving = full | minus: variant.price -%}
+              {%- if saving > 0 -%}<span class="cro-bb-save">{{ block.settings.save_label | escape }} {{ saving | money }}</span>{%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+        </span>
+      </a>
+    {%- endfor -%}
+  </div>
+  <style>
+    .cro-bb-bundle { display: grid; gap: 14px; margin: 16px 0; }
+    .cro-bb-bundle-label { margin: 0 !important; font-weight: 600; }
+    .cro-bb-option { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 64px; padding: 14px; background: #fff; color: #241B17 !important; border: 1.5px solid #E5DBCF; border-radius: 14px; text-decoration: none !important; }
+    .cro-bb-option.is-popular { border-color: #B87D56; }
+    .cro-bb-option.is-selected { border-color: #8A5436; box-shadow: 0 0 0 1px #8A5436; background: #F7F3ED; }
+    .cro-bb-tag { position: absolute; top: -9px; right: 14px; padding: 2px 10px; border-radius: 20px; background: #8A5436; color: #fff; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .cro-bb-name { font-weight: 600; font-size: 15px; }
+    .cro-bb-price { display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; line-height: 1.35; }
+    .cro-bb-price strong { font-size: 16px; }
+    .cro-bb-save { color: #704229; font-weight: 600; }
+  </style>
+{%- endif -%}

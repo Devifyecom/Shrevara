@@ -1001,6 +1001,12 @@
           {%- case block.type -%}
             {%- when '@app' -%}
               {% render block %}
+            {%- when 'cro_bullets' -%}
+              {% render 'cro-buybox-bullets', block: block %}
+            {%- when 'cro_trust' -%}
+              {% render 'cro-buybox-trust', block: block %}
+            {%- when 'cro_bundle' -%}
+              {% render 'cro-buybox-bundle', block: block, product: product %}
             {%- when 'custom_liquid' -%}
               {{ block.settings.custom_liquid }}
             {%- when 'title' -%}
@@ -3021,6 +3027,101 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "cro_bullets",
+      "name": "CRO benefit bullets",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "Bullets (one per line)",
+          "default": "First benefit\nSecond benefit"
+        }
+      ]
+    },
+    {
+      "type": "cro_trust",
+      "name": "CRO trust row",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "microcopy",
+          "label": "Micro-copy under the button (one per line)",
+          "default": "90-day money-back guarantee\nSecure checkout"
+        },
+        {
+          "type": "textarea",
+          "id": "badges",
+          "label": "Badges (one per line)"
+        }
+      ]
+    },
+    {
+      "type": "cro_bundle",
+      "name": "CRO bundle selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "One card per product variant. Only for bundles that are set up as variants; do not use together with a bundle app."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Heading",
+          "default": "Choose your supply"
+        },
+        {
+          "type": "text",
+          "id": "days",
+          "label": "Days of supply per variant",
+          "default": "30,90,150",
+          "info": "Comma separated, in variant order. Used for price per day and savings."
+        },
+        {
+          "type": "text",
+          "id": "per_day_suffix",
+          "label": "Per-day suffix",
+          "default": "/day"
+        },
+        {
+          "type": "text",
+          "id": "save_label",
+          "label": "Savings label",
+          "default": "Save"
+        },
+        {
+          "type": "range",
+          "id": "popular_position",
+          "label": "Highlighted variant",
+          "default": 2,
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        {
+          "type": "text",
+          "id": "popular_label",
+          "label": "Highlight tag",
+          "default": "Recommended"
+        },
+        {
+          "type": "range",
+          "id": "value_position",
+          "label": "Second tagged variant",
+          "default": 3,
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        {
+          "type": "text",
+          "id": "value_label",
+          "label": "Second tag",
+          "default": "Best Value"
+        }
+      ]
     },
     {
       "type": "specification",
