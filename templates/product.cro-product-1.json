@@ -540,6 +540,72 @@
         "routine_padding": 30
       }
     },
+    "pure_ceylon_real_life_LAWF39": {
+      "type": "pure-ceylon-real-life",
+      "blocks": {
+        "story_gLcKht": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/cinnamon1014-human-selfie-1-final.jpg",
+            "image_alt": "Woman holding the Pure Ceylon pouch in her kitchen",
+            "title": "Know exactly what you're taking.",
+            "text": "<p>One named Ceylon species. Three simple ingredients. Nothing hidden, nothing you need to Google.</p>"
+          }
+        },
+        "story_4eHTEh": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/cinnamon1014-human-selfie-2-final.jpg",
+            "image_alt": "Woman showing one amber softgel at home",
+            "title": "Simple enough to keep going.",
+            "text": "<p>One softgel with a meal you already eat. No powder to measure, no drink to mix, no extra time to find.</p>"
+          }
+        },
+        "quote_HHxfVe": {
+          "type": "quote",
+          "settings": {
+            "quote": "I have the worst sugar cravings in the evening after dinner",
+            "author": "semmule · r/Granding",
+            "link": ""
+          }
+        },
+        "quote_yPmg4p": {
+          "type": "quote",
+          "settings": {
+            "quote": "Is there a particular brand you recommend? Also, is Ceylon cinnamon the same as regular cinnamon supplements?",
+            "author": "Daynel_Milnd · r/PMS",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "story_gLcKht",
+        "story_4eHTEh",
+        "quote_HHxfVe",
+        "quote_yPmg4p"
+      ],
+      "name": "Pure Ceylon Real life",
+      "settings": {
+        "eyebrow": "Small steps belong in real life",
+        "heading": "No guesswork.",
+        "heading_accent": "Just one good habit.",
+        "intro": "<p>A label you can read in five seconds. A daily step you'll actually remember. Support that fits your life, right where you are.*</p>",
+        "show_voices": true,
+        "voices_eyebrow": "From the wider cinnamon conversation",
+        "voices_heading": "You’re not the only one asking.",
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "accent_color": "#b87d56",
+        "eyebrow_color": "#8a5436",
+        "quote_rule_color": "#c5a880",
+        "load_fonts": true,
+        "max_width": 1168,
+        "stories_width": 920,
+        "radius": 6,
+        "padding_top": 46,
+        "padding_bottom": 80
+      }
+    },
     "facts_anchor": {
       "type": "cro-content",
       "settings": {
@@ -972,6 +1038,7 @@
     "pure_ceylon_research_KJgWpA",
     "ceylon_vs_cassia",
     "formula",
+    "pure_ceylon_real_life_LAWF39",
     "facts_anchor",
     "supplement_facts",
     "timeline",
