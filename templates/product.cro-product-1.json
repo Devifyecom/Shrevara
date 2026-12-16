@@ -176,6 +176,73 @@
         "margin-bottom": 36
       }
     },
+    "pure_ceylon_science_Cxe7Yx": {
+      "type": "pure-ceylon-science",
+      "blocks": {
+        "chapter_zrr49d": {
+          "type": "chapter",
+          "settings": {
+            "tab_label": "After a meal",
+            "video": "shopify://files/videos/a24561c33fcd40009747344ff12cdfd7.HD-720p-2.1Mbps-97512714.mp4",
+            "video_url": "",
+            "eyebrow": "From your plate to your day",
+            "heading": "Your meals",
+            "heading_2": "become energy.",
+            "text": "<p>Your body turns carbohydrates into glucose, then handles and uses that fuel. Healthy glucose metabolism supports this everyday process.</p>"
+          }
+        },
+        "chapter_jidHBf": {
+          "type": "chapter",
+          "settings": {
+            "tab_label": "True Ceylon",
+            "video": "shopify://files/videos/c0cf736286e34c3bba7ff0053943fe1f.HD-720p-2.1Mbps-97512975.mp4",
+            "video_url": "",
+            "eyebrow": "The ingredient behind your support",
+            "heading": "True Ceylon.",
+            "heading_2": "Everyday support.*",
+            "text": "<p>Researchers have studied specific Ceylon extracts and how the body handles glucose. Pure Ceylon brings true Ceylon into a daily formula for healthy glucose metabolism support.*</p>"
+          }
+        },
+        "chapter_XahdwC": {
+          "type": "chapter",
+          "settings": {
+            "tab_label": "Your daily step",
+            "video": "shopify://files/videos/2178b913d90d4375b97a6be17aa52262.HD-720p-1.6Mbps-97512839.mp4",
+            "video_url": "",
+            "eyebrow": "Make support second nature",
+            "heading": "A habit that fits.",
+            "heading_2": "A step you can keep.",
+            "text": "<p>One softgel with a meal. That’s your daily step for healthy blood sugar support, alongside the food and movement habits that matter to you.*</p>"
+          }
+        }
+      },
+      "block_order": [
+        "chapter_zrr49d",
+        "chapter_jidHBf",
+        "chapter_XahdwC"
+      ],
+      "name": "Pure Ceylon Science film",
+      "settings": {
+        "mode": "auto",
+        "scroll_step": 60,
+        "duration": 8,
+        "aria_label": "Science chapters",
+        "pause_label": "Pause film",
+        "play_label": "Play film",
+        "show_cue": true,
+        "cue_text": "Scroll to explore",
+        "dark_color": "#1F110C",
+        "mobile_bg": "#1F1721",
+        "shade_opacity": 85,
+        "mobile_shade": 0,
+        "text_color": "#FFFCF8",
+        "eyebrow_color": "#E6B495",
+        "bar_color": "#DCA882",
+        "load_fonts": true,
+        "desktop_height": 100,
+        "media_position": "center center"
+      }
+    },
     "benefit_sections": {
       "type": "cro-benefits-grid",
       "blocks": {
@@ -209,6 +276,7 @@
         "item_2",
         "item_3"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "The easy part of a healthy day",
@@ -524,70 +592,6 @@
         "padding_bottom": 70
       }
     },
-    "pure_ceylon_science_Cxe7Yx": {
-      "type": "pure-ceylon-science",
-      "blocks": {
-        "chapter_zrr49d": {
-          "type": "chapter",
-          "settings": {
-            "tab_label": "After a meal",
-            "video_url": "",
-            "eyebrow": "From your plate to your day",
-            "heading": "Your meals",
-            "heading_2": "become energy.",
-            "text": "<p>Your body turns carbohydrates into glucose, then handles and uses that fuel. Healthy glucose metabolism supports this everyday process.</p>"
-          }
-        },
-        "chapter_jidHBf": {
-          "type": "chapter",
-          "settings": {
-            "tab_label": "True Ceylon",
-            "video_url": "",
-            "eyebrow": "The ingredient behind your support",
-            "heading": "True Ceylon.",
-            "heading_2": "Everyday support.*",
-            "text": "<p>Researchers have studied specific Ceylon extracts and how the body handles glucose. Pure Ceylon brings true Ceylon into a daily formula for healthy glucose metabolism support.*</p>"
-          }
-        },
-        "chapter_XahdwC": {
-          "type": "chapter",
-          "settings": {
-            "tab_label": "Your daily step",
-            "video_url": "",
-            "eyebrow": "Make support second nature",
-            "heading": "A habit that fits.",
-            "heading_2": "A step you can keep.",
-            "text": "<p>One softgel with a meal. That’s your daily step for healthy blood sugar support, alongside the food and movement habits that matter to you.*</p>"
-          }
-        }
-      },
-      "block_order": [
-        "chapter_zrr49d",
-        "chapter_jidHBf",
-        "chapter_XahdwC"
-      ],
-      "name": "Pure Ceylon Science film",
-      "settings": {
-        "mode": "auto",
-        "scroll_step": 60,
-        "duration": 8,
-        "aria_label": "Science chapters",
-        "pause_label": "Pause film",
-        "play_label": "Play film",
-        "show_cue": true,
-        "cue_text": "Scroll to explore",
-        "dark_color": "#1F110C",
-        "mobile_bg": "#1F1721",
-        "shade_opacity": 85,
-        "mobile_shade": 0,
-        "text_color": "#FFFCF8",
-        "eyebrow_color": "#E6B495",
-        "bar_color": "#DCA882",
-        "load_fonts": true,
-        "desktop_height": 100,
-        "media_position": "center center"
-      }
-    },
     "timeline": {
       "type": "cro-timeline",
       "blocks": {
@@ -885,12 +889,12 @@
   },
   "order": [
     "main",
+    "pure_ceylon_science_Cxe7Yx",
     "benefit_sections",
     "ceylon_vs_cassia",
     "formula",
     "facts_anchor",
     "supplement_facts",
-    "pure_ceylon_science_Cxe7Yx",
     "timeline",
     "comparison",
     "lab_testing",
