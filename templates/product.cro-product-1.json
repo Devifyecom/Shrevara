@@ -176,6 +176,54 @@
         "margin-bottom": 36
       }
     },
+    "benefit_sections": {
+      "type": "cro-benefits-grid",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "clock",
+            "title": "One decision, made once.",
+            "text": "Healthy habits fail when they ask too much. This one asks for five seconds. Keep it next to your coffee, take it with breakfast, get on with your day."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "title": "A lot of bark in a little softgel.",
+            "text": "It takes 7,200 mg of Ceylon cinnamon to make the 600 mg of extract inside each softgel. No dusty spoonful required."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "check",
+            "title": "Nothing to take on faith.",
+            "text": "The species is named. The dose is printed. Every ingredient is listed, down to the shell. Read the label before you buy, right here on this page."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "The easy part of a healthy day",
+        "text": "",
+        "layout": "cards",
+        "button_label": "",
+        "button_link": "",
+        "small_print": "",
+        "bg_color": "#f7f3ed",
+        "text_color": "#241b17",
+        "accent_color": "#8a5436",
+        "anchor": "",
+        "padding": 48
+      }
+    },
     "pure_ceylon_science_Cxe7Yx": {
       "type": "pure-ceylon-science",
       "blocks": {
@@ -241,55 +289,6 @@
         "load_fonts": true,
         "desktop_height": 100,
         "media_position": "center center"
-      }
-    },
-    "benefit_sections": {
-      "type": "cro-benefits-grid",
-      "blocks": {
-        "item_1": {
-          "type": "item",
-          "settings": {
-            "icon": "clock",
-            "title": "One decision, made once.",
-            "text": "Healthy habits fail when they ask too much. This one asks for five seconds. Keep it next to your coffee, take it with breakfast, get on with your day."
-          }
-        },
-        "item_2": {
-          "type": "item",
-          "settings": {
-            "icon": "drop",
-            "title": "A lot of bark in a little softgel.",
-            "text": "It takes 7,200 mg of Ceylon cinnamon to make the 600 mg of extract inside each softgel. No dusty spoonful required."
-          }
-        },
-        "item_3": {
-          "type": "item",
-          "settings": {
-            "icon": "check",
-            "title": "Nothing to take on faith.",
-            "text": "The species is named. The dose is printed. Every ingredient is listed, down to the shell. Read the label before you buy, right here on this page."
-          }
-        }
-      },
-      "block_order": [
-        "item_1",
-        "item_2",
-        "item_3"
-      ],
-      "disabled": true,
-      "settings": {
-        "eyebrow": "",
-        "heading": "The easy part of a healthy day",
-        "text": "",
-        "layout": "cards",
-        "button_label": "",
-        "button_link": "",
-        "small_print": "",
-        "bg_color": "#f7f3ed",
-        "text_color": "#241b17",
-        "accent_color": "#8a5436",
-        "anchor": "",
-        "padding": 48
       }
     },
     "ceylon_vs_cassia": {
@@ -889,8 +888,8 @@
   },
   "order": [
     "main",
-    "pure_ceylon_science_Cxe7Yx",
     "benefit_sections",
+    "pure_ceylon_science_Cxe7Yx",
     "ceylon_vs_cassia",
     "formula",
     "facts_anchor",
