@@ -14,7 +14,7 @@
       "name": "Pure Ceylon Hero",
       "settings": {
         "image": "shopify://shop_images/Gemini_Generated_Image_6rz1yp6rz1yp6rz1.png",
-        "rating_text": "Rated 4.9 • Thousands of 5-Star Reviews",
+        "rating_text": "",
         "heading": "The cinnamon in your pantry probably isn't true cinnamon.",
         "heading_tag": "h1",
         "text": "<p>Most US cinnamon is cassia, which is much higher in a compound called coumarin. Shrevara is true Ceylon from Sri Lanka, 7,200 mg worth in one small daily softgel, to support a healthy metabolism.*</p>",
@@ -22,7 +22,7 @@
         "button_label": "Try Shrevara for 90 days",
         "button_link": "shopify://products/ceylon-cinnamon-softgels",
         "badge_embed": "",
-        "show_badge": true,
+        "show_badge": false,
         "badge_title": "Clinicians' Choice",
         "badge_text": "<strong>435+ clinicians</strong> share Pure Ceylon on <em>FrontrowMD</em> without compensation.",
         "badge_link_label": "",
@@ -573,7 +573,6 @@
     },
     "disclaimer": {
       "type": "cro-disclaimer",
-      "disabled": true,
       "settings": {
         "text": "<p>*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>",
         "bg_color": "#f7f3ed",
