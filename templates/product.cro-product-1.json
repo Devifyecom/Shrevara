@@ -815,6 +815,14 @@
         "button_color": "#8a5436",
         "button_text_color": "#ffffff"
       }
+    },
+    "ugc_testimonials": {
+      "type": "cro-ugc",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "cro-reviews",
+      "settings": {}
     }
   },
   "order": [
@@ -827,6 +835,8 @@
     "timeline",
     "comparison",
     "lab_testing",
+    "ugc_testimonials",
+    "reviews",
     "faq",
     "guarantee",
     "final_cta",

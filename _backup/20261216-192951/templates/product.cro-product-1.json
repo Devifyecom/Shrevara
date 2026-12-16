@@ -1,0 +1,726 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "brand": "",
+            "enable_vendor_link": false,
+            "size_text": 180,
+            "size_text_mobile": 160
+          }
+        },
+        "cro_rating": {
+          "type": "rating",
+          "disabled": true,
+          "settings": {}
+        },
+        "cro_subtitle": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "content": "<p>True Sri Lankan cinnamon for everyday metabolic support, in one small softgel a day.*</p>"
+          }
+        },
+        "cro_bullets": {
+          "type": "cro_bullets",
+          "settings": {
+            "items": "Supports healthy blood sugar levels already within the normal range*\nSupports a healthy metabolism and everyday energy use*\n7,200 mg of true Ceylon cinnamon in one softgel (600 mg of 12:1 extract)\nMade from true Ceylon bark, not cassia\nNo powder, no measuring, 5 seconds with breakfast"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_included": true,
+            "show_shipping_policy": true,
+            "size_text": 140,
+            "size_text_mobile": 140
+          }
+        },
+        "cro_bundle": {
+          "type": "cro_bundle",
+          "disabled": true,
+          "settings": {}
+        },
+        "smart_discounts_smart_widget_product_FfLPRy": {
+          "type": "shopify://apps/smart-discounts/blocks/smart-widget-product/019d1c1c-2c4b-704e-be88-ea7fd20c9afb",
+          "settings": {
+            "product": "ceylon-cinnamon-softgels"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true,
+            "show_qty_selector": true,
+            "text_color": "rgba(0,0,0,0)",
+            "background_color": "#8a5436"
+          }
+        },
+        "cro_trust": {
+          "type": "cro_trust",
+          "settings": {
+            "microcopy": "90-day money-back guarantee\nSecure checkout",
+            "badges": "True Ceylon\nFrom Sri Lanka\nOne a day\n90-day guarantee"
+          }
+        },
+        "cro_tab_benefits": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Benefits",
+            "content": "<ul><li>Supports healthy blood sugar levels already within the normal range*</li><li>Supports healthy glucose metabolism*</li><li>Provides cinnamon polyphenols, plant compounds with antioxidant activity*</li><li>Easy to take every day: one softgel with a meal</li></ul>",
+            "icon": "none"
+          }
+        },
+        "cro_tab_ingredients": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Ingredients / Supplement Facts",
+            "content": "<p>Serving size: 1 softgel. Servings per container: 30.</p><ul><li>Ceylon cinnamon (<em>Cinnamomum verum</em>) bark extract 12:1: 600 mg (equivalent to 7,200 mg)</li><li>Calories 10. Total fat 1 g (1% DV)</li><li>Other ingredients: MCT oil (from coconut), gelatin, glycerin, purified water</li></ul><p>Contains gelatin. Not vegan.</p>",
+            "icon": "none"
+          }
+        },
+        "cro_tab_use": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "How to use",
+            "content": "<ul><li>Take 1 softgel a day with water.</li><li>Take it with a meal, at about the same time each day.</li><li>Don’t take more than the label says. Keep away from children.</li><li>Talk to your doctor first if you’re pregnant or nursing, have a medical condition, take blood sugar medication or blood thinners, or have surgery planned.</li></ul>",
+            "icon": "none"
+          }
+        },
+        "cro_tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>Every order is covered by our 90-day money-back guarantee. If it isn’t for you, email us within 90 days and we’ll refund your order.</p>",
+            "icon": "none"
+          }
+        },
+        "cro_tab_lab": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Lab testing",
+            "content": "<p>Add your lab name, what is tested and a link to the report, then show this tab.</p>",
+            "icon": "none"
+          },
+          "disabled": true
+        }
+      },
+      "block_order": [
+        "title",
+        "cro_rating",
+        "cro_subtitle",
+        "cro_bullets",
+        "price",
+        "cro_bundle",
+        "smart_discounts_smart_widget_product_FfLPRy",
+        "buy_buttons",
+        "cro_trust",
+        "cro_tab_benefits",
+        "cro_tab_ingredients",
+        "cro_tab_use",
+        "cro_tab_shipping",
+        "cro_tab_lab"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_buy_button": false,
+        "full-width-enabled": false,
+        "desktop-media-size": "normal",
+        "desktop-layout": "carousel-horizontal",
+        "desktop-image-ratio": "original",
+        "enable_video_looping": false,
+        "video_controls": false,
+        "video_custom_play_controls": false,
+        "video_custom_mute_controls": false,
+        "enable-preselected-variant": true,
+        "enable-image-zoom": false,
+        "mobile-image": "normal",
+        "show-thumbnails-mobile": true,
+        "text_color": "rgba(0,0,0,0)",
+        "background_color": "rgba(0,0,0,0)",
+        "margin-top": 4,
+        "margin-bottom": 36
+      }
+    },
+    "benefit_sections": {
+      "type": "cro-benefits-grid",
+      "settings": {
+        "heading": "The easy part of a healthy day",
+        "bg_color": "#F7F3ED"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "clock",
+            "title": "One decision, made once.",
+            "text": "Healthy habits fail when they ask too much. This one asks for five seconds. Keep it next to your coffee, take it with breakfast, get on with your day."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "title": "A lot of bark in a little softgel.",
+            "text": "It takes 7,200 mg of Ceylon cinnamon to make the 600 mg of extract inside each softgel. No dusty spoonful required."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "check",
+            "title": "Nothing to take on faith.",
+            "text": "The species is named. The dose is printed. Every ingredient is listed, down to the shell. Read the label before you buy, right here on this page."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "ceylon_vs_cassia": {
+      "type": "cro-ceylon-vs-cassia",
+      "settings": {
+        "eyebrow": "Same name. Different tree.",
+        "heading": "Is your cinnamon Ceylon or cassia?",
+        "col_1": "Ceylon",
+        "col_2": "Cassia",
+        "callout_title": "Try the 10-second test",
+        "callout_text": "<p>Go grab a cinnamon stick from your kitchen. Press it between your fingers. If it flakes into thin layers, it’s likely Ceylon. If it feels like a piece of wood, it’s likely cassia.</p>",
+        "small_print": "<p>Coumarin figures: <a href=\"https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/faq-on-coumarin-in-cinnamon-and-other-foods/\" target=\"_blank\" rel=\"noopener\">German Federal Institute for Risk Assessment (BfR)</a>. They describe cinnamon bark in general and are not a test result for this product.</p>",
+        "bg_color": "#FFFFFF"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Species",
+            "value_1": "<em>Cinnamomum verum</em>",
+            "value_2": "<em>Cinnamomum cassia</em> and relatives"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Grows mainly in",
+            "value_1": "Sri Lanka",
+            "value_2": "China, Indonesia, Vietnam"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Looks like",
+            "value_1": "Many thin, papery layers, like a cigar",
+            "value_2": "One thick, hard curl of bark"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Feels like",
+            "value_1": "Crumbles in your fingers",
+            "value_2": "Hard to snap"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Tastes",
+            "value_1": "Soft, sweet, floral",
+            "value_2": "Strong, hot, sharp"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Coumarin",
+            "value_1": "Traces",
+            "value_2": "About 3,000 mg per kg on average"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "formula": {
+      "type": "pure-ceylon-formula",
+      "blocks": {
+        "callout_4fttqD": {
+          "type": "callout",
+          "settings": {
+            "title": "Pure Ceylon bark",
+            "subtitle": "Cinnamomum verum",
+            "label_x": 51,
+            "label_y": 8,
+            "show_line": true,
+            "line_x": 53,
+            "line_y": 15,
+            "dot_x": 56,
+            "dot_y": 24
+          }
+        },
+        "callout_VGPBVY": {
+          "type": "callout",
+          "settings": {
+            "title": "Concentrated 12:1",
+            "subtitle": "600 mg extract",
+            "label_x": 60,
+            "label_y": 20,
+            "show_line": true,
+            "line_x": 62,
+            "line_y": 28,
+            "dot_x": 66,
+            "dot_y": 38
+          }
+        },
+        "callout_raBbUA": {
+          "type": "callout",
+          "settings": {
+            "title": "MCT oil",
+            "subtitle": "From coconut",
+            "label_x": 79,
+            "label_y": 21,
+            "show_line": true,
+            "line_x": 81,
+            "line_y": 27,
+            "dot_x": 88,
+            "dot_y": 33
+          }
+        },
+        "callout_CNdPMi": {
+          "type": "callout",
+          "settings": {
+            "title": "One softgel",
+            "subtitle": "Your daily serving",
+            "label_x": 81,
+            "label_y": 90,
+            "show_line": true,
+            "line_x": 84,
+            "line_y": 88,
+            "dot_x": 87,
+            "dot_y": 78
+          }
+        }
+      },
+      "block_order": [
+        "callout_4fttqD",
+        "callout_VGPBVY",
+        "callout_raBbUA",
+        "callout_CNdPMi"
+      ],
+      "name": "Pure Ceylon Formula",
+      "settings": {
+        "image": "shopify://shop_images/cinnamon1014-formula-r2.jpg",
+        "image_alt": "Ceylon cinnamon quills, ground cinnamon, coconut MCT oil and one amber softgel",
+        "shade_strength": 55,
+        "eyebrow": "Support without the extra steps",
+        "heading_1": "Your Ceylon.",
+        "heading_2": "Ready when",
+        "heading_3": "your meal is.",
+        "text": "<p>A focused daily formula.<br/>No measuring. No mixing.<br/>Just one softgel.</p>",
+        "list_label": "What’s inside",
+        "show_routine": true,
+        "statement_1": "One softgel.",
+        "statement_2": "One familiar meal.",
+        "routine_text": "<p>Easy to start, easier to keep. Keep it next to your coffee and let Ceylon become part of your morning.</p>",
+        "link_label": "See every ingredient",
+        "link_url": "#supplement-facts",
+        "bg_color": "#241b17",
+        "text_color": "#f7f3ed",
+        "eyebrow_color": "#c5a880",
+        "link_rule_color": "#b87d56",
+        "load_fonts": false,
+        "max_width": 1168,
+        "rule_width": 1240,
+        "routine_padding": 30
+      }
+    },
+    "facts_anchor": {
+      "type": "cro-content",
+      "settings": {
+        "heading": "",
+        "anchor": "supplement-facts",
+        "padding": 16,
+        "bg_color": "#F7F3ED"
+      }
+    },
+    "supplement_facts": {
+      "type": "pure-ceylon-facts",
+      "blocks": {
+        "row_xyKPRG": {
+          "type": "row",
+          "settings": {
+            "name": "Calories",
+            "amount": "10",
+            "dv": "",
+            "note_1": "",
+            "note_2": "",
+            "note_3": ""
+          }
+        },
+        "row_dAjwYx": {
+          "type": "row",
+          "settings": {
+            "name": "Total Fat",
+            "amount": "1g",
+            "dv": "1%*",
+            "note_1": "",
+            "note_2": "",
+            "note_3": ""
+          }
+        },
+        "row_7txPaB": {
+          "type": "row",
+          "settings": {
+            "name": "Ceylon Cinnamon Extract",
+            "amount": "600mg",
+            "dv": "†",
+            "note_1": "<em>Cinnamomum verum</em>, bark",
+            "note_2": "12:1 extract, equivalent to",
+            "note_3": "7,200mg Ceylon cinnamon"
+          }
+        },
+        "ingredient_KhAPga": {
+          "type": "ingredient",
+          "settings": {
+            "eyebrow": "The botanical",
+            "title": "Shrevara Ceylon",
+            "text": "<p>The named Ceylon species, concentrated 12:1 into 600 mg of extract per softgel.</p>"
+          }
+        },
+        "ingredient_WarfcD": {
+          "type": "ingredient",
+          "settings": {
+            "eyebrow": "The oil",
+            "title": "Coconut MCT",
+            "text": "<p>The extract is blended into coconut MCT oil, so there’s no dry powder to swallow.</p>"
+          }
+        },
+        "ingredient_EDgYPH": {
+          "type": "ingredient",
+          "settings": {
+            "eyebrow": "The shell",
+            "title": "A simple softgel",
+            "text": "<p>Gelatin, glycerin and purified water.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_xyKPRG",
+        "row_dAjwYx",
+        "row_7txPaB",
+        "ingredient_KhAPga",
+        "ingredient_WarfcD",
+        "ingredient_EDgYPH"
+      ],
+      "name": "Ceylon Supplement facts",
+      "settings": {
+        "eyebrow": "Every ingredient. Every amount.",
+        "heading": "Nothing hidden.",
+        "heading_accent": "Nothing extra.",
+        "intro": "<p>Ceylon cinnamon extract, coconut MCT oil and a simple softgel shell. Here’s the whole label.</p>",
+        "photo": "shopify://shop_images/cinnamon1014-facts-hand-final.webp",
+        "photo_alt": "Close view of a single amber softgel held between fingertips",
+        "caption_eyebrow": "Your daily serving",
+        "caption_line_1": "One softgel.",
+        "caption_line_2": "With a meal.",
+        "sheet_eyebrow": "The label, clearly",
+        "pill_text": "30 servings",
+        "sheet_title": "Supplement Facts",
+        "serving_size_label": "Serving size:",
+        "serving_size": "1 softgel",
+        "servings_label": "Servings per container:",
+        "servings": "30",
+        "col_amount": "Amount per serving",
+        "col_dv": "% Daily Value",
+        "key_text": "<p>* Percent Daily Values are based on a 2,000 calorie diet.<br/>† Daily Value not established.</p>",
+        "other_title": "Other ingredients",
+        "other_text": "<p>MCT oil (from coconut), softgel (gelatin, glycerin, purified water).</p>",
+        "diet_note": "Contains gelatin. Not vegan.",
+        "button_label": "View Supplement Facts label",
+        "label_alt": "Pure Ceylon Supplement Facts label",
+        "button_link": "",
+        "bg_color": "#f7f3ed",
+        "sheet_color": "#fffcf8",
+        "text_color": "#241b17",
+        "accent_color": "#b87d56",
+        "small_accent_color": "#8a5436",
+        "line_color": "#c5a880",
+        "button_color": "#8a5436",
+        "button_hover_color": "#704229",
+        "button_text_color": "#f7f3ed",
+        "load_fonts": false,
+        "max_width": 1168,
+        "radius": 20,
+        "padding_top": 38,
+        "padding_bottom": 70
+      }
+    },
+    "timeline": {
+      "type": "cro-timeline",
+      "settings": {
+        "heading": "A habit first. Then give it time.",
+        "small_print": "<p>This describes building a routine. It is not a promise of results. Everyone responds differently.</p>",
+        "bg_color": "#FFFFFF"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Week 1",
+            "title": "Make it automatic.",
+            "text": "<p>Attach your softgel to one meal. The only goal this week is not to forget.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Week 4",
+            "title": "Stay with it.",
+            "text": "<p>By now it’s part of the routine. Keep it daily, alongside food and movement that are good to you. Daily support for a healthy metabolism.*</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Week 8",
+            "title": "Check in with yourself.",
+            "text": "<p>You’ve given it a fair try. Like how it fits? Keep going. Don’t? You still have about a month left on your guarantee.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "comparison": {
+      "type": "cro-comparison",
+      "settings": {
+        "heading": "What to check before you buy any cinnamon supplement",
+        "col_1": "Shrevara",
+        "col_2": "Many others",
+        "button_label": "Choose your supply",
+        "button_link": "#top",
+        "bg_color": "#F7F3ED"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Species named on the label",
+            "value_1": "Yes, <em>Cinnamomum verum</em>",
+            "value_2": "Often just “cinnamon”"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Dose per day",
+            "value_1": "7,200 mg equivalent",
+            "value_2": "Commonly 500 to 2,000 mg"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "What you take",
+            "value_1": "1 softgel",
+            "value_2": "Often 2 to 3 capsules"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Format",
+            "value_1": "Extract in MCT oil",
+            "value_2": "Often dry powder"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Money-back window",
+            "value_1": "90 days",
+            "value_2": "Often 30 days, or none"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ]
+    },
+    "lab_testing": {
+      "type": "cro-content",
+      "settings": {
+        "eyebrow": "Lab testing",
+        "heading": "See the lab report",
+        "text": "<p>Add your lab name, what is tested and the batch number.</p>",
+        "button_label": "Open the lab report",
+        "bg_color": "#FFFFFF"
+      },
+      "disabled": true
+    },
+    "faq": {
+      "type": "pure-ceylon-faq",
+      "settings": {
+        "heading": "Fair questions",
+        "text": "<p>Straight answers, including the ones that might talk you out of it.</p>",
+        "open_first": false,
+        "one_at_a_time": false,
+        "bg_color": "#ffffff",
+        "text_color": "#241b17",
+        "icon_color": "#8a5436",
+        "load_fonts": false,
+        "max_width": 1200,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "What's the difference between Ceylon and regular cinnamon?",
+            "answer": "<p>They come from different trees. Most “regular” cinnamon in the US is cassia. Ceylon is true cinnamon. It tastes softer and has only traces of coumarin, while cassia has a lot more.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "What is coumarin and why should I care?",
+            "answer": "<p>It’s a natural compound in cinnamon. In large amounts over time it can affect the liver in some people. That’s why the type of cinnamon matters if you take it every day.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Does it actually work?",
+            "answer": "<p>It’s a daily supplement that supports a healthy metabolism and blood sugar already within the normal range.* It isn’t a medicine and it won’t replace good food, movement or your doctor. If that’s what you’re looking for, we think it’s a good fit. You have 90 days to decide.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "How long should I try it?",
+            "answer": "<p>Give it at least 8 weeks of daily use. Everyone is different, and some people won’t notice anything they can feel. That’s what the guarantee is for.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I take it?",
+            "answer": "<p>One softgel a day, with water and a meal.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "Will I get cinnamon burps?",
+            "answer": "<p>The extract is sealed inside a softgel, so there’s no powder in your mouth. Most of the spicy hit comes from that. Everyone’s stomach is different, and taking it with food helps.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I take it with my medication?",
+            "answer": "<p>Ask your doctor or pharmacist first. This matters most if you take anything for blood sugar or any blood thinner. Never stop or change a prescription because of a supplement.</p>"
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "Who shouldn't take it?",
+            "answer": "<p>Don’t start it without your doctor’s OK if you’re pregnant or nursing, have diabetes or a liver condition, take blood sugar medication or blood thinners, or have surgery coming up. Not for children.</p>"
+          }
+        },
+        "q_9": {
+          "type": "question",
+          "settings": {
+            "question": "Is it vegan?",
+            "answer": "<p>No. The softgel shell contains gelatin.</p>"
+          }
+        },
+        "q_10": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return it?",
+            "answer": "<p>Yes. You’re covered by our 90-day money-back guarantee. Email us within 90 days and we’ll refund your order.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8",
+        "q_9",
+        "q_10"
+      ]
+    },
+    "guarantee": {
+      "type": "cro-guarantee",
+      "settings": {
+        "heading": "90 days to make up your mind.",
+        "text": "<p>Take it every day. See how it fits. If it isn’t for you, email us within 90 days and we’ll refund you. No forms to hunt down. No speech about why you should stay.</p>",
+        "bg_color": "#F7F3ED",
+        "anchor": "guarantee"
+      }
+    },
+    "final_cta": {
+      "type": "cro-content",
+      "settings": {
+        "heading": "Your pantry cinnamon had a good run.",
+        "text": "<p>Switch to the real thing. One softgel a day, and 90 days to decide.</p>",
+        "button_label": "Choose your supply",
+        "button_link": "#top",
+        "bg_color": "#FFFFFF"
+      }
+    },
+    "disclaimer": {
+      "type": "cro-disclaimer",
+      "settings": {}
+    },
+    "sticky_atc": {
+      "type": "cro-sticky-atc",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "benefit_sections",
+    "ceylon_vs_cassia",
+    "formula",
+    "facts_anchor",
+    "supplement_facts",
+    "timeline",
+    "comparison",
+    "lab_testing",
+    "faq",
+    "guarantee",
+    "final_cta",
+    "disclaimer",
+    "sticky_atc"
+  ]
+}

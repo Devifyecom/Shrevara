@@ -1,0 +1,189 @@
+{%- assign s = section.settings -%}
+{%- assign sid = section.id -%}
+{%- assign review_count = 0 -%}
+{%- assign has_app = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == '@app' -%}
+    {%- assign has_app = true -%}
+  {%- elsif block.type == 'review' and block.settings.quote != blank and block.settings.name != blank -%}
+    {%- assign review_count = review_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- style -%}
+  #cro-rv-{{ sid }} { background: {{ s.bg_color }}; color: {{ s.text_color }}; padding: {{ s.padding | times: 0.75 | round }}px 20px; scroll-margin-top: 90px; }
+  #cro-rv-{{ sid }} * { box-sizing: border-box; }
+  #cro-rv-{{ sid }} .rv-wrap { max-width: 1100px; margin: 0 auto; }
+  #cro-rv-{{ sid }} .rv-head { text-align: center; max-width: 660px; margin: 0 auto 28px; }
+  #cro-rv-{{ sid }} .rv-eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: {{ s.accent_color }}; }
+  #cro-rv-{{ sid }} .rv-h { margin: 0; font-size: 26px; line-height: 1.25; color: inherit; text-wrap: balance; }
+  #cro-rv-{{ sid }} .rv-intro { margin-top: 12px; font-size: 16px; line-height: 1.65; }
+  #cro-rv-{{ sid }} .rv-intro p { margin: 0; }
+  #cro-rv-{{ sid }} .rv-list { list-style: none; margin: 0 -20px; padding: 4px 20px 14px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; -webkit-overflow-scrolling: touch; }
+  #cro-rv-{{ sid }} .rv-card { flex: 0 0 84%; scroll-snap-align: start; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 22px; background: #fff; color: #241B17; border: 1px solid #E5DBCF; border-radius: 18px; box-shadow: 0 6px 20px rgba(36, 27, 23, .05); }
+  #cro-rv-{{ sid }} .rv-card:only-child { flex-basis: 100%; }
+  #cro-rv-{{ sid }} .rv-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+  #cro-rv-{{ sid }} .rv-stars { display: flex; gap: 3px; }
+  #cro-rv-{{ sid }} .rv-stars svg { width: 18px; height: 18px; fill: #E5DBCF; }
+  #cro-rv-{{ sid }} .rv-stars svg.on { fill: {{ s.star_color }}; }
+  #cro-rv-{{ sid }} .rv-title { margin: 0; font-size: 18px; line-height: 1.35; color: inherit; }
+  #cro-rv-{{ sid }} .rv-quote { margin: 0; padding: 0; border: 0; font-size: 15px; line-height: 1.65; font-style: normal; }
+  #cro-rv-{{ sid }} .rv-person { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid #EEE6DC; }
+  #cro-rv-{{ sid }} .rv-avatar { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #F3EAE0; color: {{ s.accent_color }}; font-weight: 600; }
+  #cro-rv-{{ sid }} .rv-name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  #cro-rv-{{ sid }} .rv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 12px; color: #5E514A; }
+  #cro-rv-{{ sid }} .rv-verified { display: inline-flex; align-items: center; gap: 4px; color: #3E6B45; font-weight: 600; }
+  #cro-rv-{{ sid }} .rv-verified svg { width: 14px; height: 14px; }
+  #cro-rv-{{ sid }} .rv-disclosure { font-size: 12px; line-height: 1.5; color: #5E514A; }
+  #cro-rv-{{ sid }} .rv-note { margin: 16px auto 0; max-width: 660px; font-size: 12.5px; line-height: 1.55; text-align: center; opacity: .88; }
+  #cro-rv-{{ sid }} .rv-note p { margin: 0; }
+  #cro-rv-{{ sid }} .rv-empty { max-width: 920px; margin: 0 auto; background: #fff; color: #241B17; border: 1px solid #E5DBCF; border-radius: 22px; padding: 28px 20px; box-shadow: 0 6px 24px rgba(36, 27, 23, .05); }
+  #cro-rv-{{ sid }} .rv-empty-stars { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+  #cro-rv-{{ sid }} .rv-empty-stars svg { width: 28px; height: 28px; fill: none; stroke: {{ s.accent_color }}; stroke-width: 1.4; }
+  #cro-rv-{{ sid }} .rv-empty-h { margin: 0 auto; max-width: 520px; text-align: center; font-size: 22px; line-height: 1.3; color: inherit; }
+  #cro-rv-{{ sid }} .rv-empty-text { margin: 10px auto 0; max-width: 560px; text-align: center; font-size: 15px; line-height: 1.65; }
+  #cro-rv-{{ sid }} .rv-empty-text p { margin: 0; }
+  #cro-rv-{{ sid }} .rv-promises { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+  #cro-rv-{{ sid }} .rv-promise { margin: 0; padding: 16px; background: #F7F3ED; border-radius: 14px; }
+  #cro-rv-{{ sid }} .rv-promise strong { display: block; font-size: 15px; margin-bottom: 4px; }
+  #cro-rv-{{ sid }} .rv-promise span { display: block; font-size: 13.5px; line-height: 1.55; }
+  #cro-rv-{{ sid }} .rv-btn-wrap { margin-top: 24px; text-align: center; }
+  #cro-rv-{{ sid }} .rv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; width: 100%; max-width: 340px; padding: 12px 28px; border-radius: 30px; background: {{ s.accent_color }}; color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; transition: filter .2s; }
+  #cro-rv-{{ sid }} .rv-btn:hover { filter: brightness(.88); color: #fff; }
+  @media (min-width: 750px) {
+    #cro-rv-{{ sid }} { padding: {{ s.padding }}px 32px; }
+    #cro-rv-{{ sid }} .rv-h { font-size: 34px; }
+    #cro-rv-{{ sid }} .rv-list { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; overflow: visible; }
+    #cro-rv-{{ sid }} .rv-card:only-child { grid-column: 1 / -1; width: 100%; max-width: 560px; justify-self: center; }
+    #cro-rv-{{ sid }} .rv-empty { padding: 40px; }
+    #cro-rv-{{ sid }} .rv-promises { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  }
+  @media (min-width: 1050px) {
+    #cro-rv-{{ sid }} .rv-list:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+{%- endstyle -%}
+
+{%- capture star_path -%}M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z{%- endcapture -%}
+
+<div id="cro-rv-{{ sid }}">
+  <div class="rv-wrap" id="reviews">
+    <div class="rv-head">
+      {%- if s.eyebrow != blank -%}<p class="rv-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="rv-h">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rv-intro">{{ s.text }}</div>{%- endif -%}
+    </div>
+
+    {%- if has_app -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if review_count > 0 -%}
+      <ul class="rv-list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if block.type == 'review' and b.quote != blank and b.name != blank -%}
+            <li class="rv-card" {{ block.shopify_attributes }}>
+              {%- if b.photo != blank -%}
+                {%- assign photo_alt = b.photo.alt | default: b.name -%}
+                {{ b.photo | image_url: width: 800 | image_tag: class: 'rv-photo', loading: 'lazy', widths: '360, 540, 800', sizes: '(min-width: 750px) 340px, 80vw', alt: photo_alt }}
+              {%- endif -%}
+              <div class="rv-stars" role="img" aria-label="{{ b.rating }} out of 5 stars">
+                {%- for i in (1..5) -%}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"{% if i <= b.rating %} class="on"{% endif %}><path d="{{ star_path }}"/></svg>
+                {%- endfor -%}
+              </div>
+              {%- if b.title != blank -%}<h3 class="rv-title">{{ b.title | escape }}</h3>{%- endif -%}
+              <blockquote class="rv-quote">{{ b.quote | escape | newline_to_br }}</blockquote>
+              {%- if b.disclosure != blank -%}<p class="rv-disclosure">{{ b.disclosure | escape }}</p>{%- endif -%}
+              <div class="rv-person">
+                <span class="rv-avatar" aria-hidden="true">{{ b.name | slice: 0 | upcase }}</span>
+                <span>
+                  <span class="rv-name">{{ b.name | escape }}</span>
+                  <span class="rv-meta">
+                    {%- if b.verified -%}
+                      <span class="rv-verified">{% render 'cro-icon', icon: 'check' %}{{ s.verified_label | escape }}</span>
+                    {%- endif -%}
+                    {%- if b.date != blank -%}<span>{{ b.date | escape }}</span>{%- endif -%}
+                  </span>
+                </span>
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if s.results_note != blank -%}<div class="rv-note">{{ s.results_note }}</div>{%- endif -%}
+    {%- elsif has_app == false and s.show_empty -%}
+      <div class="rv-empty">
+        <div class="rv-empty-stars" aria-hidden="true">
+          {%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="{{ star_path }}" stroke-linejoin="round"/></svg>{%- endfor -%}
+        </div>
+        {%- if s.empty_heading != blank -%}<h3 class="rv-empty-h">{{ s.empty_heading | escape }}</h3>{%- endif -%}
+        {%- if s.empty_text != blank -%}<div class="rv-empty-text">{{ s.empty_text }}</div>{%- endif -%}
+        <ul class="rv-promises">
+          {%- if s.promise_1_title != blank -%}<li class="rv-promise"><strong>{{ s.promise_1_title | escape }}</strong><span>{{ s.promise_1_text | escape }}</span></li>{%- endif -%}
+          {%- if s.promise_2_title != blank -%}<li class="rv-promise"><strong>{{ s.promise_2_title | escape }}</strong><span>{{ s.promise_2_text | escape }}</span></li>{%- endif -%}
+          {%- if s.promise_3_title != blank -%}<li class="rv-promise"><strong>{{ s.promise_3_title | escape }}</strong><span>{{ s.promise_3_text | escape }}</span></li>{%- endif -%}
+        </ul>
+        {%- if s.button_label != blank -%}
+          <div class="rv-btn-wrap"><a class="rv-btn" href="{{ s.button_link | default: '/pages/contact' | escape }}">{{ s.button_label | escape }}</a></div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CRO Reviews",
+  "tag": "section",
+  "class": "cro-section",
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "In their own words" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "header", "content": "Review cards" },
+    { "type": "paragraph", "content": "Add a Review block for each real customer review you have permission to publish. A card appears once it has a name and review text. Don't publish reviews that claim the product treats a condition or changed blood test results." },
+    { "type": "text", "id": "verified_label", "label": "Verified badge text", "default": "Verified buyer" },
+    { "type": "richtext", "id": "results_note", "label": "Note under the reviews", "default": "<p>Reviews reflect individual experiences. Results vary. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>" },
+    { "type": "header", "content": "Before you have reviews" },
+    { "type": "checkbox", "id": "show_empty", "label": "Show this panel while there are no reviews", "default": true },
+    { "type": "text", "id": "empty_heading", "label": "Heading", "default": "We'd rather show you no reviews than fake ones" },
+    { "type": "richtext", "id": "empty_text", "label": "Text", "default": "<p>Shrevara is new, and our first customers are just getting started. As their reviews come in, they'll appear right here.</p>" },
+    { "type": "text", "id": "promise_1_title", "label": "Promise 1 title", "default": "Real customers only" },
+    { "type": "text", "id": "promise_1_text", "label": "Promise 1 text", "default": "No paid actors, no invented names, no stock photos." },
+    { "type": "text", "id": "promise_2_title", "label": "Promise 2 title", "default": "The critical ones too" },
+    { "type": "text", "id": "promise_2_text", "label": "Promise 2 text", "default": "We won't hide a review because it isn't five stars." },
+    { "type": "text", "id": "promise_3_title", "label": "Promise 3 title", "default": "90 days to judge for yourself" },
+    { "type": "text", "id": "promise_3_text", "label": "Promise 3 text", "default": "Until you can read their experience, try your own, covered by our guarantee." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Share your experience" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "/pages/contact" },
+    { "type": "header", "content": "Style" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F7F3ED" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#241B17" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#8A5436" },
+    { "type": "color", "id": "star_color", "label": "Stars", "default": "#C98A2B" },
+    { "type": "range", "id": "padding", "label": "Vertical padding", "min": 16, "max": 96, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Stars the customer gave", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "title", "label": "Title (optional)" },
+        { "type": "textarea", "id": "quote", "label": "Review text, in the customer's words" },
+        { "type": "text", "id": "name", "label": "Customer name", "info": "For example first name and last initial" },
+        { "type": "text", "id": "date", "label": "Date (optional)" },
+        { "type": "checkbox", "id": "verified", "label": "Show verified badge", "info": "Only if you matched this review to a real order.", "default": false },
+        { "type": "image_picker", "id": "photo", "label": "Customer's own photo (optional)" },
+        { "type": "text", "id": "disclosure", "label": "Disclosure (optional)", "info": "Required if they got anything for it, e.g. Received this product free." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "CRO Reviews" }]
+}
+{% endschema %}
