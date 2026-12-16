@@ -664,10 +664,11 @@
         "testimonial_TWqjNQ": {
           "type": "testimonial",
           "settings": {
+            "video": "shopify://files/videos/c0cf736286e34c3bba7ff0053943fe1f.HD-720p-2.1Mbps-97512975.mp4",
             "quote": "",
-            "name": "",
+            "name": "k",
             "disclosure": "",
-            "permission": false
+            "permission": true
           }
         },
         "testimonial_XbyRtm": {
@@ -675,15 +676,50 @@
           "settings": {
             "photo": "shopify://shop_images/Gemini_Generated_Image_9q8ial9q8ial9q8i.png",
             "quote": "",
-            "name": "",
+            "name": "j",
             "disclosure": "",
-            "permission": false
+            "permission": true
+          }
+        },
+        "testimonial_bqeUGL": {
+          "type": "testimonial",
+          "settings": {
+            "photo": "shopify://shop_images/Gemini_Generated_Image_9q8ial9q8ial9q8i.png",
+            "quote": "",
+            "name": "j",
+            "disclosure": "",
+            "permission": true
+          }
+        },
+        "testimonial_dHtiji": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "photo": "shopify://shop_images/Gemini_Generated_Image_9q8ial9q8ial9q8i.png",
+            "quote": "",
+            "name": "j",
+            "disclosure": "",
+            "permission": true
+          }
+        },
+        "testimonial_KQeegU": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "photo": "shopify://shop_images/Gemini_Generated_Image_9q8ial9q8ial9q8i.png",
+            "quote": "",
+            "name": "j",
+            "disclosure": "",
+            "permission": true
           }
         }
       },
       "block_order": [
         "testimonial_TWqjNQ",
-        "testimonial_XbyRtm"
+        "testimonial_XbyRtm",
+        "testimonial_bqeUGL",
+        "testimonial_dHtiji",
+        "testimonial_KQeegU"
       ],
       "settings": {
         "eyebrow": "Customer testimonials",
