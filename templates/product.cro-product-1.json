@@ -176,6 +176,37 @@
         "margin-bottom": 36
       }
     },
+    "pure_ceylon_species_BRHfU8": {
+      "type": "pure-ceylon-species",
+      "name": "Pure Ceylon Species",
+      "settings": {
+        "eyebrow": "Peace of mind starts with the right kind",
+        "heading": "Is your cinnamon really -",
+        "heading_accent": "confidence?",
+        "intro": "<p>If you take cinnamon every day, the type matters. Much of the cinnamon on supermarket shelves is cassia, not true cinnamon. Shrevara Ceylon is naturally low in coumarin, a compound found at much higher levels in cassia.</p>",
+        "image": "shopify://shop_images/cinnamon1014-species-r2.webp",
+        "image_alt": "Fine, papery Ceylon cinnamon layers beside thick cassia bark rolls",
+        "left_eyebrow": "THE SHREVARA CHOICE",
+        "left_title": "Pure Ceylon",
+        "left_line_1": "Cinnamomum verum",
+        "left_line_2": "\"Shrevara\" cinnamon\" from Sri Lanka",
+        "right_eyebrow": "Common grocery cinnamon",
+        "right_title": "Cassia",
+        "right_line_1": "Common grocery cinnamon",
+        "right_line_2": "Cheaper, harsher, higher in coumarin",
+        "bottom_text": "<p>Shrevara names <strong>the exact species on every pouch.</strong> No guessing, no cheap swaps.</p>",
+        "section_bg": "#ffffff",
+        "text_color": "#2b212a",
+        "accent_color": "#af5936",
+        "panel_color": "#f9f5ef",
+        "divider_color": "#d4c7b7",
+        "load_fonts": true,
+        "max_width": 900,
+        "radius": 14,
+        "padding_top": 36,
+        "padding_bottom": 48
+      }
+    },
     "benefit_sections": {
       "type": "cro-benefits-grid",
       "blocks": {
@@ -209,6 +240,7 @@
         "item_2",
         "item_3"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "The easy part of a healthy day",
@@ -888,6 +920,7 @@
   },
   "order": [
     "main",
+    "pure_ceylon_species_BRHfU8",
     "benefit_sections",
     "pure_ceylon_science_Cxe7Yx",
     "ceylon_vs_cassia",
