@@ -660,67 +660,7 @@
     },
     "ugc_testimonials": {
       "type": "cro-ugc",
-      "blocks": {
-        "testimonial_TWqjNQ": {
-          "type": "testimonial",
-          "settings": {
-            "video": "shopify://files/videos/c0cf736286e34c3bba7ff0053943fe1f.HD-720p-2.1Mbps-97512975.mp4",
-            "quote": "",
-            "name": "k",
-            "disclosure": "",
-            "permission": true
-          }
-        },
-        "testimonial_XbyRtm": {
-          "type": "testimonial",
-          "settings": {
-            "photo": "shopify://shop_images/Gemini_Generated_Image_9q8ial9q8ial9q8i.png",
-            "quote": "",
-            "name": "j",
-            "disclosure": "",
-            "permission": true
-          }
-        },
-        "testimonial_bqeUGL": {
-          "type": "testimonial",
-          "settings": {
-            "photo": "shopify://shop_images/Gemini_Generated_Image_9q8ial9q8ial9q8i.png",
-            "quote": "",
-            "name": "j",
-            "disclosure": "",
-            "permission": true
-          }
-        },
-        "testimonial_dHtiji": {
-          "type": "testimonial",
-          "disabled": true,
-          "settings": {
-            "photo": "shopify://shop_images/Gemini_Generated_Image_9q8ial9q8ial9q8i.png",
-            "quote": "",
-            "name": "j",
-            "disclosure": "",
-            "permission": true
-          }
-        },
-        "testimonial_KQeegU": {
-          "type": "testimonial",
-          "disabled": true,
-          "settings": {
-            "photo": "shopify://shop_images/Gemini_Generated_Image_9q8ial9q8ial9q8i.png",
-            "quote": "",
-            "name": "j",
-            "disclosure": "",
-            "permission": true
-          }
-        }
-      },
-      "block_order": [
-        "testimonial_TWqjNQ",
-        "testimonial_XbyRtm",
-        "testimonial_bqeUGL",
-        "testimonial_dHtiji",
-        "testimonial_KQeegU"
-      ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Customer testimonials",
         "heading": "Real people. Real mornings.",
@@ -741,50 +681,6 @@
         "bg_color": "#241b17",
         "text_color": "#f7f3ed",
         "accent_color": "#c5a880",
-        "padding": 48
-      }
-    },
-    "reviews": {
-      "type": "cro-reviews",
-      "blocks": {
-        "review_F4E4GK": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "title": "h",
-            "quote": "hh",
-            "name": "",
-            "date": "",
-            "verified": false,
-            "disclosure": ""
-          }
-        }
-      },
-      "block_order": [
-        "review_F4E4GK"
-      ],
-      "disabled": true,
-      "settings": {
-        "eyebrow": "Reviews",
-        "heading": "In their own words",
-        "text": "",
-        "verified_label": "Verified buyer",
-        "results_note": "<p>Reviews reflect individual experiences. Results vary. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>",
-        "show_empty": true,
-        "empty_heading": "We'd rather show you no reviews than fake ones",
-        "empty_text": "<p>Shrevara is new, and our first customers are just getting started. As their reviews come in, they'll appear right here.</p>",
-        "promise_1_title": "Real customers only",
-        "promise_1_text": "No paid actors, no invented names, no stock photos.",
-        "promise_2_title": "The critical ones too",
-        "promise_2_text": "We won't hide a review because it isn't five stars.",
-        "promise_3_title": "90 days to judge for yourself",
-        "promise_3_text": "Until you can read their experience, try your own, covered by our guarantee.",
-        "button_label": "Share your experience",
-        "button_link": "/pages/contact",
-        "bg_color": "#f7f3ed",
-        "text_color": "#241b17",
-        "accent_color": "#8a5436",
-        "star_color": "#c98a2b",
         "padding": 48
       }
     },
@@ -958,7 +854,6 @@
     "comparison",
     "lab_testing",
     "ugc_testimonials",
-    "reviews",
     "faq",
     "guarantee",
     "final_cta",
