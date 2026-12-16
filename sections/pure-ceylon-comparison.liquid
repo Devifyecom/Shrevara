@@ -1,0 +1,325 @@
+{%- comment -%}
+  Pure Ceylon - Comparison table ("Pure Ceylon vs. Other Brands")
+  File: sections/pure-ceylon-comparison.liquid
+  Fonts: section heading + column titles Merriweather; cells, checklist, button, guarantee Figtree.
+  Brand colors: section #B87D56 | our column #8A5436 | other column #FFFCF8 | text #241B17 | cream #F7F3ED
+  Desktop: 1080px, 2 columns (40px gap): comparison table left (our column + other brands, 12px apart,
+  product images overlapping the header tops), heading + checklist + button + guarantee right.
+  Mobile (<=767px): heading, table, button + guarantee (checklist hidden, like the reference).
+  Clean code: every selector and script is scoped to #pccp-{{ section.id }}; nothing outside is touched.
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+-%}
+
+{%- if s.load_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Merriweather:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+{%- style -%}
+  #pccp-{{ sid }} {
+    --pccp-bg: {{ s.bg_color }};
+    --pccp-ours: {{ s.ours_color }};
+    --pccp-ours-text: {{ s.ours_text_color }};
+    --pccp-other: {{ s.other_color }};
+    --pccp-other-text: {{ s.text_color }};
+    --pccp-other-line: {{ s.text_color | color_modify: 'alpha', 0.12 }};
+    --pccp-cross: {{ s.cross_color }};
+    --pccp-light: {{ s.light_text_color }};
+    --pccp-btn: {{ s.button_color }};
+    --pccp-btn-text: {{ s.button_text_color }};
+    --pccp-head: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --pccp-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0 !important; border: 0 !important;
+    padding: {{ s.padding_top }}px 24px {{ s.padding_bottom }}px !important;
+    background: var(--pccp-bg) !important; color: var(--pccp-light);
+    -webkit-font-smoothing: antialiased;
+  }
+  #pccp-{{ sid }}, #pccp-{{ sid }} *, #pccp-{{ sid }} *::before, #pccp-{{ sid }} *::after { box-sizing: border-box; }
+  #pccp-{{ sid }} .pccp-inner {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center;
+    max-width: {{ s.max_width }}px; margin: 0 auto; padding: 0; border: 0 !important; background: none !important;
+  }
+
+  /* Table */
+  #pccp-{{ sid }} .pccp-table-wrap { min-width: 0; margin: 72px 0 0; padding: 0; border: 0 !important; background: none !important; box-shadow: none !important; overflow: visible; }
+  #pccp-{{ sid }} table.pccp-table {
+    width: calc(100% + 24px); margin: 0 -12px !important; table-layout: fixed;
+    border-collapse: separate !important; border-spacing: 12px 0 !important; border: 0 !important; background: none !important;
+  }
+  #pccp-{{ sid }} .pccp-table tr { background: none !important; border: 0 !important; }
+  #pccp-{{ sid }} .pccp-table th, #pccp-{{ sid }} .pccp-table td {
+    width: 50%; margin: 0; text-align: center; box-sizing: border-box; text-transform: none !important; font-style: normal !important;
+  }
+  #pccp-{{ sid }} .pccp-table thead th { padding: 18px 12px 16px !important; vertical-align: bottom; }
+  #pccp-{{ sid }} .pccp-th-ours {
+    background: var(--pccp-ours) !important; border: 0 !important; border-radius: 12px 12px 0 0 !important;
+    border-bottom: 1px solid {{ s.ours_text_color | color_modify: 'alpha', 0.45 }} !important;
+  }
+  #pccp-{{ sid }} .pccp-th-other {
+    position: relative; background: var(--pccp-other) !important; border-radius: 12px 12px 0 0 !important;
+    border: 1.5px solid var(--pccp-other-line) !important;
+  }
+  #pccp-{{ sid }} .pccp-header-img { position: relative; z-index: 5; display: block; margin: -72px auto 10px; }
+  #pccp-{{ sid }} .pccp-header-img img { display: block; width: 100% !important; height: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; object-fit: contain; }
+  #pccp-{{ sid }} .pccp-th-ours .pccp-header-img { width: 120px; }
+  #pccp-{{ sid }} .pccp-th-other .pccp-header-img { width: 100px; }
+  #pccp-{{ sid }} .pccp-col-label {
+    display: block; margin: 0; padding: 0;
+    font-family: var(--pccp-head) !important; font-size: 18px !important; line-height: 1.3 !important; font-weight: 500 !important; letter-spacing: 0 !important;
+  }
+  #pccp-{{ sid }} .pccp-th-ours .pccp-col-label { color: var(--pccp-ours-text) !important; }
+  #pccp-{{ sid }} .pccp-th-other .pccp-col-label { color: {{ s.text_color | color_modify: 'alpha', 0.72 }} !important; }
+
+  #pccp-{{ sid }} .pccp-table tbody td {
+    padding: 14px 12px !important; vertical-align: middle;
+    font-family: var(--pccp-body) !important; font-size: 13.5px !important; line-height: 1.35 !important; font-weight: 500 !important; letter-spacing: .02em !important;
+  }
+  #pccp-{{ sid }} td.pccp-td-ours {
+    background: var(--pccp-ours) !important; color: var(--pccp-ours-text) !important;
+    border: 0 !important; border-bottom: 1px solid {{ s.ours_text_color | color_modify: 'alpha', 0.45 }} !important; border-radius: 0 !important;
+  }
+  #pccp-{{ sid }} td.pccp-td-other {
+    background: var(--pccp-other) !important; color: var(--pccp-other-text) !important; border-radius: 0 !important;
+    border: 1.5px solid var(--pccp-other-line) !important; border-top: 0 !important;
+  }
+  #pccp-{{ sid }} .pccp-table tbody tr:last-child td.pccp-td-ours { border-bottom: 0 !important; border-radius: 0 0 12px 12px !important; }
+  #pccp-{{ sid }} .pccp-table tbody tr:last-child td.pccp-td-other { border-radius: 0 0 12px 12px !important; }
+  #pccp-{{ sid }} .pccp-icon { display: block; width: 26px; height: 26px; margin: 0 auto 6px; color: var(--pccp-ours-text); opacity: .92; }
+  #pccp-{{ sid }} .pccp-icon svg, #pccp-{{ sid }} .pccp-icon img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; object-fit: contain; }
+  #pccp-{{ sid }} .pccp-cross {
+    display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: 0 auto 6px; border-radius: 50%;
+    background: var(--pccp-cross) !important;
+  }
+  #pccp-{{ sid }} .pccp-cross svg { display: block; width: 10px; height: 10px; stroke: var(--pccp-other); fill: none; }
+  #pccp-{{ sid }} .pccp-cell-text { display: block; color: inherit !important; }
+
+  /* Info */
+  #pccp-{{ sid }} .pccp-info { display: flex; flex-direction: column; gap: 20px; min-width: 0; margin: 0; padding: 0; border: 0 !important; background: none !important; text-align: left; }
+  #pccp-{{ sid }} h2.pccp-heading {
+    margin: 0 !important; padding: 0 !important;
+    font-family: var(--pccp-head) !important; font-size: clamp(22px, 2.6vw, 30px) !important; line-height: 1.3 !important; font-weight: 500 !important;
+    letter-spacing: -.01em !important; color: var(--pccp-light) !important; text-transform: none !important; text-align: left !important;
+  }
+  #pccp-{{ sid }} ul.pccp-checklist { display: flex; flex-direction: column; gap: 14px; margin: 0 !important; padding: 0 !important; list-style: none !important; border: 0 !important; background: none !important; }
+  #pccp-{{ sid }} li.pccp-check {
+    display: flex; align-items: flex-start; gap: 12px; margin: 0 !important; padding: 0 !important; list-style: none !important; border: 0 !important; background: none !important;
+    font-family: var(--pccp-body); font-size: 15px; line-height: 1.5; letter-spacing: .02em; color: var(--pccp-light); text-transform: none !important;
+  }
+  #pccp-{{ sid }} li.pccp-check::before, #pccp-{{ sid }} li.pccp-check::marker { content: none !important; display: none !important; }
+  #pccp-{{ sid }} .pccp-check-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--pccp-light) !important; }
+  #pccp-{{ sid }} .pccp-check-icon svg { display: block; width: 11px; height: 11px; stroke: var(--pccp-bg); fill: none; }
+  #pccp-{{ sid }} .pccp-check-text { flex: 1; color: inherit !important; font-weight: 400; }
+  #pccp-{{ sid }} .pccp-check-text strong { font-weight: 500 !important; color: inherit !important; }
+
+  #pccp-{{ sid }} .pccp-cta { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; border: 0 !important; background: none !important; }
+  #pccp-{{ sid }} .pccp-btn {
+    display: block !important; width: 100%; margin: 0 !important; padding: 17px 32px !important; border: 0 !important; border-radius: 999px !important;
+    background: var(--pccp-btn) !important; box-shadow: none !important; color: var(--pccp-btn-text) !important; cursor: pointer; text-align: center; text-decoration: none !important;
+    font-family: var(--pccp-body) !important; font-size: 16px !important; line-height: 1.3 !important; font-weight: 500 !important; letter-spacing: .01em !important; text-transform: none !important;
+    transition: opacity .2s ease, transform .15s ease;
+  }
+  #pccp-{{ sid }} .pccp-btn:hover { opacity: .9; transform: scale(1.02); }
+  #pccp-{{ sid }} .pccp-btn:focus-visible { outline: 2px solid var(--pccp-light); outline-offset: 3px; }
+  #pccp-{{ sid }} p.pccp-guarantee {
+    display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pccp-body) !important; font-size: 14.5px !important; line-height: 1.4 !important; font-weight: 500 !important; letter-spacing: .02em !important;
+    color: var(--pccp-light) !important; opacity: .92; text-transform: none !important;
+  }
+  #pccp-{{ sid }} p.pccp-guarantee span { color: inherit !important; }
+  #pccp-{{ sid }} p.pccp-guarantee svg { display: block; flex: 0 0 15px; width: 15px; height: 15px; fill: currentColor; }
+
+  @media (max-width: 767px) {
+    #pccp-{{ sid }} { padding: 53px 16px !important; }
+    #pccp-{{ sid }} .pccp-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    #pccp-{{ sid }} .pccp-info { display: contents; }
+    #pccp-{{ sid }} h2.pccp-heading { order: 1; width: 100%; margin-bottom: 12px !important; font-size: 25px !important; text-align: center !important; }
+    #pccp-{{ sid }} .pccp-table-wrap { order: 2; width: 100%; margin-top: 52px; }
+    #pccp-{{ sid }} ul.pccp-checklist { display: none !important; }
+    #pccp-{{ sid }} .pccp-cta { order: 3; width: 100%; margin-top: 12px; }
+    #pccp-{{ sid }} .pccp-header-img { margin-top: -52px; }
+    #pccp-{{ sid }} .pccp-th-ours .pccp-header-img { width: 90px; }
+    #pccp-{{ sid }} .pccp-th-other .pccp-header-img { width: 75px; }
+    #pccp-{{ sid }} .pccp-col-label { font-size: 17px !important; }
+    #pccp-{{ sid }} .pccp-table tbody td { padding: 12px 8px !important; font-size: 12px !important; }
+    #pccp-{{ sid }} .pccp-icon { width: 22px; height: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #pccp-{{ sid }} .pccp-btn { transition: none; }
+    #pccp-{{ sid }} .pccp-btn:hover { transform: none; }
+  }
+{%- endstyle -%}
+
+{%- capture cross_svg -%}<span class="pccp-cross" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>{%- endcapture -%}
+
+<section id="pccp-{{ sid }}" class="pccp">
+  <div class="pccp-inner">
+    <div class="pccp-table-wrap">
+      <table class="pccp-table">
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">{{ s.heading | escape }}</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="pccp-th-ours">
+              {%- if s.ours_image != blank -%}<span class="pccp-header-img">{{ s.ours_image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '180, 240, 300', sizes: '120px', alt: '' }}</span>{%- endif -%}
+              <span class="pccp-col-label">{{ s.ours_label | escape }}</span>
+            </th>
+            <th scope="col" class="pccp-th-other">
+              {%- if s.other_image != blank -%}<span class="pccp-header-img">{{ s.other_image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 200, 300', sizes: '100px', alt: '' }}</span>{%- endif -%}
+              <span class="pccp-col-label">{{ s.other_label | escape }}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'row' -%}
+              <tr {{ block.shopify_attributes }}>
+                <td class="pccp-td-ours">
+                  <span class="pccp-icon" aria-hidden="true">
+                    {%- if block.settings.icon_image != blank -%}
+                      {{ block.settings.icon_image | image_url: width: 52 | image_tag: loading: 'lazy', alt: '' }}
+                    {%- else -%}
+                      {%- case block.settings.icon -%}
+                        {%- when 'microscope' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h12M9 17h6M12 17v4"/><path d="M10 3l4 2-3 6-4-2z"/><path d="M15.5 9.5a6 6 0 0 1-3.5 7.5"/><circle cx="8" cy="13.5" r="2.5"/></svg>
+                        {%- when 'shield' -%}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15-4-4 1.41-1.41L10 13.17l6.59-6.59L18 8l-8 8z"/></svg>
+                        {%- when 'leaf' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-9 6-15 15-16-1 9-7 15-15 16z"/><path d="M5 20 14 11"/></svg>
+                        {%- when 'badge' -%}<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 1 2.6 1.9 3.2-.2 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.2L12 23l-2.6-1.9-3.2.2-1-3-2.6-1.9 1-3-1-3 2.6-1.9 1-3 3.2.2z"/><path d="m8 12 3 3 5-6" fill="none" stroke="{{ s.ours_color }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        {%- when 'drop' -%}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s7 7.5 7 13a7 7 0 0 1-14 0C5 9.5 12 2 12 2z"/><path d="M9 15.5a3 3 0 0 0 3 3" fill="none" stroke="{{ s.ours_color }}" stroke-width="1.6" stroke-linecap="round"/></svg>
+                        {%- else -%}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.9 13.1a5 5 0 0 1 0-7.1l1.1-1.1a5 5 0 0 1 7.1 0L19.1 11a5 5 0 0 1 0 7.1l-1.1 1.1a5 5 0 0 1-7.1 0z" opacity=".95"/><path d="m8.5 8.5 7 7" stroke="{{ s.ours_color }}" stroke-width="1.6"/></svg>
+                      {%- endcase -%}
+                    {%- endif -%}
+                  </span>
+                  <span class="pccp-cell-text">{{ block.settings.ours | escape }}</span>
+                </td>
+                <td class="pccp-td-other">{{ cross_svg }}<span class="pccp-cell-text">{{ block.settings.other | escape }}</span></td>
+              </tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pccp-info">
+      {%- if s.heading != blank -%}<h2 class="pccp-heading">{{ s.heading | escape }}</h2>{%- endif -%}
+      <ul class="pccp-checklist">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'point' -%}
+            <li class="pccp-check" {{ block.shopify_attributes }}>
+              <span class="pccp-check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="pccp-check-text"><strong>{{ block.settings.title | escape }}&mdash;</strong>{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      <div class="pccp-cta">
+        {%- if s.button_label != blank -%}
+          {%- if s.button_link != blank -%}
+            <a class="pccp-btn" href="{{ s.button_link }}">{{ s.button_label | escape }}</a>
+          {%- else -%}
+            <button type="button" class="pccp-btn" data-pccp-cta>{{ s.button_label | escape }}</button>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if s.guarantee_text != blank -%}
+          <p class="pccp-guarantee"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15-4-4 1.41-1.41L10 13.17l6.59-6.59L18 8l-8 8z"/></svg><span>{{ s.guarantee_text | escape }}</span></p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('pccp-{{ sid }}');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    var cta = root.querySelector('[data-pccp-cta]');
+    if (!cta) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cta.addEventListener('click', function () {
+      var target = document.querySelector('form[action*="/cart/add"], [data-product-form], .product-form, product-form');
+      if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      else window.location.href = '{{ routes.all_products_collection_url | default: "/collections/all" }}';
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Pure Ceylon Comparison",
+  "tag": "div",
+  "class": "pccp-section",
+  "max_blocks": 14,
+  "settings": [
+    { "type": "header", "content": "Table header" },
+    { "type": "image_picker", "id": "ours_image", "label": "Our product image", "info": "Transparent PNG works best. Sits half above the column." },
+    { "type": "text", "id": "ours_label", "label": "Our column title", "default": "Pure Ceylon" },
+    { "type": "image_picker", "id": "other_image", "label": "Other brands image" },
+    { "type": "text", "id": "other_label", "label": "Other column title", "default": "Other Brands" },
+
+    { "type": "header", "content": "Right side" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pure Ceylon vs. Other Brands" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Try Risk-Free Today" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Leave empty to scroll to the product form on the same page." },
+    { "type": "text", "id": "guarantee_text", "label": "Guarantee line", "default": "90-day money back guarantee" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#B87D56" },
+    { "type": "color", "id": "ours_color", "label": "Our column", "default": "#8A5436" },
+    { "type": "color", "id": "ours_text_color", "label": "Our column text", "default": "#F7F3ED" },
+    { "type": "color", "id": "other_color", "label": "Other column", "default": "#FFFCF8" },
+    { "type": "color", "id": "text_color", "label": "Other column text", "default": "#241B17" },
+    { "type": "color", "id": "cross_color", "label": "Cross icons", "default": "#7A6E68" },
+    { "type": "color", "id": "light_text_color", "label": "Heading, checklist, guarantee", "default": "#FFFCF8" },
+    { "type": "color", "id": "button_color", "label": "Button", "default": "#F7F3ED" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#241B17" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "load_fonts", "label": "Load brand fonts (Merriweather + Figtree)", "default": true },
+    { "type": "range", "id": "max_width", "label": "Content width", "min": 880, "max": 1380, "step": 10, "unit": "px", "default": 1080 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Table row",
+      "limit": 10,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "microscope", "label": "Microscope" }, { "value": "shield", "label": "Shield check" }, { "value": "leaf", "label": "Leaf" }, { "value": "badge", "label": "Badge check" }, { "value": "drop", "label": "Drop" }, { "value": "capsule", "label": "Capsule" } ], "default": "badge" },
+        { "type": "image_picker", "id": "icon_image", "label": "Custom icon (optional)" },
+        { "type": "text", "id": "ours", "label": "Our column", "default": "Our benefit" },
+        { "type": "text", "id": "other", "label": "Other brands column", "info": "Keep comparisons fair and provable.", "default": "Their shortcoming" }
+      ]
+    },
+    {
+      "type": "point",
+      "name": "Checklist point",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Bold title", "default": "Point title" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Short supporting text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pure Ceylon Comparison",
+      "blocks": [
+        { "type": "row", "settings": { "icon": "microscope", "ours": "Research-Backed", "other": "Chasing Trend Over Quality" } },
+        { "type": "row", "settings": { "icon": "shield", "ours": "Independently Lab Tested", "other": "No Verified Testing" } },
+        { "type": "row", "settings": { "icon": "leaf", "ours": "Ultra-Low Coumarin, Clean Formula", "other": "Cheap Cassia High in Coumarin" } },
+        { "type": "row", "settings": { "icon": "badge", "ours": "Full-Strength 12:1 Extract", "other": "Weak Low-Dose Formulas" } },
+        { "type": "row", "settings": { "icon": "drop", "ours": "MCT Oil Enhanced", "other": "Does Not Get Absorbed Properly" } },
+        { "type": "row", "settings": { "icon": "capsule", "ours": "High-Absorption Softgels", "other": "Hard-to-Swallow Capsules" } },
+        { "type": "point", "settings": { "title": "Clinically Studied Ingredients", "text": "Ingredients proven to work" } },
+        { "type": "point", "settings": { "title": "Noticeable Support Within Weeks", "text": "Feel a difference in weeks" } },
+        { "type": "point", "settings": { "title": "Built for Long-Term Use, Not Quick Fixes", "text": "Not just symptom relief" } },
+        { "type": "point", "settings": { "title": "Clean & Pure Ingredients", "text": "No fillers, GMOs, or unnecessary additives" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

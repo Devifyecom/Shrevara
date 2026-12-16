@@ -1,0 +1,600 @@
+{%- comment -%}
+  Pure Ceylon - Science film (video chapters)
+  File: sections/pure-ceylon-science.liquid
+  Fonts: headings Merriweather; body, tabs (buttons), scroll cue Figtree.
+  Desktop: full-bleed video per chapter, dark left shade, copy left (eyebrow, 2-line heading, body),
+  chapter tabs (number, label, progress bar) + round pause button at the bottom, "Scroll to explore" cue.
+  Mobile (<=749px): video on top (9:10), copy overlaps its lower part, tabs + pause below on a dark background.
+  Behavior: "Scroll step" (default) pins the section; each scroll (wheel notch, swipe, arrow/space key) moves exactly
+  one chapter, and scrolling after the last chapter continues to the next section (scrolling up before the first
+  chapter returns to the previous one). "Scroll smooth" pins the section and moves through the chapters as the visitor scrolls, on desktop
+  and mobile (bars fill with the scroll; finished chapters stay full). If a theme wrapper blocks position:sticky,
+  a JS pin takes over. On phones too short for the layout it falls back to auto-play. "Auto-play" advances on a timer.
+  Tabs jump to a chapter; the round button pauses / plays the video.
+  Clean code: every selector and script is scoped to #pcf-{{ section.id }}; nothing outside is touched.
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+  assign chapter_count = 0
+  for block in section.blocks
+    if block.type == 'chapter'
+      assign chapter_count = chapter_count | plus: 1
+    endif
+  endfor
+  assign shade_a = s.shade_opacity | divided_by: 100.0
+  assign shade_mid = shade_a | times: 0.6
+  assign mshade = s.mobile_shade | divided_by: 100.0
+  assign track_steps = chapter_count | at_least: 1
+  if s.mode == 'step'
+    assign track_steps = chapter_count | minus: 1 | at_least: 1
+  endif
+-%}
+
+{%- if s.load_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Merriweather:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+{%- style -%}
+  #pcf-{{ sid }} {
+    --pcf-text: {{ s.text_color }};
+    --pcf-eyebrow: {{ s.eyebrow_color }};
+    --pcf-bar: {{ s.bar_color }};
+    --pcf-bar-track: {{ s.text_color | color_modify: 'alpha', 0.25 }};
+    --pcf-dark: {{ s.dark_color }};
+    --pcf-dark-m: {{ s.mobile_bg }};
+    --pcf-head: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --pcf-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --pcf-h: {{ s.desktop_height }}vh;
+    --pcf-pin-h: max(600px, var(--pcf-h));
+    --pcf-step: {{ s.scroll_step }}vh;
+    position: relative; margin: 0 !important; padding: 0 !important; border: 0 !important;
+    background: var(--pcf-dark) !important; color: var(--pcf-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  #pcf-{{ sid }}, #pcf-{{ sid }} *, #pcf-{{ sid }} *::before, #pcf-{{ sid }} *::after { box-sizing: border-box; }
+  #pcf-{{ sid }} .pcf-track { position: relative; margin: 0; padding: 0; border: 0 !important; background: none !important; }
+  #pcf-{{ sid }} .pcf-pin {
+    position: relative; height: var(--pcf-pin-h); overflow: hidden;
+    margin: 0; padding: 0; border: 0 !important; background: var(--pcf-dark) !important;
+  }
+  /* Scroll mode: the track gives each chapter its own scroll distance while the pin stays on screen */
+  #pcf-{{ sid }}.is-pinned .pcf-track { height: calc(var(--pcf-pin-h) + {{ track_steps }} * var(--pcf-step)); }
+  /* step mode: bars of finished + current chapters fill with a short animation */
+  #pcf-{{ sid }}[data-mode="step"] .pcf-bar::after { transition: transform .6s cubic-bezier(.25,.46,.45,.94); }
+  #pcf-{{ sid }}.is-pinned .pcf-pin { position: sticky; top: 0; }
+  /* Fallback when a theme wrapper blocks position: sticky (overflow hidden/auto) */
+  #pcf-{{ sid }}.is-pinned.pin-js .pcf-pin { position: absolute; top: 0; left: 0; right: 0; }
+  #pcf-{{ sid }}.is-pinned.pin-js.pin-fixed .pcf-pin { position: fixed; top: 0; left: var(--pcf-left, 0); right: auto; width: var(--pcf-width, 100%); }
+  #pcf-{{ sid }}.is-pinned.pin-js.pin-end .pcf-pin { position: absolute; top: auto; bottom: 0; left: 0; right: 0; }
+
+  /* Chapters (stacked, cross-fade) */
+  #pcf-{{ sid }} .pcf-stage { position: absolute; inset: 0; margin: 0; padding: 0; border: 0 !important; background: none !important; }
+  #pcf-{{ sid }} .pcf-chapter {
+    position: absolute; inset: 0; margin: 0; padding: 0; border: 0 !important; background: none !important;
+    opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s;
+  }
+  #pcf-{{ sid }} .pcf-chapter.is-active { opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s; }
+  #pcf-{{ sid }} .pcf-media { position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; border: 0 !important; background: var(--pcf-dark) !important; overflow: hidden; }
+  #pcf-{{ sid }} .pcf-media video, #pcf-{{ sid }} .pcf-media img, #pcf-{{ sid }} .pcf-media svg {
+    display: block; width: 100% !important; height: 100% !important; max-width: none !important;
+    object-fit: cover; object-position: {{ s.media_position }}; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  }
+  #pcf-{{ sid }} .pcf-shade {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none; margin: 0; padding: 0; border: 0 !important;
+    background: linear-gradient(90deg, {{ s.dark_color | color_modify: 'alpha', shade_a }} 0%, {{ s.dark_color | color_modify: 'alpha', shade_mid }} 32%, {{ s.dark_color | color_modify: 'alpha', 0 }} 62%) !important;
+  }
+
+  /* Copy */
+  #pcf-{{ sid }} .pcf-copy {
+    position: absolute; z-index: 2; left: 36px; top: 0; bottom: 149px; width: min(560px, calc(100% - 72px));
+    display: flex; flex-direction: column; justify-content: center;
+    margin: 0; padding: 0; border: 0 !important; background: none !important; text-align: left;
+  }
+  #pcf-{{ sid }} p.pcf-eyebrow {
+    margin: 0 !important; padding: 0 !important;
+    font-family: var(--pcf-body) !important; font-size: 12px !important; line-height: 1.4 !important; font-weight: 500 !important;
+    letter-spacing: .2em !important; text-transform: uppercase !important; color: var(--pcf-eyebrow) !important; text-align: left !important;
+  }
+  #pcf-{{ sid }} h2.pcf-heading {
+    margin: 18px 0 0 !important; padding: 0 !important;
+    font-family: var(--pcf-head) !important; font-size: 56px !important; line-height: 1.15 !important; font-weight: 500 !important;
+    letter-spacing: -.01em !important; text-transform: none !important; color: var(--pcf-text) !important; text-align: left !important;
+  }
+  #pcf-{{ sid }} h2.pcf-heading span { display: block; color: inherit !important; font: inherit !important; letter-spacing: inherit !important; }
+  #pcf-{{ sid }} .pcf-text {
+    max-width: 470px; margin: 17px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcf-body); font-size: 20px; line-height: 1.5; font-weight: 400; letter-spacing: .01em;
+    color: var(--pcf-text); text-transform: none !important;
+  }
+  #pcf-{{ sid }} .pcf-text p { margin: 0 !important; padding: 0 !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; text-transform: none !important; }
+  #pcf-{{ sid }} .pcf-text p + p { margin-top: 10px !important; }
+
+  /* Controls */
+  #pcf-{{ sid }} .pcf-controls {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 101px;
+    margin: 0; padding: 0 20px; border: 0 !important; background: none !important;
+  }
+  #pcf-{{ sid }} .pcf-controls-row {
+    display: flex; align-items: center; gap: 28px; max-width: 1168px; margin: 0 auto; padding: 0; border: 0 !important; background: none !important;
+  }
+  #pcf-{{ sid }} .pcf-tabs {
+    display: grid; grid-template-columns: repeat({{ chapter_count | at_least: 1 }}, minmax(0, 228px)); gap: 22px;
+    flex: 0 1 auto; margin: 0; padding: 0; border: 0 !important; background: none !important;
+  }
+  #pcf-{{ sid }} button.pcf-tab {
+    display: block; width: 100%; min-width: 0; margin: 0 !important; padding: 0 !important;
+    border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    color: var(--pcf-text) !important; text-align: left !important; cursor: pointer;
+    font-family: var(--pcf-body) !important; text-transform: none !important; letter-spacing: 0 !important;
+  }
+  #pcf-{{ sid }} .pcf-tab-head { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; overflow: hidden; }
+  #pcf-{{ sid }} .pcf-tab-num { font-size: 13px; line-height: 1.3; font-weight: 500; letter-spacing: .04em; color: var(--pcf-text); opacity: .62; }
+  #pcf-{{ sid }} .pcf-tab-label { font-size: 17px; line-height: 1.3; font-weight: 500; color: var(--pcf-text); overflow: hidden; text-overflow: ellipsis; }
+  #pcf-{{ sid }} .pcf-bar { position: relative; display: block; height: 3px; margin-top: 14px; border-radius: 2px; background: var(--pcf-bar-track); overflow: hidden; }
+  #pcf-{{ sid }} .pcf-bar::after {
+    content: ""; position: absolute; inset: 0; background: var(--pcf-bar); border-radius: inherit;
+    transform-origin: left center; transform: scaleX(var(--pcf-fill, 0));
+  }
+  #pcf-{{ sid }} button.pcf-tab:focus-visible, #pcf-{{ sid }} button.pcf-pause:focus-visible, #pcf-{{ sid }} button.pcf-cue:focus-visible {
+    outline: 2px solid var(--pcf-bar) !important; outline-offset: 4px;
+  }
+  #pcf-{{ sid }} button.pcf-pause {
+    position: relative; flex: 0 0 43px; width: 43px; height: 43px; margin: 0 !important; padding: 0 !important;
+    border: 1px solid {{ s.text_color | color_modify: 'alpha', 0.6 }} !important; border-radius: 50% !important;
+    background: {{ s.dark_color | color_modify: 'alpha', 0.15 }} !important; box-shadow: none !important; color: var(--pcf-text) !important; cursor: pointer;
+  }
+  #pcf-{{ sid }} .pcf-pause-icon { position: absolute; left: 50%; top: 50%; width: 12px; height: 14px; transform: translate(-50%, -50%); }
+  #pcf-{{ sid }} .pcf-pause-icon::before, #pcf-{{ sid }} .pcf-pause-icon::after {
+    content: ""; position: absolute; top: 0; width: 4px; height: 14px; border-radius: 1px; background: var(--pcf-text);
+  }
+  #pcf-{{ sid }} .pcf-pause-icon::before { left: 1px; }
+  #pcf-{{ sid }} .pcf-pause-icon::after { right: 1px; }
+  #pcf-{{ sid }}.is-paused .pcf-pause-icon { width: 12px; height: 14px; transform: translate(-40%, -50%); }
+  #pcf-{{ sid }}.is-paused .pcf-pause-icon::before { left: 0; width: 0; height: 0; border-radius: 0; background: none; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent var(--pcf-text); }
+  #pcf-{{ sid }}.is-paused .pcf-pause-icon::after { display: none; }
+  #pcf-{{ sid }} button.pcf-cue {
+    display: block; margin: 24px auto 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+    font-family: var(--pcf-body) !important; font-size: 11px !important; line-height: 1.4 !important; font-weight: 400 !important;
+    letter-spacing: .07em !important; text-transform: none !important; color: var(--pcf-text) !important; opacity: .78; cursor: pointer;
+  }
+
+  @media (max-width: 749px) {
+    #pcf-{{ sid }} { --pcf-pin-h: 100vh; --pcf-pin-h: 100svh; background: var(--pcf-dark-m) !important; }
+    #pcf-{{ sid }} .pcf-pin { height: auto; padding: 0 0 64px !important; background: var(--pcf-dark-m) !important; }
+    #pcf-{{ sid }}.is-pinned .pcf-pin { height: var(--pcf-pin-h); }
+    /* pinned on a phone: scale the layout to the screen height (reference proportions: video 64%, copy from 36.5%) */
+    #pcf-{{ sid }}.is-pinned .pcf-media, #pcf-{{ sid }}.is-pinned .pcf-shade { aspect-ratio: auto; height: 64vh; height: 64svh; }
+    #pcf-{{ sid }}.is-pinned .pcf-copy { padding-top: max(63vw, 36.5vh) !important; padding-top: max(63vw, 36.5svh) !important; }
+    #pcf-{{ sid }}.is-pinned .pcf-controls { position: absolute; left: 0; right: 0; bottom: 11.7vh; bottom: 11.7svh; margin: 0 !important; }
+    #pcf-{{ sid }} .pcf-media { background: var(--pcf-dark-m) !important; }
+    #pcf-{{ sid }} .pcf-stage { position: relative; inset: auto; display: grid; }
+    #pcf-{{ sid }} .pcf-chapter { position: relative; inset: auto; grid-area: 1 / 1; }
+    #pcf-{{ sid }} .pcf-media { position: absolute; inset: 0 0 auto 0; aspect-ratio: 9 / 10; height: auto; }
+    #pcf-{{ sid }} .pcf-shade {
+      inset: 0 0 auto 0; aspect-ratio: 9 / 10; height: auto;
+      background: linear-gradient(180deg, {{ s.dark_color | color_modify: 'alpha', 0 }} 35%, {{ s.dark_color | color_modify: 'alpha', mshade }} 100%) !important;
+    }
+    #pcf-{{ sid }} .pcf-copy { position: relative; left: auto; top: auto; bottom: auto; width: auto; display: block; padding: 63vw 20px 0 !important; }
+    #pcf-{{ sid }} p.pcf-eyebrow { font-size: 8px !important; letter-spacing: .16em !important; }
+    #pcf-{{ sid }} h2.pcf-heading { margin-top: 19px !important; font-size: 26px !important; line-height: 1.22 !important; }
+    #pcf-{{ sid }} .pcf-text { max-width: none; margin-top: 15px !important; font-size: 13px; line-height: 1.45; }
+    #pcf-{{ sid }} .pcf-controls { position: relative; bottom: auto; margin: 16px 0 0 !important; padding: 0 18px 0 19px; }
+    #pcf-{{ sid }} .pcf-controls-row { gap: 12px; max-width: none; }
+    #pcf-{{ sid }} .pcf-tabs { flex: 1 1 auto; grid-template-columns: repeat({{ chapter_count | at_least: 1 }}, minmax(0, 1fr)); gap: 12px; }
+    #pcf-{{ sid }} .pcf-tab-head { display: block; white-space: normal; }
+    #pcf-{{ sid }} .pcf-tab-num { display: block; font-size: 9px; line-height: 1.3; }
+    #pcf-{{ sid }} .pcf-tab-label { display: block; margin-top: 6px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; text-overflow: clip; letter-spacing: -.01em !important; }
+    #pcf-{{ sid }} .pcf-bar { height: 2.5px; margin-top: 4px; }
+    #pcf-{{ sid }} button.pcf-pause { flex: 0 0 27px; width: 27px; height: 27px; }
+    #pcf-{{ sid }} .pcf-pause-icon { width: 8px; height: 10px; }
+    #pcf-{{ sid }} .pcf-pause-icon::before, #pcf-{{ sid }} .pcf-pause-icon::after { width: 3px; height: 10px; }
+    #pcf-{{ sid }}.is-paused .pcf-pause-icon::before { border-width: 5px 0 5px 8px; }
+    #pcf-{{ sid }} button.pcf-cue { margin-top: 12px !important; font-size: 10px !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #pcf-{{ sid }} .pcf-chapter, #pcf-{{ sid }} .pcf-chapter.is-active { transition: none; }
+  }
+{%- endstyle -%}
+
+<section
+  id="pcf-{{ sid }}"
+  class="pcf"
+  data-mode="{{ s.mode }}"
+  data-duration="{{ s.duration }}"
+  aria-label="{{ s.aria_label | escape }}"
+>
+  <div class="pcf-track">
+    <div class="pcf-pin">
+      <div class="pcf-stage">
+        {%- assign ci = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'chapter' -%}
+            <div class="pcf-chapter{% if ci == 0 %} is-active{% endif %}" data-chapter="{{ ci }}" id="pcf-{{ sid }}-ch-{{ ci }}" role="tabpanel" aria-labelledby="pcf-{{ sid }}-tab-{{ ci }}" {{ block.shopify_attributes }}>
+              <div class="pcf-media">
+                {%- if block.settings.video != blank -%}
+                  {{ block.settings.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'metadata', image_size: '1600x' }}
+                {%- elsif block.settings.video_url != blank -%}
+                  <video muted loop playsinline preload="metadata"{% if block.settings.image != blank %} poster="{{ block.settings.image | image_url: width: 1600 }}"{% endif %} aria-hidden="true"><source src="{{ block.settings.video_url | escape }}" type="video/mp4"></video>
+                {%- elsif block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 1920 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600, 1920', sizes: '100vw', alt: '' }}
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
+              <div class="pcf-shade" aria-hidden="true"></div>
+              <div class="pcf-copy">
+                {%- if block.settings.eyebrow != blank -%}<p class="pcf-eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+                {%- if block.settings.heading != blank or block.settings.heading_2 != blank -%}
+                  <h2 class="pcf-heading">{% if block.settings.heading != blank %}<span>{{ block.settings.heading | escape }}</span>{% endif %}{% if block.settings.heading_2 != blank %}<span>{{ block.settings.heading_2 | escape }}</span>{% endif %}</h2>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}<div class="pcf-text">{{ block.settings.text }}</div>{%- endif -%}
+              </div>
+            </div>
+            {%- assign ci = ci | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if chapter_count > 0 -%}
+        <div class="pcf-controls">
+          <div class="pcf-controls-row">
+            <div class="pcf-tabs" role="tablist" aria-label="{{ s.aria_label | escape }}">
+              {%- assign ti = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'chapter' -%}
+                  {%- assign num = ti | plus: 1 -%}
+                  <button type="button" class="pcf-tab" role="tab" id="pcf-{{ sid }}-tab-{{ ti }}" aria-controls="pcf-{{ sid }}-ch-{{ ti }}" aria-selected="{% if ti == 0 %}true{% else %}false{% endif %}" data-tab="{{ ti }}">
+                    <span class="pcf-tab-head"><span class="pcf-tab-num">{% if num < 10 %}0{% endif %}{{ num }}</span><span class="pcf-tab-label">{{ block.settings.tab_label | escape }}</span></span>
+                    <span class="pcf-bar" aria-hidden="true"></span>
+                  </button>
+                  {%- assign ti = ti | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <button type="button" class="pcf-pause" aria-label="{{ s.pause_label | escape }}" data-label-pause="{{ s.pause_label | escape }}" data-label-play="{{ s.play_label | escape }}"><span class="pcf-pause-icon" aria-hidden="true"></span></button>
+          </div>
+          {%- if s.show_cue and s.cue_text != blank -%}
+            <button type="button" class="pcf-cue">{{ s.cue_text | escape }} &darr;</button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('pcf-{{ sid }}');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+
+    var chapters = Array.prototype.slice.call(root.querySelectorAll('.pcf-chapter'));
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.pcf-tab'));
+    var pauseBtn = root.querySelector('.pcf-pause');
+    var cue = root.querySelector('.pcf-cue');
+    var track = root.querySelector('.pcf-track');
+    var pin = root.querySelector('.pcf-pin');
+    var n = chapters.length;
+    if (!n || !track || !pin) return;
+
+    var duration = Math.max(2, parseFloat(root.dataset.duration) || 8) * 1000;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var desktopMq = window.matchMedia('(min-width: 750px)');
+    var idx = 0, elapsed = 0, last = 0, visible = false, paused = reduce, ticking = false, alive = true;
+
+    function wantsScroll() { return root.dataset.mode === 'scroll' || root.dataset.mode === 'step'; }
+    function stepMode() { return root.dataset.mode === 'step' && pinned(); }
+    function pinned() { return root.classList.contains('is-pinned'); }
+    function videoAt(i) { return chapters[i] && chapters[i].querySelector('video'); }
+
+    /* position: sticky silently fails inside overflow hidden/auto wrappers; detect and switch to a JS pin */
+    function stickyBlocked() {
+      for (var el = root.parentElement; el && el !== document.body; el = el.parentElement) {
+        var cs = getComputedStyle(el);
+        if (/(hidden|auto|scroll)/.test(cs.overflowY + ' ' + cs.overflowX)) return true;
+      }
+      return false;
+    }
+
+    function evaluatePin() {
+      var on = false;
+      if (wantsScroll()) {
+        if (desktopMq.matches) { on = true; }
+        else {
+          /* mobile: pin only if the layout fits one screen, otherwise fall back to auto-play */
+          root.classList.remove('is-pinned');
+          on = pin.offsetHeight <= window.innerHeight + 1;
+        }
+      }
+      root.classList.toggle('is-pinned', on);
+      root.classList.toggle('pin-js', on && stickyBlocked());
+      if (!on) root.classList.remove('pin-fixed', 'pin-end');
+      update();
+    }
+
+    function syncVideos() {
+      chapters.forEach(function (c, i) {
+        var v = c.querySelector('video');
+        if (!v) return;
+        v.muted = true;
+        if (i === idx + 1) v.preload = 'auto';
+        if (i === idx && visible && !paused) {
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else { v.pause(); }
+      });
+    }
+
+    function setFill(f) {
+      tabs.forEach(function (t, k) {
+        var v = k < idx ? 1 : (k === idx ? Math.max(0, Math.min(1, f)) : 0);
+        t.style.setProperty('--pcf-fill', v);
+      });
+    }
+
+    function go(i, fromScroll) {
+      i = ((i % n) + n) % n;
+      if (i !== idx) {
+        chapters[idx].classList.remove('is-active');
+        var oldV = videoAt(idx); if (oldV) oldV.pause();
+        idx = i;
+        chapters[idx].classList.add('is-active');
+        var v = videoAt(idx); if (v) { try { v.currentTime = 0; } catch (e) {} }
+      }
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === idx ? 'true' : 'false'); t.tabIndex = k === idx ? 0 : -1; });
+      if (!fromScroll) elapsed = 0;
+      syncVideos();
+    }
+
+    function setPaused(p) {
+      paused = p;
+      root.classList.toggle('is-paused', p);
+      if (pauseBtn) pauseBtn.setAttribute('aria-label', p ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause);
+      syncVideos();
+    }
+
+    function span() { return Math.max(1, track.offsetHeight - pin.offsetHeight); }
+    function trackTop() { return track.getBoundingClientRect().top + window.pageYOffset; }
+
+    /* scroll-driven: chapter + bar fill follow the scroll position */
+    function update() {
+      ticking = false;
+      if (!pinned()) return;
+      var r = track.getBoundingClientRect();
+      if (root.classList.contains('pin-js')) {
+        var during = r.top <= 0 && r.bottom >= pin.offsetHeight;
+        root.classList.toggle('pin-fixed', during);
+        root.classList.toggle('pin-end', r.bottom < pin.offsetHeight);
+        if (during) { root.style.setProperty('--pcf-left', r.left + 'px'); root.style.setProperty('--pcf-width', r.width + 'px'); }
+      }
+      var prog = Math.max(0, Math.min(1, -r.top / span()));
+      var i, f;
+      if (stepMode()) { i = Math.round(prog * (n - 1)); f = 1; }
+      else { prog = Math.min(prog, 0.99999); i = Math.min(n - 1, Math.floor(prog * n)); f = prog * n - i; }
+      if (i !== idx) go(i, true);
+      setFill(f);
+      if (stepMode() && !programmatic) scheduleSnap();
+      if (cue) cue.style.opacity = (i === n - 1 && (stepMode() || f > 0.6)) ? '0.35' : '';
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+    /* auto-play timer (auto mode, or mobile when the layout is taller than the screen) */
+    function tick(now) {
+      if (!alive) return;
+      var dt = last ? Math.min(now - last, 100) : 0; last = now;
+      if (!pinned()) {
+        if (visible && !paused) {
+          elapsed += dt;
+          if (elapsed >= duration) go(idx + 1);
+        }
+        setFill(elapsed / duration);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function chapterY(i) { return stepMode() ? trackTop() + span() * i / Math.max(1, n - 1) : trackTop() + span() * (i + 0.04) / n; }
+    var programmatic = false, progTimer = 0;
+    function scrollToChapter(i) {
+      var y = Math.round(chapterY(i));
+      programmatic = true;
+      clearTimeout(progTimer);
+      progTimer = setTimeout(function () { programmatic = false; }, reduce ? 50 : 750);
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    /* ---------- Scroll step: one wheel / swipe / key press = one chapter ---------- */
+    var lockUntil = 0, snapTimer = 0, touchY = null, touchHandled = false, lastWheel = 0, wasInside = false;
+    function inside() {
+      var y = window.pageYOffset, top = trackTop();
+      return y >= top - 2 && y <= top + span() + 2;
+    }
+    function atExit(dir) {
+      var y = window.pageYOffset, top = trackTop();
+      if (dir > 0) return idx === n - 1 && y >= top + span() - 3;
+      return idx === 0 && y <= top + 3;
+    }
+    function locked() { return Date.now() < lockUntil; }
+    function extendLock() { lockUntil = Math.max(lockUntil, Date.now() + 160); }
+    function step(dir) {
+      var now = Date.now();
+      if (now < lockUntil) { extendLock(); return; }
+      lockUntil = now + (reduce ? 300 : 700);
+      /* coming in from above/below: settle on the current chapter first, then step */
+      if (Math.abs(window.pageYOffset - chapterY(idx)) > 3) { scrollToChapter(idx); return; }
+      scrollToChapter(Math.max(0, Math.min(n - 1, idx + dir)));
+    }
+    function scheduleSnap() {
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(function () {
+        if (!stepMode() || programmatic || !inside()) return;
+        var y = chapterY(idx);
+        if (Math.abs(window.pageYOffset - y) > 3) scrollToChapter(idx);
+      }, 160);
+    }
+    function onWheel(e) {
+      if (!stepMode() || Math.abs(e.deltaY) < 2 || e.ctrlKey) return;
+      var dir = e.deltaY > 0 ? 1 : -1, now = Date.now(), gap = now - lastWheel;
+      lastWheel = now;
+      var arriving = !wasInside;
+      wasInside = inside();
+      if (!wasInside) return;
+      /* the same continuous gesture that brought the visitor in only lands on the current chapter */
+      if (arriving && gap < 250) { e.preventDefault(); lockUntil = Date.now() + (reduce ? 300 : 700); scrollToChapter(idx); return; }
+      /* a pause of 250ms+ after the animation finished means a new gesture */
+      if (gap > 250 && !programmatic) lockUntil = 0;
+      /* keep the rest of a trackpad / momentum gesture inside the section; only a new gesture can leave it */
+      if (locked()) { e.preventDefault(); extendLock(); return; }
+      if (atExit(dir)) return;
+      e.preventDefault();
+      step(dir);
+    }
+    function onTouchStart(e) { touchY = stepMode() && inside() ? e.touches[0].clientY : null; touchHandled = false; if (!programmatic) lockUntil = 0; }
+    function onTouchMove(e) {
+      if (touchY === null || !stepMode()) return;
+      var dy = touchY - e.touches[0].clientY, dir = dy > 0 ? 1 : -1;
+      if (Math.abs(dy) < 6) return;
+      if (locked()) { e.preventDefault(); return; }
+      if (atExit(dir)) { touchY = null; return; }
+      e.preventDefault();
+      if (!touchHandled && Math.abs(dy) > 28) { touchHandled = true; step(dir); }
+    }
+    function onTouchEnd() { touchY = null; }
+    function onKey(e) {
+      if (!stepMode() || !inside()) return;
+      var tag = (e.target && e.target.tagName) || '';
+      if (/INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable)) return;
+      var dir = (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) ? 1
+              : (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) ? -1 : 0;
+      if (!dir) return;
+      if (locked()) { e.preventDefault(); return; }
+      if (atExit(dir)) return;
+      e.preventDefault();
+      step(dir);
+    }
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('keydown', onKey);
+
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { if (pinned()) scrollToChapter(k); else go(k); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var next = ((k + d) % n + n) % n;
+        if (pinned()) scrollToChapter(next); else go(next);
+        tabs[next].focus();
+      });
+    });
+
+    if (pauseBtn) pauseBtn.addEventListener('click', function () { setPaused(!paused); });
+
+    if (cue) cue.addEventListener('click', function () {
+      if (pinned() && idx < n - 1) { lockUntil = Date.now() + 800; scrollToChapter(idx + 1); return; }
+      window.scrollTo({ top: track.getBoundingClientRect().bottom + window.pageYOffset, behavior: reduce ? 'auto' : 'smooth' });
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        syncVideos();
+      }, { threshold: 0.15 }).observe(root);
+    } else { visible = true; }
+
+    function onResize() { evaluatePin(); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    if (desktopMq.addEventListener) desktopMq.addEventListener('change', onResize);
+
+    setPaused(paused);
+    go(0);
+    evaluatePin();
+    requestAnimationFrame(tick);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(evaluatePin);
+
+    /* theme editor: selecting a chapter block shows it; unloading the section removes listeners */
+    document.addEventListener('shopify:block:select', function (e) {
+      var c = e.target.closest ? e.target.closest('.pcf-chapter') : null;
+      var i = chapters.indexOf(c);
+      if (i < 0) return;
+      if (pinned()) scrollToChapter(i); else { setPaused(true); go(i); }
+    });
+    document.addEventListener('shopify:section:unload', function (e) {
+      if (!e.target.contains(root)) return;
+      alive = false;
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('keydown', onKey);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Pure Ceylon Science film",
+  "tag": "div",
+  "class": "pcf-section",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "header", "content": "Behavior" },
+    { "type": "select", "id": "mode", "label": "Chapter change", "options": [ { "value": "step", "label": "Scroll step: one scroll = next chapter" }, { "value": "scroll", "label": "Scroll smooth: chapters follow the scroll" }, { "value": "auto", "label": "Auto-play (timer)" } ], "default": "step" },
+    { "type": "range", "id": "scroll_step", "label": "Scroll distance per chapter", "info": "Scroll smooth mode: how far visitors scroll per chapter. Scroll step mode uses it only for the page length.", "min": 40, "max": 150, "step": 10, "unit": "vh", "default": 60 },
+    { "type": "range", "id": "duration", "label": "Seconds per chapter (auto-play)", "min": 3, "max": 20, "step": 1, "unit": "s", "default": 8 },
+    { "type": "text", "id": "aria_label", "label": "Accessible name", "default": "Science chapters" },
+    { "type": "text", "id": "pause_label", "label": "Pause button label", "default": "Pause film" },
+    { "type": "text", "id": "play_label", "label": "Play button label", "default": "Play film" },
+    { "type": "checkbox", "id": "show_cue", "label": "Show scroll cue", "default": true },
+    { "type": "text", "id": "cue_text", "label": "Scroll cue text", "default": "Scroll to explore" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "dark_color", "label": "Dark background and shade (desktop)", "default": "#1F110C" },
+    { "type": "color", "id": "mobile_bg", "label": "Background below video (mobile)", "default": "#1F1721" },
+    { "type": "range", "id": "shade_opacity", "label": "Desktop left shade", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 85 },
+    { "type": "range", "id": "mobile_shade", "label": "Mobile shade under copy", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 0 },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFCF8" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#E6B495" },
+    { "type": "color", "id": "bar_color", "label": "Active progress bar", "default": "#DCA882" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "load_fonts", "label": "Load brand fonts (Merriweather + Figtree)", "default": true },
+    { "type": "range", "id": "desktop_height", "label": "Desktop height", "min": 60, "max": 100, "step": 5, "unit": "vh", "default": 100 },
+    { "type": "select", "id": "media_position", "label": "Video focus", "options": [ { "value": "center center", "label": "Center" }, { "value": "right center", "label": "Right" }, { "value": "left center", "label": "Left" } ], "default": "center center" }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Chapter",
+      "settings": [
+        { "type": "text", "id": "tab_label", "label": "Tab label", "default": "Chapter" },
+        { "type": "video", "id": "video", "label": "Video (Shopify-hosted)", "info": "Muted, looping background. Landscape 16:9." },
+        { "type": "text", "id": "video_url", "label": "Or MP4 URL", "info": "Used when no Shopify video is chosen." },
+        { "type": "image_picker", "id": "image", "label": "Poster / fallback image" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Eyebrow" },
+        { "type": "text", "id": "heading", "label": "Heading line 1", "default": "Heading line one" },
+        { "type": "text", "id": "heading_2", "label": "Heading line 2" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Chapter text.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pure Ceylon Science film",
+      "blocks": [
+        { "type": "chapter", "settings": { "tab_label": "After a meal", "eyebrow": "From your plate to your day", "heading": "Your meals", "heading_2": "become energy.", "text": "<p>Your body turns carbohydrates into glucose, then handles and uses that fuel. Healthy glucose metabolism supports this everyday process.</p>" } },
+        { "type": "chapter", "settings": { "tab_label": "True Ceylon", "eyebrow": "The ingredient behind your support", "heading": "True Ceylon.", "heading_2": "Everyday support.*", "text": "<p>Researchers have studied specific Ceylon extracts and how the body handles glucose. Pure Ceylon brings true Ceylon into a daily formula for healthy glucose metabolism support.*</p>" } },
+        { "type": "chapter", "settings": { "tab_label": "Your daily step", "eyebrow": "Make support second nature", "heading": "A habit that fits.", "heading_2": "A step you can keep.", "text": "<p>One softgel with a meal. That\u2019s your daily step for healthy blood sugar support, alongside the food and movement habits that matter to you.*</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

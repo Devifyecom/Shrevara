@@ -1,0 +1,676 @@
+{% comment %}
+  Section: Brand vs. Others Comparison
+  Description: Split comparison cards + benefit checklist & CTA
+  styled with Warm Alabaster, Oatmeal Linen, Toasted Ceylon, Gilded Bark, and Champagne Brass.
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --color-bg-main: #F7F3ED;
+    --color-surface: #ECE4D8;
+    --color-text-primary: #241B17;
+    --color-brand-primary: #B87D56;
+    --color-cta: #8A5436;
+    --color-cta-hover: #704229;
+    --color-accent-brass: #C5A880;
+
+    --font-heading: 'Merriweather', Georgia, serif;
+    --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-button: 'Figtree', sans-serif;
+    --font-nav: 'Figtree', sans-serif;
+    --font-price: 'Figtree', sans-serif;
+  }
+
+  .ceylon-vs-section-{{ section.id }} {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    padding: {{ section.settings.padding_top }}px 30px {{ section.settings.padding_bottom }}px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .ceylon-vs-container-{{ section.id }} {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    align-items: center;
+  }
+
+  /* Left Half: Two Comparison Columns (Brand vs Others) */
+  .ceylon-vs-tables-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+    width: 100%;
+  }
+
+  /* Primary Brand Column */
+  .ceylon-vs-brand-col-{{ section.id }} {
+    background-color: var(--color-brand-primary);
+    color: var(--color-bg-main);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(36, 27, 23, 0.08);
+  }
+
+  .ceylon-vs-brand-header-{{ section.id }} {
+    padding: 20px 14px 8px;
+    text-align: center;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--color-bg-main);
+    margin: 0;
+  }
+
+  .ceylon-vs-brand-row-{{ section.id }} {
+    padding: 15px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-top: 1px solid rgba(247, 243, 237, 0.35);
+  }
+
+  .ceylon-vs-brand-row-{{ section.id }}:first-of-type {
+    border-top: none;
+    padding-top: 10px;
+    padding-bottom: 18px;
+  }
+
+  .ceylon-vs-brand-icon-{{ section.id }} {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-bg-main);
+  }
+
+  .ceylon-vs-brand-icon-{{ section.id }} svg,
+  .ceylon-vs-brand-icon-{{ section.id }} img {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+    display: block;
+  }
+
+  .ceylon-vs-brand-text-{{ section.id }} {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--color-bg-main);
+    margin: 0;
+  }
+
+  /* Others Column */
+  .ceylon-vs-others-wrap-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .ceylon-vs-others-header-{{ section.id }} {
+    padding: 20px 12px 12px;
+    text-align: center;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+
+  .ceylon-vs-others-card-{{ section.id }} {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-accent-brass);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(36, 27, 23, 0.04);
+  }
+
+  .ceylon-vs-others-row-{{ section.id }} {
+    padding: 15px 12px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--color-accent-brass);
+  }
+
+  .ceylon-vs-others-row-{{ section.id }}:last-child {
+    border-bottom: none;
+  }
+
+  .ceylon-vs-others-icon-{{ section.id }} {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-cta);
+  }
+
+  .ceylon-vs-others-icon-{{ section.id }} svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+    display: block;
+  }
+
+  .ceylon-vs-others-text-{{ section.id }} {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+
+  /* Right Half: Heading, Checklist & CTA */
+  .ceylon-vs-content-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 15px 0;
+  }
+
+  .ceylon-vs-heading-{{ section.id }} {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+    margin: 0 0 32px 0;
+    text-align: left;
+  }
+
+  .ceylon-vs-checklist-{{ section.id }} {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ceylon-vs-check-item-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ceylon-vs-check-icon-{{ section.id }} {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-brand-primary);
+  }
+
+  .ceylon-vs-check-icon-{{ section.id }} svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    display: block;
+  }
+
+  .ceylon-vs-check-text-{{ section.id }} {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+
+  .ceylon-vs-cta-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 36px;
+    margin-bottom: 14px;
+    padding: 14px 24px;
+    background-color: var(--color-cta);
+    color: var(--color-bg-main);
+    border-radius: 8px;
+    font-family: var(--font-button);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(138, 84, 54, 0.22);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .ceylon-vs-cta-{{ section.id }}:hover {
+    background-color: var(--color-cta-hover);
+    color: var(--color-bg-main);
+    transform: translateY(-1px);
+  }
+
+  .ceylon-vs-guarantee-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--color-text-primary);
+  }
+
+  .ceylon-vs-guarantee-{{ section.id }} svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-brand-primary);
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Tablet */
+  @media screen and (max-width: 1024px) {
+    .ceylon-vs-section-{{ section.id }} {
+      padding: 36px 20px;
+    }
+
+    .ceylon-vs-container-{{ section.id }} {
+      gap: 28px;
+    }
+
+    .ceylon-vs-heading-{{ section.id }} {
+      font-size: 30px;
+    }
+  }
+
+  /* Mobile */
+  @media screen and (max-width: 767px) {
+    .ceylon-vs-section-{{ section.id }} {
+      padding: {{ section.settings.padding_top_mobile }}px 15px {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    .ceylon-vs-container-{{ section.id }} {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      padding: 0;
+    }
+
+    .ceylon-vs-tables-{{ section.id }} {
+      gap: 10px;
+    }
+
+    .ceylon-vs-brand-header-{{ section.id }} {
+      font-size: 18px;
+      padding: 16px 8px 8px;
+    }
+
+    .ceylon-vs-others-header-{{ section.id }} {
+      font-size: 19px;
+      padding-top: 12px;
+    }
+
+    .ceylon-vs-brand-text-{{ section.id }},
+    .ceylon-vs-others-text-{{ section.id }} {
+      font-size: 13.5px;
+    }
+
+    .ceylon-vs-others-icon-{{ section.id }},
+    .ceylon-vs-others-icon-{{ section.id }} svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .ceylon-vs-heading-{{ section.id }} {
+      font-size: 26px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .ceylon-vs-check-text-{{ section.id }} {
+      font-size: 14px;
+    }
+
+    .ceylon-vs-cta-{{ section.id }} {
+      font-size: 14px;
+      margin-top: 28px;
+    }
+
+    .ceylon-vs-guarantee-{{ section.id }} {
+      font-size: 13px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="ceylon-vs-section-{{ section.id }}">
+  <div class="ceylon-vs-container-{{ section.id }}">
+    <!-- Left Column: Side-by-Side Comparison Tables -->
+    <div class="ceylon-vs-tables-{{ section.id }}">
+      <!-- Brand Column -->
+      <div class="ceylon-vs-brand-col-{{ section.id }}">
+        <h3 class="ceylon-vs-brand-header-{{ section.id }}">{{ section.settings.brand_column_title | escape }}</h3>
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'comparison_row' -%}
+            <div class="ceylon-vs-brand-row-{{ section.id }}" {{ block.shopify_attributes }}>
+              <span class="ceylon-vs-brand-icon-{{ section.id }}" aria-hidden="true">
+                {%- if block.settings.custom_icon != blank -%}
+                  {{ block.settings.custom_icon | image_url: width: 56 | image_tag: loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  {%- case block.settings.icon -%}
+                    {%- when 'flask_light' -%}
+                      <svg viewBox="0 0 256 256"><path d="M220,200.8,158,97.48V38h10a6,6,0,0,0,0-12H88a6,6,0,0,0,0,12H98V97.48L36,200.8A14,14,0,0,0,48,222H208a14,14,0,0,0,12-21.2ZM109.15,102.23a6,6,0,0,0,.85-3.09V38h36V99.14a6,6,0,0,0,.85,3.09l39.65,66.08c-12.41,3.16-30.86,3-55.79-9.66-16.94-8.58-33-12.8-47.83-12.64ZM209.72,209a2,2,0,0,1-1.74,1H48a2,2,0,0,1-1.71-3l29-48.41c14.89-2.08,31.68,1.55,49.94,10.79C144,178.8,159.67,182,172.42,182A67.89,67.89,0,0,0,192.89,179l16.8,28A2,2,0,0,1,209.72,209Z"/></svg>
+                    {%- when 'flask_filled' -%}
+                      <svg viewBox="0 0 256 256"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23Zm-90.08-42.91c-15.91-8.05-31.05-12.32-45.22-12.81l24.47-40.8A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167C171.4,169.34,154.29,168.34,131.61,156.86Z"/></svg>
+                    {%- when 'person_arms' -%}
+                      <svg viewBox="0 0 256 256"><path d="M235.4,86.85A23.55,23.55,0,0,0,212,68H150.59a36,36,0,1,0-45.18,0H44A24,24,0,0,0,34,113.79l.19.09,47.63,21L61.76,211a24,24,0,0,0,12.11,30.74A23.77,23.77,0,0,0,84,244a24,24,0,0,0,21.52-13.29L128,191.91l22.51,38.8A24,24,0,0,0,194.24,211l-20-76.15,47.63-21,.19-.09A23.55,23.55,0,0,0,235.4,86.85ZM128,28a12,12,0,1,1-12,12A12,12,0,0,1,128,28Zm27.16,89a12,12,0,0,0-6.77,14L171.26,218a11.87,11.87,0,0,0,.73,2c-.15-.32-.32-.64-.5-.95L138.38,162a12,12,0,0,0-20.76,0L84.51,219.05c-.18.31-.35.63-.5.95a11.87,11.87,0,0,0,.73-2l22.87-86.92a12,12,0,0,0-6.77-14L44,92H212Z"/></svg>
+                    {%- when 'lightning' -%}
+                      <svg viewBox="0 0 256 256"><path d="M219.71,117.38a12,12,0,0,0-7.25-8.52L161.28,88.39l10.59-70.61a12,12,0,0,0-20.64-10l-112,120a12,12,0,0,0,4.31,19.33l51.18,20.47L84.13,238.22a12,12,0,0,0,20.64,10l112-120A12,12,0,0,0,219.71,117.38ZM113.6,203.55l6.27-41.77a12,12,0,0,0-7.41-12.92L68.74,131.37,142.4,52.45l-6.27,41.77a12,12,0,0,0,7.41,12.92l43.72,17.49Z"/></svg>
+                    {%- when 'pill' -%}
+                      <svg viewBox="0 0 256 256"><path d="M216.43,39.6a53.27,53.27,0,0,0-75.33,0L39.6,141.09a53.26,53.26,0,0,0,75.32,75.31L216.43,114.91A53.32,53.32,0,0,0,216.43,39.6Zm-11.32,64-50.75,50.74-52.69-52.68,50.75-50.75a37.26,37.26,0,0,1,52.69,52.69ZM189.68,82.34a8,8,0,0,1,0,11.32l-24,24a8,8,0,1,1-11.31-11.32l24-24A8,8,0,0,1,189.68,82.34Z"/></svg>
+                  {%- endcase -%}
+                {%- endif -%}
+              </span>
+              <p class="ceylon-vs-brand-text-{{ section.id }}">{{ block.settings.brand_text | escape }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <!-- Others Column -->
+      <div class="ceylon-vs-others-wrap-{{ section.id }}">
+        <h3 class="ceylon-vs-others-header-{{ section.id }}">{{ section.settings.others_column_title | escape }}</h3>
+
+        <div class="ceylon-vs-others-card-{{ section.id }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'comparison_row' -%}
+              <div class="ceylon-vs-others-row-{{ section.id }}">
+                <span class="ceylon-vs-others-icon-{{ section.id }}" aria-hidden="true">
+                  <!-- Close Ring Filled Icon -->
+                  <svg viewBox="0 0 256 256">
+                    <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>
+                  </svg>
+                </span>
+                <p class="ceylon-vs-others-text-{{ section.id }}">{{ block.settings.others_text | escape }}</p>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Headline, Checkmarks & CTA -->
+    <div class="ceylon-vs-content-{{ section.id }}">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ceylon-vs-heading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      <ul class="ceylon-vs-checklist-{{ section.id }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'benefit_item' -%}
+            <li class="ceylon-vs-check-item-{{ section.id }}" {{ block.shopify_attributes }}>
+              <span class="ceylon-vs-check-icon-{{ section.id }}" aria-hidden="true">
+                <svg viewBox="0 0 256 256">
+                  <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/>
+                </svg>
+              </span>
+              <p class="ceylon-vs-check-text-{{ section.id }}">{{ block.settings.text | escape }}</p>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '#' }}" class="ceylon-vs-cta-{{ section.id }}">
+          {{ section.settings.button_label | escape }}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.guarantee_text != blank -%}
+        <div class="ceylon-vs-guarantee-{{ section.id }}">
+          <svg viewBox="0 0 256 256" aria-hidden="true">
+            <path d="M208,42H48A14,14,0,0,0,34,56v56c0,51.94,25.12,83.4,46.2,100.64,22.73,18.6,45.27,24.89,46.22,25.15a6,6,0,0,0,3.16,0c.95-.26,23.49-6.55,46.22-25.15C196.88,195.4,222,163.94,222,112V56A14,14,0,0,0,208,42Zm2,70c0,37.76-13.94,68.39-41.44,91.06A131.17,131.17,0,0,1,128,225.72a130.94,130.94,0,0,1-40.56-22.66C59.94,180.39,46,149.76,46,112V56a2,2,0,0,1,2-2H208a2,2,0,0,1,2,2ZM172.24,99.76a6,6,0,0,1,0,8.48l-56,56a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L112,151.51l51.76-51.75A6,6,0,0,1,172.24,99.76Z"/>
+          </svg>
+          <span>{{ section.settings.guarantee_text | escape }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand vs Others",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_column_title",
+      "label": "Brand Column Heading",
+      "default": "SPNutrition"
+    },
+    {
+      "type": "text",
+      "id": "others_column_title",
+      "label": "Competitor Column Heading",
+      "default": "Others"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Section Heading",
+      "default": "SPNutrition vs. Others"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "CTA Button Text",
+      "default": "ORDER YOURS NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Guarantee Subtext",
+      "default": "90-day money-back guarantee"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Top Padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Bottom Padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Top Padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Bottom Padding",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison_row",
+      "name": "Comparison Row",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Brand Column Icon",
+          "options": [
+            { "value": "flask_light", "label": "Flask Outline (Absorption)" },
+            { "value": "flask_filled", "label": "Flask Filled (Lab Tested)" },
+            { "value": "person_arms", "label": "Person (Gentle on Stomach)" },
+            { "value": "lightning", "label": "Lightning (GMP / FDA)" },
+            { "value": "pill", "label": "Capsule / Gummy" }
+          ],
+          "default": "flask_light"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom Icon (Overrides Preset)"
+        },
+        {
+          "type": "text",
+          "id": "brand_text",
+          "label": "Our Brand Feature",
+          "default": "Highly absorbable form"
+        },
+        {
+          "type": "text",
+          "id": "others_text",
+          "label": "Others Drawback",
+          "default": "Cheap, low absorption fillers"
+        }
+      ]
+    },
+    {
+      "type": "benefit_item",
+      "name": "Right Checklist Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Benefit Text",
+          "default": "Highly absorbable magnesium"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand vs Others",
+      "blocks": [
+        {
+          "type": "comparison_row",
+          "settings": {
+            "icon": "flask_light",
+            "brand_text": "Highly absorbable form",
+            "others_text": "Cheap, low absorption fillers"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "icon": "flask_filled",
+            "brand_text": "Third-party lab tested",
+            "others_text": "No transparent testing"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "icon": "person_arms",
+            "brand_text": "Gentle on the stomach",
+            "others_text": "Upsets the stomach"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "icon": "lightning",
+            "brand_text": "GMP certified, FDA registered laboratory",
+            "others_text": "Overseas manufacturing with no certifications"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "icon": "pill",
+            "brand_text": "Easy to take gummy",
+            "others_text": "Hard to swallow pills"
+          }
+        },
+        {
+          "type": "benefit_item",
+          "settings": {
+            "text": "Highly absorbable magnesium"
+          }
+        },
+        {
+          "type": "benefit_item",
+          "settings": {
+            "text": "Noticeable results in 4 - 8 weeks"
+          }
+        },
+        {
+          "type": "benefit_item",
+          "settings": {
+            "text": "Clean, transparent label"
+          }
+        },
+        {
+          "type": "benefit_item",
+          "settings": {
+            "text": "Long-term wellness"
+          }
+        },
+        {
+          "type": "benefit_item",
+          "settings": {
+            "text": "Clean, gentle formula"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

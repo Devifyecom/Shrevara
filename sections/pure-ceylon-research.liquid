@@ -1,0 +1,204 @@
+{%- comment -%}
+  Pure Ceylon - Research ("Behind the ingredient")
+  File: sections/pure-ceylon-research.liquid
+  Fonts: headings Merriweather; body, eyebrows, links Figtree.
+  Colors (measured from the reference): bg #F3ECE6 | text #2B212A | accent #AF5936
+  Desktop: 1168px row; intro column (eyebrow, 2-line heading, text) + two study cards with a 2px accent rule on the left.
+  Mobile (<=749px): intro stacked on top, the two study cards side by side underneath.
+  Clean code: every selector is scoped to #pcr-{{ section.id }}; no global resets, nothing outside is touched.
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+  assign card_count = 0
+  for block in section.blocks
+    if block.type == 'study'
+      assign card_count = card_count | plus: 1
+    endif
+  endfor
+  assign pt_m = s.padding_top | times: 0.54 | round
+  assign pb_m = s.padding_bottom | times: 0.58 | round
+-%}
+
+{%- if s.load_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Merriweather:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+{%- style -%}
+  #pcr-{{ sid }} {
+    --pcr-text: {{ s.text_color }};
+    --pcr-accent: {{ s.accent_color }};
+    --pcr-head: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --pcr-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0 !important; border: 0 !important;
+    padding: {{ s.padding_top }}px 20px {{ s.padding_bottom }}px !important;
+    background: {{ s.bg_color }} !important; color: var(--pcr-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  #pcr-{{ sid }}, #pcr-{{ sid }} *, #pcr-{{ sid }} *::before, #pcr-{{ sid }} *::after { box-sizing: border-box; }
+  #pcr-{{ sid }} .pcr-wrap {
+    display: grid; grid-template-columns: minmax(0, 430fr) minmax(0, 674fr); column-gap: 64px; align-items: stretch;
+    max-width: {{ s.max_width }}px; margin: 0 auto; padding: 0; border: 0 !important; background: none !important;
+  }
+  #pcr-{{ sid }} .pcr-intro { min-width: 0; margin: 0; padding: 2px 0 0; border: 0 !important; background: none !important; text-align: left; }
+
+  #pcr-{{ sid }} p.pcr-eyebrow {
+    margin: 0 !important; padding: 0 !important;
+    font-family: var(--pcr-body) !important; font-size: 12px !important; line-height: 1.4 !important; font-weight: 500 !important;
+    letter-spacing: .15em !important; text-transform: uppercase !important; color: var(--pcr-text) !important; text-align: left !important;
+  }
+  #pcr-{{ sid }} h2.pcr-heading {
+    margin: 16px 0 0 !important; padding: 0 !important;
+    font-family: var(--pcr-head) !important; font-size: 34px !important; line-height: 1.2 !important; font-weight: 500 !important;
+    letter-spacing: -.01em !important; text-transform: none !important; color: var(--pcr-text) !important; text-align: left !important;
+  }
+  #pcr-{{ sid }} h2.pcr-heading span, #pcr-{{ sid }} h3.pcr-card-title span { display: block; color: inherit !important; font: inherit !important; letter-spacing: inherit !important; }
+  #pcr-{{ sid }} .pcr-text {
+    max-width: 430px; margin: 21px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcr-body); font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: .02em; color: var(--pcr-text); text-transform: none !important;
+  }
+  #pcr-{{ sid }} .pcr-text p, #pcr-{{ sid }} .pcr-card-text p { margin: 0 !important; padding: 0 !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; text-transform: none !important; }
+  #pcr-{{ sid }} .pcr-text p + p, #pcr-{{ sid }} .pcr-card-text p + p { margin-top: 10px !important; }
+
+  /* Study cards */
+  #pcr-{{ sid }} .pcr-cards {
+    display: grid; grid-template-columns: repeat({{ card_count | at_least: 1 }}, minmax(0, 1fr)); gap: 24px; align-items: stretch;
+    margin: 0; padding: 0; border: 0 !important; background: none !important; min-width: 0;
+  }
+  #pcr-{{ sid }} article.pcr-card {
+    min-width: 0; margin: 0 !important; padding: 10px 0 0 20px !important;
+    border: 0 !important; border-left: 2px solid var(--pcr-accent) !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; text-align: left;
+  }
+  #pcr-{{ sid }} .pcr-card-eyebrow {
+    display: block; margin: 0; padding: 0;
+    font-family: var(--pcr-body); font-size: 10px; line-height: 1.4; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--pcr-accent);
+  }
+  #pcr-{{ sid }} h3.pcr-card-title {
+    margin: 18px 0 0 !important; padding: 0 !important;
+    font-family: var(--pcr-head) !important; font-size: 22px !important; line-height: 1.25 !important; font-weight: 500 !important;
+    letter-spacing: -.01em !important; text-transform: none !important; color: var(--pcr-text) !important; text-align: left !important;
+  }
+  #pcr-{{ sid }} .pcr-card-text {
+    margin: 16px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcr-body); font-size: 14.5px; line-height: 1.55; font-weight: 400; letter-spacing: .02em; color: var(--pcr-text); text-transform: none !important;
+  }
+  #pcr-{{ sid }} a.pcr-card-link {
+    display: inline-block; margin: 12px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcr-body) !important; font-size: 13px !important; line-height: 1.4 !important; font-weight: 500 !important;
+    letter-spacing: .02em !important; color: var(--pcr-accent) !important; text-decoration: underline !important; text-underline-offset: 3px;
+  }
+  #pcr-{{ sid }} a.pcr-card-link:focus-visible { outline: 2px solid var(--pcr-accent); outline-offset: 3px; }
+  #pcr-{{ sid }} .pcr-note {
+    grid-column: 1 / -1; margin: 28px 0 0 !important; padding: 0 !important;
+    font-family: var(--pcr-body); font-size: 12px; line-height: 1.5; letter-spacing: .01em; color: var(--pcr-text); opacity: .75;
+  }
+  #pcr-{{ sid }} .pcr-note p { margin: 0 !important; font: inherit !important; color: inherit !important; }
+
+  @media (max-width: 989px) and (min-width: 750px) {
+    #pcr-{{ sid }} .pcr-wrap { column-gap: 40px; }
+    #pcr-{{ sid }} h2.pcr-heading { font-size: 30px !important; }
+  }
+
+  @media (max-width: 749px) {
+    #pcr-{{ sid }} { padding: {{ pt_m }}px 18px {{ pb_m }}px !important; }
+    #pcr-{{ sid }} .pcr-wrap { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+    #pcr-{{ sid }} p.pcr-eyebrow { font-size: 11px !important; letter-spacing: .14em !important; }
+    #pcr-{{ sid }} h2.pcr-heading { margin-top: 15px !important; font-size: 30px !important; line-height: 1.2 !important; }
+    #pcr-{{ sid }} .pcr-intro { padding-top: 0; }
+    #pcr-{{ sid }} .pcr-text { max-width: none; margin-top: 20px !important; font-size: 16.5px; line-height: 1.48; letter-spacing: .005em; }
+    #pcr-{{ sid }} .pcr-cards { gap: 24px; }
+    #pcr-{{ sid }} article.pcr-card { padding: 0 0 0 14px !important; }
+    #pcr-{{ sid }} .pcr-card-eyebrow { font-size: 8px; letter-spacing: .08em; }
+    #pcr-{{ sid }} h3.pcr-card-title { margin-top: 14px !important; font-size: 21px !important; line-height: 1.22 !important; }
+    #pcr-{{ sid }} .pcr-card-text { margin-top: 14px !important; font-size: 13px; line-height: 1.5; }
+  }
+{%- endstyle -%}
+
+<section id="pcr-{{ sid }}" class="pcr">
+  <div class="pcr-wrap">
+    <div class="pcr-intro">
+      {%- if s.eyebrow != blank -%}<p class="pcr-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank or s.heading_2 != blank -%}
+        <h2 class="pcr-heading">{% if s.heading != blank %}<span>{{ s.heading | escape }}</span>{% endif %}{% if s.heading_2 != blank %}<span>{{ s.heading_2 | escape }}</span>{% endif %}</h2>
+      {%- endif -%}
+      {%- if s.text != blank -%}<div class="pcr-text">{{ s.text }}</div>{%- endif -%}
+    </div>
+
+    {%- if card_count > 0 -%}
+      <div class="pcr-cards">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'study' -%}
+            <article class="pcr-card" {{ block.shopify_attributes }}>
+              {%- if block.settings.eyebrow != blank -%}<span class="pcr-card-eyebrow">{{ block.settings.eyebrow | escape }}</span>{%- endif -%}
+              {%- if block.settings.title != blank or block.settings.title_2 != blank -%}
+                <h3 class="pcr-card-title">{% if block.settings.title != blank %}<span>{{ block.settings.title | escape }}</span>{% endif %}{% if block.settings.title_2 != blank %}<span>{{ block.settings.title_2 | escape }}</span>{% endif %}</h3>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}<div class="pcr-card-text">{{ block.settings.text }}</div>{%- endif -%}
+              {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+                <a class="pcr-card-link" href="{{ block.settings.link }}" target="_blank" rel="noopener">{{ block.settings.link_label | escape }}</a>
+              {%- endif -%}
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.note != blank -%}<div class="pcr-note">{{ s.note }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pure Ceylon Research",
+  "tag": "div",
+  "class": "pcr-section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Behind the ingredient" },
+    { "type": "text", "id": "heading", "label": "Heading line 1", "default": "Why Ceylon earns" },
+    { "type": "text", "id": "heading_2", "label": "Heading line 2", "default": "a closer look." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Choosing daily support should feel informed. Human studies have explored specific Ceylon preparations and the way the body handles glucose.</p>" },
+    { "type": "richtext", "id": "note", "label": "Footnote (optional)", "info": "E.g. study references or the FDA disclaimer. Hidden when empty." },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F3ECE6" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2B212A" },
+    { "type": "color", "id": "accent_color", "label": "Accent (card rule, card eyebrow)", "default": "#AF5936" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "load_fonts", "label": "Load brand fonts (Merriweather + Figtree)", "default": true },
+    { "type": "range", "id": "max_width", "label": "Content width", "min": 868, "max": 1468, "step": 6, "unit": "px", "default": 1168 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 132, "step": 2, "unit": "px", "default": 66 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 132, "step": 2, "unit": "px", "default": 66 }
+  ],
+  "blocks": [
+    {
+      "type": "study",
+      "name": "Study card",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Year \u00b7 Study type" },
+        { "type": "text", "id": "title", "label": "Title line 1", "default": "Study title" },
+        { "type": "text", "id": "title_2", "label": "Title line 2" },
+        { "type": "richtext", "id": "text", "label": "Summary", "default": "<p>Short, accurate summary of what the study found.</p>" },
+        { "type": "url", "id": "link", "label": "Study link (optional)" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Read the study" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pure Ceylon Research",
+      "blocks": [
+        { "type": "study", "settings": { "eyebrow": "2014 \u00b7 Healthy adults", "title": "A closer look", "title_2": "at meal response.", "text": "<p>A small crossover study tested a standardized Ceylon extract before a carbohydrate-rich meal. Results differed by measurement window.</p>" } },
+        { "type": "study", "settings": { "eyebrow": "2025 \u00b7 12-week trial", "title": "A longer view", "title_2": "of glucose handling.", "text": "<p>A randomized trial reported a fasting-glucose difference, while other measured outcomes were not significant.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

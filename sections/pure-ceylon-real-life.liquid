@@ -1,0 +1,279 @@
+{%- comment -%}
+  Pure Ceylon - Real life (stories + voices)
+  File: sections/pure-ceylon-real-life.liquid
+  Fonts: headings (section heading, story titles, voices heading) Merriweather; eyebrows, body, quotes, links Figtree.
+  Brand colors: bg #F7F3ED | text #241B17 | heading accent #B87D56 | eyebrow #8A5436 | quote rule #C5A880
+  Desktop: centered eyebrow + 2-line heading (2nd line accent) + intro; two 4:5 photos (920px row, 40px gap) with titles and text;
+  thin divider; voices row in 3 columns (intro, quote, quote) with a 3px rule left of each quote.
+  Mobile (<=749px): everything stacked, 22px side padding.
+  Clean code: every selector is scoped to #pcrl-{{ section.id }}; no global resets, nothing outside is touched.
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+  assign story_count = 0
+  assign quote_count = 0
+  for block in section.blocks
+    if block.type == 'story'
+      assign story_count = story_count | plus: 1
+    elsif block.type == 'quote'
+      assign quote_count = quote_count | plus: 1
+    endif
+  endfor
+  assign voice_cols = quote_count | plus: 1
+  assign pt_m = s.padding_top | times: 0.43 | round
+  assign pb_m = s.padding_bottom | times: 0.75 | round
+-%}
+
+{%- if s.load_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Merriweather:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+{%- style -%}
+  #pcrl-{{ sid }} {
+    --pcrl-text: {{ s.text_color }};
+    --pcrl-muted: {{ s.text_color | color_modify: 'alpha', 0.68 }};
+    --pcrl-accent: {{ s.accent_color }};
+    --pcrl-eyebrow: {{ s.eyebrow_color }};
+    --pcrl-rule: {{ s.quote_rule_color }};
+    --pcrl-line: {{ s.text_color | color_modify: 'alpha', 0.15 }};
+    --pcrl-head: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --pcrl-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0 !important; border: 0 !important;
+    padding: {{ s.padding_top }}px 20px {{ s.padding_bottom }}px !important;
+    background: {{ s.bg_color }} !important; color: var(--pcrl-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  #pcrl-{{ sid }}, #pcrl-{{ sid }} *, #pcrl-{{ sid }} *::before, #pcrl-{{ sid }} *::after { box-sizing: border-box; }
+  #pcrl-{{ sid }} .pcrl-wrap { max-width: {{ s.max_width }}px; margin: 0 auto; padding: 0; border: 0 !important; background: none !important; }
+  #pcrl-{{ sid }} p.pcrl-eyebrow {
+    margin: 0 !important; padding: 0 !important;
+    font-family: var(--pcrl-body) !important; font-size: 12px !important; line-height: 1.4 !important; font-weight: 500 !important;
+    letter-spacing: .18em !important; text-transform: uppercase !important; color: var(--pcrl-eyebrow) !important;
+  }
+
+  /* Heading block */
+  #pcrl-{{ sid }} .pcrl-head { max-width: 1000px; margin: 0 auto; padding: 3px 0 0; text-align: center; border: 0 !important; background: none !important; }
+  #pcrl-{{ sid }} .pcrl-head p.pcrl-eyebrow { text-align: center !important; }
+  #pcrl-{{ sid }} h2.pcrl-heading {
+    margin: 16px 0 0 !important; padding: 0 !important;
+    font-family: var(--pcrl-head) !important; font-size: 47px !important; line-height: 1.27 !important; font-weight: 500 !important;
+    letter-spacing: -.01em !important; text-transform: none !important; color: var(--pcrl-text) !important; text-align: center !important;
+  }
+  #pcrl-{{ sid }} h2.pcrl-heading span { display: block; color: inherit !important; font: inherit !important; letter-spacing: inherit !important; }
+  #pcrl-{{ sid }} h2.pcrl-heading span.pcrl-accent { color: var(--pcrl-accent) !important; font-style: normal !important; }
+  #pcrl-{{ sid }} .pcrl-intro {
+    max-width: 680px; margin: 18px auto 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcrl-body); font-size: 18px; line-height: 1.5; letter-spacing: .02em; color: var(--pcrl-text); text-align: center; text-transform: none !important;
+  }
+  #pcrl-{{ sid }} .pcrl-intro p, #pcrl-{{ sid }} .pcrl-story-text p { margin: 0 !important; padding: 0 !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; text-transform: none !important; }
+
+  /* Stories */
+  #pcrl-{{ sid }} .pcrl-stories {
+    display: grid; grid-template-columns: repeat({{ story_count | at_least: 1 }}, minmax(0, 1fr)); gap: 40px;
+    max-width: {{ s.stories_width }}px; margin: 43px auto 0; padding: 0; border: 0 !important; background: none !important;
+  }
+  #pcrl-{{ sid }} figure.pcrl-story { min-width: 0; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  #pcrl-{{ sid }} .pcrl-photo { aspect-ratio: 4 / 5; margin: 0; padding: 0; border: 0 !important; border-radius: {{ s.radius }}px; overflow: hidden; background: {{ s.text_color | color_modify: 'alpha', 0.06 }} !important; }
+  #pcrl-{{ sid }} .pcrl-photo img, #pcrl-{{ sid }} .pcrl-photo svg {
+    display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover;
+    margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  }
+  #pcrl-{{ sid }} figcaption.pcrl-caption { margin: 0; padding: 0; border: 0 !important; background: none !important; text-align: left; }
+  #pcrl-{{ sid }} h3.pcrl-story-title, #pcrl-{{ sid }} h3.pcrl-voices-title {
+    margin: 22px 0 0 !important; padding: 0 !important;
+    font-family: var(--pcrl-head) !important; font-size: 24px !important; line-height: 1.3 !important; font-weight: 500 !important;
+    letter-spacing: -.01em !important; text-transform: none !important; color: var(--pcrl-text) !important; text-align: left !important;
+  }
+  #pcrl-{{ sid }} .pcrl-story-text {
+    margin: 12px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcrl-body); font-size: 17px; line-height: 1.47; letter-spacing: .02em; color: var(--pcrl-text); text-transform: none !important;
+  }
+
+  /* Voices */
+  #pcrl-{{ sid }} .pcrl-divider { height: 1px; margin: 72px 0 0; padding: 0; border: 0 !important; background: var(--pcrl-line) !important; }
+  #pcrl-{{ sid }} .pcrl-voices {
+    display: grid; grid-template-columns: repeat({{ voice_cols | at_least: 1 }}, minmax(0, 1fr)); column-gap: 32px; align-items: start;
+    margin: 41px 0 0; padding: 0; border: 0 !important; background: none !important;
+  }
+  #pcrl-{{ sid }} .pcrl-voices-intro { min-width: 0; margin: 0; padding: 0; border: 0 !important; background: none !important; text-align: left; }
+  #pcrl-{{ sid }} .pcrl-voices-intro p.pcrl-eyebrow { font-size: 11px !important; letter-spacing: .16em !important; }
+  #pcrl-{{ sid }} h3.pcrl-voices-title { margin-top: 14px !important; }
+  #pcrl-{{ sid }} blockquote.pcrl-quote {
+    min-width: 0; margin: 0 !important; padding: 0 0 0 22px !important; quotes: none;
+    border: 0 !important; border-left: 3px solid var(--pcrl-rule) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    font-style: normal !important; text-align: left;
+  }
+  #pcrl-{{ sid }} blockquote.pcrl-quote::before, #pcrl-{{ sid }} blockquote.pcrl-quote::after { content: none !important; display: none !important; }
+  #pcrl-{{ sid }} p.pcrl-quote-text {
+    margin: 0 !important; padding: 0 !important;
+    font-family: var(--pcrl-body) !important; font-size: 19px !important; line-height: 1.42 !important; font-weight: 400 !important; font-style: normal !important;
+    letter-spacing: .02em !important; text-transform: none !important; color: var(--pcrl-text) !important; text-align: left !important;
+  }
+  #pcrl-{{ sid }} cite.pcrl-cite { display: block; margin: 15px 0 0 !important; padding: 0 !important; font-style: normal !important; }
+  #pcrl-{{ sid }} .pcrl-cite a, #pcrl-{{ sid }} .pcrl-cite span {
+    display: inline; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcrl-body) !important; font-size: 13px !important; line-height: 1.4 !important; font-weight: 400 !important;
+    letter-spacing: .03em !important; text-transform: none !important; text-decoration: none !important; color: var(--pcrl-muted) !important;
+    transition: color .2s ease;
+  }
+  #pcrl-{{ sid }} .pcrl-cite a:hover { color: var(--pcrl-text) !important; }
+  #pcrl-{{ sid }} .pcrl-cite a:focus-visible { outline: 2px solid var(--pcrl-accent); outline-offset: 3px; }
+
+  @media (max-width: 989px) and (min-width: 750px) {
+    #pcrl-{{ sid }} h2.pcrl-heading { font-size: 42px !important; }
+    #pcrl-{{ sid }} .pcrl-voices { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 32px; }
+    #pcrl-{{ sid }} .pcrl-voices-intro { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 749px) {
+    #pcrl-{{ sid }} { padding: {{ pt_m }}px 22px {{ pb_m }}px !important; }
+    #pcrl-{{ sid }} p.pcrl-eyebrow { font-size: 11px !important; letter-spacing: .14em !important; }
+    #pcrl-{{ sid }} h2.pcrl-heading { margin-top: 15px !important; font-size: 31px !important; line-height: 1.24 !important; }
+    #pcrl-{{ sid }} .pcrl-intro { margin-top: 18px !important; font-size: 16px; }
+    #pcrl-{{ sid }} .pcrl-stories { grid-template-columns: minmax(0, 1fr); row-gap: 38px; margin-top: 29px; }
+    #pcrl-{{ sid }} h3.pcrl-story-title { margin-top: 20px !important; font-size: 23px !important; }
+    #pcrl-{{ sid }} .pcrl-story-text { margin-top: 10px !important; font-size: 16px; line-height: 1.6; }
+    #pcrl-{{ sid }} .pcrl-divider { margin-top: 50px; }
+    #pcrl-{{ sid }} .pcrl-voices { grid-template-columns: minmax(0, 1fr); row-gap: 30px; margin-top: 34px; }
+    #pcrl-{{ sid }} .pcrl-voices-intro p.pcrl-eyebrow { font-size: 10.5px !important; }
+    #pcrl-{{ sid }} h3.pcrl-voices-title { font-size: 27px !important; line-height: 1.25 !important; }
+    #pcrl-{{ sid }} blockquote.pcrl-quote { padding-left: 22px !important; }
+    #pcrl-{{ sid }} p.pcrl-quote-text { font-size: 17.5px !important; line-height: 1.48 !important; }
+    #pcrl-{{ sid }} cite.pcrl-cite { margin-top: 18px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { #pcrl-{{ sid }} .pcrl-cite a { transition: none; } }
+{%- endstyle -%}
+
+<section id="pcrl-{{ sid }}" class="pcrl">
+  <div class="pcrl-wrap">
+    <div class="pcrl-head">
+      {%- if s.eyebrow != blank -%}<p class="pcrl-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank or s.heading_accent != blank -%}
+        <h2 class="pcrl-heading">{% if s.heading != blank %}<span>{{ s.heading | escape }}</span>{% endif %}{% if s.heading_accent != blank %}<span class="pcrl-accent">{{ s.heading_accent | escape }}</span>{% endif %}</h2>
+      {%- endif -%}
+      {%- if s.intro != blank -%}<div class="pcrl-intro">{{ s.intro }}</div>{%- endif -%}
+    </div>
+
+    {%- if story_count > 0 -%}
+      <div class="pcrl-stories">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'story' -%}
+            <figure class="pcrl-story" {{ block.shopify_attributes }}>
+              <div class="pcrl-photo">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1100', sizes: '(min-width: 990px) 440px, (min-width: 750px) 45vw, 100vw', alt: block.settings.image_alt }}
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
+              <figcaption class="pcrl-caption">
+                {%- if block.settings.title != blank -%}<h3 class="pcrl-story-title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+                {%- if block.settings.text != blank -%}<div class="pcrl-story-text">{{ block.settings.text }}</div>{%- endif -%}
+              </figcaption>
+            </figure>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.show_voices and quote_count > 0 -%}
+      <div class="pcrl-divider" aria-hidden="true"></div>
+      <div class="pcrl-voices">
+        <div class="pcrl-voices-intro">
+          {%- if s.voices_eyebrow != blank -%}<p class="pcrl-eyebrow">{{ s.voices_eyebrow | escape }}</p>{%- endif -%}
+          {%- if s.voices_heading != blank -%}<h3 class="pcrl-voices-title">{{ s.voices_heading | escape }}</h3>{%- endif -%}
+        </div>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'quote' and block.settings.quote != blank -%}
+            <blockquote class="pcrl-quote" {{ block.shopify_attributes }}>
+              <p class="pcrl-quote-text">&ldquo;{{ block.settings.quote | escape }}&rdquo;</p>
+              {%- if block.settings.author != blank -%}
+                <cite class="pcrl-cite">
+                  {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}" target="_blank" rel="noreferrer noopener">{{ block.settings.author | escape }} &#8599; &rarr;</a>
+                  {%- else -%}
+                    <span>{{ block.settings.author | escape }}</span>
+                  {%- endif -%}
+                </cite>
+              {%- endif -%}
+            </blockquote>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pure Ceylon Real life",
+  "tag": "div",
+  "class": "pcrl-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Small steps belong in real life" },
+    { "type": "text", "id": "heading", "label": "Heading line 1", "default": "Less second-guessing." },
+    { "type": "text", "id": "heading_accent", "label": "Heading line 2 (accent color)", "default": "More getting on with your day." },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>A pouch you can understand. A daily step you can remember. Support that fits your life, right where you are.*</p>" },
+
+    { "type": "header", "content": "Voices" },
+    { "type": "checkbox", "id": "show_voices", "label": "Show voices row", "default": true },
+    { "type": "text", "id": "voices_eyebrow", "label": "Eyebrow", "default": "From the wider cinnamon conversation" },
+    { "type": "text", "id": "voices_heading", "label": "Heading", "default": "You\u2019re not the only one asking." },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F7F3ED" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#241B17" },
+    { "type": "color", "id": "accent_color", "label": "Heading accent", "default": "#B87D56" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrows", "default": "#8A5436" },
+    { "type": "color", "id": "quote_rule_color", "label": "Quote rule", "default": "#C5A880" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "load_fonts", "label": "Load brand fonts (Merriweather + Figtree)", "default": true },
+    { "type": "range", "id": "max_width", "label": "Content width", "min": 868, "max": 1468, "step": 6, "unit": "px", "default": 1168 },
+    { "type": "range", "id": "stories_width", "label": "Photo row width", "min": 620, "max": 1220, "step": 6, "unit": "px", "default": 920 },
+    { "type": "range", "id": "radius", "label": "Photo corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 6 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 46 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Photo story",
+      "limit": 3,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Portrait 4:5 (e.g. 1024 x 1280)." },
+        { "type": "text", "id": "image_alt", "label": "Alt text", "default": "Customer at home with Pure Ceylon" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Story title." },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Short supporting text.</p>" }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "Quote",
+      "limit": 3,
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote (without quote marks)", "info": "Quote people accurately and link the source." },
+        { "type": "text", "id": "author", "label": "Name \u00b7 source", "default": "username \u00b7 r/community" },
+        { "type": "url", "id": "link", "label": "Source link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pure Ceylon Real life",
+      "blocks": [
+        { "type": "story", "settings": { "image_alt": "Woman holding the Pure Ceylon pouch in her kitchen", "title": "Know what you\u2019re choosing.", "text": "<p>The true Ceylon species. A complete ingredient list. The confidence of knowing what\u2019s in your daily softgel.</p>" } },
+        { "type": "story", "settings": { "image_alt": "Woman showing one amber softgel at home", "title": "Keep it simple enough to keep going.", "text": "<p>One softgel with a meal you already eat. No powder to measure, no drink to mix, no extra time to carve out.</p>" } },
+        { "type": "quote", "settings": { "quote": "I have the worst sugar cravings in the evening after dinner", "author": "jillofallthings \u00b7 r/Volumeeating" } },
+        { "type": "quote", "settings": { "quote": "Is there a particular brand you recommend? Also, is Ceylon cinnamon the same as regular cinnamon supplements?", "author": "Abyssal_Minded \u00b7 r/PCOS" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

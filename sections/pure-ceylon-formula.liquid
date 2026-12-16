@@ -1,0 +1,279 @@
+{%- comment -%}
+  Pure Ceylon - Formula scene ("Support without the extra steps")
+  File: sections/pure-ceylon-formula.liquid
+  Fonts: headings + routine statement Merriweather; eyebrow, body, callouts, link Figtree.
+  Brand colors: deep espresso #241B17 (background), cream #F7F3ED (text), accent #C5A880 (eyebrow), brand #B87D56 (link rule).
+  Desktop (>=990px): full-bleed 2:1 image; copy over the dark left side; ingredient callouts with thin leader lines and
+  dots placed in % of the image (move them in the editor); a thin rule, then a 3-column routine row (statement, text, link).
+  Below 990px: copy first, image (callouts hidden on it) and a compact ingredient list, routine row stacked.
+  Clean code: every selector is scoped to #pcfo-{{ section.id }}; no global resets, nothing outside is touched.
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+  assign pt_m = s.routine_padding | times: 0.75 | round
+  assign shade_a = s.shade_strength | divided_by: 100.0
+-%}
+
+{%- if s.load_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Merriweather:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+{%- style -%}
+  #pcfo-{{ sid }} {
+    --pcfo-bg: {{ s.bg_color }};
+    --pcfo-text: {{ s.text_color }};
+    --pcfo-soft: {{ s.text_color | color_modify: 'alpha', 0.86 }};
+    --pcfo-eyebrow: {{ s.eyebrow_color }};
+    --pcfo-brand: {{ s.link_rule_color }};
+    --pcfo-line: {{ s.text_color | color_modify: 'alpha', 0.7 }};
+    --pcfo-rule: {{ s.text_color | color_modify: 'alpha', 0.14 }};
+    --pcfo-head: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --pcfo-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --u: min(1px, calc(100vw / 1440));
+    margin: 0 !important; padding: 0 !important; border: 0 !important;
+    background: var(--pcfo-bg) !important; color: var(--pcfo-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  #pcfo-{{ sid }}, #pcfo-{{ sid }} *, #pcfo-{{ sid }} *::before, #pcfo-{{ sid }} *::after { box-sizing: border-box; }
+
+  /* Scene */
+  #pcfo-{{ sid }} .pcfo-scene { position: relative; aspect-ratio: 2 / 1; margin: 0; padding: 0; border: 0 !important; background: var(--pcfo-bg) !important; overflow: hidden; }
+  #pcfo-{{ sid }} .pcfo-img { position: absolute; inset: 0; margin: 0; padding: 0; border: 0 !important; background: none !important; }
+  #pcfo-{{ sid }} .pcfo-img img, #pcfo-{{ sid }} .pcfo-img svg {
+    display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: right center;
+    margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  }
+  #pcfo-{{ sid }} .pcfo-shade {
+    position: absolute; inset: 0; pointer-events: none; margin: 0; padding: 0; border: 0 !important;
+    background: linear-gradient(90deg, {{ s.bg_color | color_modify: 'alpha', shade_a }} 0%, {{ s.bg_color | color_modify: 'alpha', 0 }} 48%) !important;
+  }
+  #pcfo-{{ sid }} .pcfo-copy {
+    position: absolute; z-index: 2; left: max(20px, calc((100% - {{ s.max_width }}px) / 2)); top: calc(115 * var(--u));
+    width: calc(560 * var(--u)); min-width: 300px; margin: 0; padding: 0; border: 0 !important; background: none !important; text-align: left;
+  }
+  #pcfo-{{ sid }} p.pcfo-eyebrow {
+    margin: 0 !important; padding: 0 !important;
+    font-family: var(--pcfo-body) !important; font-size: max(10px, calc(12 * var(--u))) !important; line-height: 1.4 !important; font-weight: 500 !important;
+    letter-spacing: .2em !important; text-transform: uppercase !important; color: var(--pcfo-eyebrow) !important; text-align: left !important;
+  }
+  #pcfo-{{ sid }} h2.pcfo-heading {
+    margin: calc(20 * var(--u)) 0 0 !important; padding: 0 !important;
+    font-family: var(--pcfo-head) !important; font-size: max(30px, calc(46 * var(--u))) !important; line-height: 1.2 !important; font-weight: 500 !important;
+    letter-spacing: -.01em !important; text-transform: none !important; color: var(--pcfo-text) !important; text-align: left !important;
+  }
+  #pcfo-{{ sid }} h2.pcfo-heading span, #pcfo-{{ sid }} .pcfo-statement span { display: block; color: inherit !important; font: inherit !important; letter-spacing: inherit !important; }
+  #pcfo-{{ sid }} .pcfo-text {
+    margin: calc(30 * var(--u)) 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcfo-body); font-size: max(14px, calc(17.5 * var(--u))); line-height: 1.64; font-weight: 400; letter-spacing: .02em; color: var(--pcfo-soft); text-transform: none !important;
+  }
+  #pcfo-{{ sid }} .pcfo-text p, #pcfo-{{ sid }} .pcfo-routine-text p { margin: 0 !important; padding: 0 !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; text-transform: none !important; }
+
+  /* Callouts */
+  #pcfo-{{ sid }} .pcfo-lines { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  #pcfo-{{ sid }} .pcfo-lines line { stroke: var(--pcfo-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  #pcfo-{{ sid }} .pcfo-dot {
+    position: absolute; z-index: 2; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; padding: 0; border: 0 !important; border-radius: 50%;
+    background: var(--pcfo-text) !important; opacity: .85; box-shadow: 0 0 0 3px {{ s.text_color | color_modify: 'alpha', 0.18 }};
+  }
+  #pcfo-{{ sid }} .pcfo-label { position: absolute; z-index: 2; margin: 0; padding: 0; border: 0 !important; background: none !important; text-align: left; white-space: nowrap; }
+  #pcfo-{{ sid }} .pcfo-label-title, #pcfo-{{ sid }} .pcfo-item-title {
+    display: block; margin: 0; padding: 0;
+    font-family: var(--pcfo-body); font-size: max(12px, calc(15.5 * var(--u))); line-height: 1.3; font-weight: 500; letter-spacing: .03em; color: var(--pcfo-text);
+  }
+  #pcfo-{{ sid }} .pcfo-label-sub, #pcfo-{{ sid }} .pcfo-item-sub {
+    display: block; margin: calc(3 * var(--u)) 0 0; padding: 0;
+    font-family: var(--pcfo-body); font-size: max(10px, calc(11.5 * var(--u))); line-height: 1.35; font-weight: 400; letter-spacing: .04em; color: var(--pcfo-soft);
+  }
+  #pcfo-{{ sid }} .pcfo-list { display: none; }
+
+  /* Routine row */
+  #pcfo-{{ sid }} .pcfo-routine-wrap { max-width: {{ s.rule_width }}px; margin: 0 auto; padding: 0 20px; border: 0 !important; background: none !important; }
+  #pcfo-{{ sid }} .pcfo-rule { height: 1px; margin: 0; padding: 0; border: 0 !important; background: var(--pcfo-rule) !important; }
+  #pcfo-{{ sid }} .pcfo-routine {
+    display: grid; grid-template-columns: minmax(0, 310fr) minmax(0, 526fr) minmax(0, 288fr); column-gap: 22px; align-items: center;
+    max-width: {{ s.max_width }}px; margin: 0 auto; padding: {{ s.routine_padding }}px 0; border: 0 !important; background: none !important;
+  }
+  #pcfo-{{ sid }} .pcfo-statement {
+    margin: 0 !important; padding: 0 !important;
+    font-family: var(--pcfo-head) !important; font-size: 24px !important; line-height: 1.33 !important; font-weight: 500 !important;
+    letter-spacing: -.01em !important; color: var(--pcfo-text) !important; text-transform: none !important;
+  }
+  #pcfo-{{ sid }} .pcfo-routine-text {
+    max-width: 510px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcfo-body); font-size: 16.5px; line-height: 1.55; font-weight: 400; letter-spacing: .01em; color: var(--pcfo-soft); text-transform: none !important;
+  }
+  #pcfo-{{ sid }} a.pcfo-link {
+    display: flex !important; align-items: center; justify-content: space-between; gap: 16px;
+    margin: 0 !important; padding: 0 0 18px !important; border: 0 !important; border-bottom: 1px solid var(--pcfo-brand) !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; text-decoration: none !important;
+    font-family: var(--pcfo-body) !important; font-size: 16px !important; line-height: 1.3 !important; font-weight: 500 !important;
+    letter-spacing: .04em !important; text-transform: none !important; color: var(--pcfo-text) !important;
+    transition: border-color .25s ease, gap .25s ease;
+  }
+  #pcfo-{{ sid }} a.pcfo-link .pcfo-arrow { display: inline-block; font-weight: 400; color: inherit !important; background: none !important; padding: 0 !important; transition: transform .25s ease; }
+  #pcfo-{{ sid }} a.pcfo-link:hover { border-bottom-color: var(--pcfo-eyebrow) !important; }
+  #pcfo-{{ sid }} a.pcfo-link:hover .pcfo-arrow { transform: translateX(4px); }
+  #pcfo-{{ sid }} a.pcfo-link:focus-visible { outline: 2px solid var(--pcfo-eyebrow); outline-offset: 4px; }
+
+  @media (max-width: 989px) {
+    #pcfo-{{ sid }} .pcfo-scene { aspect-ratio: auto; display: flex; flex-direction: column; overflow: visible; }
+    #pcfo-{{ sid }} .pcfo-copy { position: relative; left: auto; top: auto; width: auto; min-width: 0; order: 1; padding: 48px 20px 28px !important; }
+    #pcfo-{{ sid }} p.pcfo-eyebrow { font-size: 11px !important; letter-spacing: .18em !important; }
+    #pcfo-{{ sid }} h2.pcfo-heading { margin-top: 16px !important; font-size: 32px !important; }
+    #pcfo-{{ sid }} .pcfo-text { margin-top: 20px !important; font-size: 16px; line-height: 1.6; }
+    #pcfo-{{ sid }} .pcfo-img { position: relative; inset: auto; order: 2; aspect-ratio: 4 / 3; }
+    #pcfo-{{ sid }} .pcfo-shade { display: none; }
+    #pcfo-{{ sid }} .pcfo-lines, #pcfo-{{ sid }} .pcfo-dot, #pcfo-{{ sid }} .pcfo-label { display: none; }
+    #pcfo-{{ sid }} .pcfo-list {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; order: 3;
+      margin: 0; padding: 20px 20px 28px; list-style: none !important; border: 0 !important; background: none !important;
+    }
+    #pcfo-{{ sid }} .pcfo-list li { position: relative; margin: 0; padding: 0 0 0 13px; list-style: none !important; border: 0 !important; background: none !important; min-width: 0; }
+    #pcfo-{{ sid }} .pcfo-list li::before, #pcfo-{{ sid }} .pcfo-list li::marker { content: none !important; }
+    #pcfo-{{ sid }} .pcfo-list .pcfo-li-dot { position: absolute; left: 0; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--pcfo-eyebrow); }
+    #pcfo-{{ sid }} .pcfo-item-title { font-size: 13.5px; }
+    #pcfo-{{ sid }} .pcfo-item-sub { margin-top: 2px; font-size: 11.5px; }
+    #pcfo-{{ sid }} .pcfo-routine { grid-template-columns: minmax(0, 1fr); row-gap: 18px; padding: {{ pt_m }}px 0 {{ pt_m | plus: 8 }}px; }
+    #pcfo-{{ sid }} .pcfo-statement { font-size: 22px !important; }
+    #pcfo-{{ sid }} .pcfo-routine-text { max-width: none; font-size: 15.5px; }
+    #pcfo-{{ sid }} a.pcfo-link { margin-top: 6px !important; padding-bottom: 14px !important; }
+  }
+  @media (max-width: 480px) {
+    #pcfo-{{ sid }} .pcfo-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #pcfo-{{ sid }} a.pcfo-link, #pcfo-{{ sid }} a.pcfo-link .pcfo-arrow { transition: none; }
+  }
+{%- endstyle -%}
+
+<section id="pcfo-{{ sid }}" class="pcfo">
+  <div class="pcfo-scene">
+    <div class="pcfo-img">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1800, 2400', sizes: '100vw', alt: s.image_alt }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+    <div class="pcfo-shade" aria-hidden="true"></div>
+
+    <svg class="pcfo-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'callout' and block.settings.show_line -%}
+          <line x1="{{ block.settings.line_x }}" y1="{{ block.settings.line_y }}" x2="{{ block.settings.dot_x }}" y2="{{ block.settings.dot_y }}"/>
+        {%- endif -%}
+      {%- endfor -%}
+    </svg>
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'callout' -%}
+        {%- if block.settings.show_line -%}<span class="pcfo-dot" style="left: {{ block.settings.dot_x }}%; top: {{ block.settings.dot_y }}%;" aria-hidden="true"></span>{%- endif -%}
+        <div class="pcfo-label" style="left: {{ block.settings.label_x }}%; top: {{ block.settings.label_y }}%;" {{ block.shopify_attributes }}>
+          <span class="pcfo-label-title">{{ block.settings.title | escape }}</span>
+          {%- if block.settings.subtitle != blank -%}<span class="pcfo-label-sub">{{ block.settings.subtitle | escape }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="pcfo-copy">
+      {%- if s.eyebrow != blank -%}<p class="pcfo-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading_1 != blank or s.heading_2 != blank or s.heading_3 != blank -%}
+        <h2 class="pcfo-heading">{% if s.heading_1 != blank %}<span>{{ s.heading_1 | escape }}</span>{% endif %}{% if s.heading_2 != blank %}<span>{{ s.heading_2 | escape }}</span>{% endif %}{% if s.heading_3 != blank %}<span>{{ s.heading_3 | escape }}</span>{% endif %}</h2>
+      {%- endif -%}
+      {%- if s.text != blank -%}<div class="pcfo-text">{{ s.text }}</div>{%- endif -%}
+    </div>
+
+    <ul class="pcfo-list" aria-label="{{ s.list_label | escape }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'callout' -%}
+          <li><span class="pcfo-li-dot" aria-hidden="true"></span><span class="pcfo-item-title">{{ block.settings.title | escape }}</span>{%- if block.settings.subtitle != blank -%}<span class="pcfo-item-sub">{{ block.settings.subtitle | escape }}</span>{%- endif -%}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  {%- if s.show_routine -%}
+    <div class="pcfo-routine-wrap">
+      <div class="pcfo-rule" aria-hidden="true"></div>
+      <div class="pcfo-routine">
+        <p class="pcfo-statement">{% if s.statement_1 != blank %}<span>{{ s.statement_1 | escape }}</span>{% endif %}{% if s.statement_2 != blank %}<span>{{ s.statement_2 | escape }}</span>{% endif %}</p>
+        <div class="pcfo-routine-text">{{ s.routine_text }}</div>
+        {%- if s.link_label != blank -%}
+          <a class="pcfo-link" href="{{ s.link_url | default: '#' }}">{{ s.link_label | escape }} <span class="pcfo-arrow" aria-hidden="true">&rarr;</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Pure Ceylon Formula",
+  "tag": "div",
+  "class": "pcfo-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Scene" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Wide 2:1 image (e.g. 1774 x 887), dark on the left so the copy reads. Ingredient callouts are placed on it in %." },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Ceylon cinnamon quills, ground cinnamon, coconut MCT oil and one amber softgel" },
+    { "type": "range", "id": "shade_strength", "label": "Left shade behind copy", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 55 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Support without the extra steps" },
+    { "type": "text", "id": "heading_1", "label": "Heading line 1", "default": "Your Ceylon." },
+    { "type": "text", "id": "heading_2", "label": "Heading line 2", "default": "Ready when" },
+    { "type": "text", "id": "heading_3", "label": "Heading line 3", "default": "your meal is." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A focused daily formula.<br>No measuring. No mixing.<br>Just one softgel.</p>" },
+    { "type": "text", "id": "list_label", "label": "Ingredient list name (mobile, accessibility)", "default": "What\u2019s inside" },
+
+    { "type": "header", "content": "Routine row" },
+    { "type": "checkbox", "id": "show_routine", "label": "Show routine row", "default": true },
+    { "type": "text", "id": "statement_1", "label": "Statement line 1", "default": "One softgel." },
+    { "type": "text", "id": "statement_2", "label": "Statement line 2", "default": "One familiar meal." },
+    { "type": "richtext", "id": "routine_text", "label": "Text", "default": "<p>A little easier to start. A lot simpler to keep doing. Keep your pouch beside your daily meal reminder and make Ceylon part of the moment.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "See every ingredient" },
+    { "type": "text", "id": "link_url", "label": "Link target", "info": "A URL or an anchor such as #facts.", "default": "#facts" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#241B17" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#F7F3ED" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#C5A880" },
+    { "type": "color", "id": "link_rule_color", "label": "Link underline", "default": "#B87D56" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "load_fonts", "label": "Load brand fonts (Merriweather + Figtree)", "default": true },
+    { "type": "range", "id": "max_width", "label": "Content width", "min": 868, "max": 1468, "step": 6, "unit": "px", "default": 1168 },
+    { "type": "range", "id": "rule_width", "label": "Divider width", "min": 940, "max": 1540, "step": 6, "unit": "px", "default": 1240 },
+    { "type": "range", "id": "routine_padding", "label": "Routine row padding", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 30 }
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "name": "Ingredient callout",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Ingredient" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" },
+        { "type": "header", "content": "Position on the image (desktop)" },
+        { "type": "range", "id": "label_x", "label": "Label left", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 60 },
+        { "type": "range", "id": "label_y", "label": "Label top", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 20 },
+        { "type": "checkbox", "id": "show_line", "label": "Show leader line and dot", "default": true },
+        { "type": "range", "id": "line_x", "label": "Line start left", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 62 },
+        { "type": "range", "id": "line_y", "label": "Line start top", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 28 },
+        { "type": "range", "id": "dot_x", "label": "Dot left", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 66 },
+        { "type": "range", "id": "dot_y", "label": "Dot top", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 38 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pure Ceylon Formula",
+      "blocks": [
+        { "type": "callout", "settings": { "title": "True Ceylon bark", "subtitle": "Cinnamomum verum", "label_x": 51, "label_y": 8, "line_x": 53, "line_y": 15, "dot_x": 56, "dot_y": 24 } },
+        { "type": "callout", "settings": { "title": "MCT oil", "subtitle": "From coconut", "label_x": 79, "label_y": 21, "line_x": 81, "line_y": 27, "dot_x": 88, "dot_y": 33 } },
+        { "type": "callout", "settings": { "title": "One softgel", "subtitle": "Your daily serving", "label_x": 81, "label_y": 90, "line_x": 84, "line_y": 88, "dot_x": 87, "dot_y": 78 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

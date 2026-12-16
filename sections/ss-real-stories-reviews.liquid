@@ -1,0 +1,767 @@
+{% comment %}
+  Section: Real Stories, Real Results (Marquee + Review Carousel)
+  Description: Customer photo marquee and multi-column testimonial carousel
+  styled with Warm Alabaster, Oatmeal Linen, Toasted Ceylon, and Champagne Brass.
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --color-bg-main: #F7F3ED;
+    --color-surface: #ECE4D8;
+    --color-text-primary: #241B17;
+    --color-brand-primary: #B87D56;
+    --color-cta: #8A5436;
+    --color-cta-hover: #704229;
+    --color-accent-brass: #C5A880;
+
+    --font-heading: 'Merriweather', Georgia, serif;
+    --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-button: 'Figtree', sans-serif;
+    --font-nav: 'Figtree', sans-serif;
+    --font-price: 'Figtree', sans-serif;
+  }
+
+  .ceylon-stories-{{ section.id }} {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* Header Area */
+  .ceylon-stories-header-{{ section.id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px 16px;
+    text-align: center;
+  }
+
+  .ceylon-stars-row-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 8px;
+    color: var(--color-accent-brass);
+  }
+
+  .ceylon-stars-row-{{ section.id }} svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    fill: currentColor;
+  }
+
+  .ceylon-stories-heading-{{ section.id }} {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+    margin: 0 0 10px 0;
+  }
+
+  .ceylon-stories-heading-{{ section.id }} span {
+    color: var(--color-brand-primary);
+  }
+
+  .ceylon-stories-subtext-{{ section.id }} {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text-primary);
+    max-width: 520px;
+    margin: 0 auto;
+    opacity: 0.9;
+  }
+
+  /* Infinite Photo Marquee */
+  .ceylon-marquee-wrap-{{ section.id }} {
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0 36px;
+    position: relative;
+  }
+
+  .ceylon-marquee-track-{{ section.id }} {
+    display: flex;
+    width: max-content;
+    animation: ceylonMarqueeScroll-{{ section.id }} {{ section.settings.marquee_speed }}s linear infinite;
+  }
+
+  .ceylon-marquee-wrap-{{ section.id }}:hover .ceylon-marquee-track-{{ section.id }} {
+    animation-play-state: paused;
+  }
+
+  .ceylon-marquee-group-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .ceylon-marquee-item-{{ section.id }} {
+    width: 160px;
+    height: 160px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(197, 168, 128, 0.45);
+    background-color: var(--color-surface);
+    box-shadow: 0 4px 12px rgba(36, 27, 23, 0.05);
+  }
+
+  .ceylon-marquee-item-{{ section.id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+  }
+
+  @keyframes ceylonMarqueeScroll-{{ section.id }} {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Carousel Container */
+  .ceylon-carousel-outer-{{ section.id }} {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 15px;
+    position: relative;
+  }
+
+  .ceylon-carousel-stage-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+
+  .ceylon-carousel-viewport-{{ section.id }} {
+    overflow: hidden;
+    width: 100%;
+    flex: 1;
+  }
+
+  .ceylon-carousel-track-{{ section.id }} {
+    display: flex;
+    gap: 16px;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    align-items: stretch;
+  }
+
+  .ceylon-review-slide-{{ section.id }} {
+    flex: 0 0 calc((100% - 32px) / 3);
+    min-width: calc((100% - 32px) / 3);
+    box-sizing: border-box;
+    display: flex;
+  }
+
+  .ceylon-review-card-{{ section.id }} {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-accent-brass);
+    border-radius: 8px;
+    padding: 18px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(36, 27, 23, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ceylon-review-card-{{ section.id }}:hover {
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 6px 18px rgba(36, 27, 23, 0.08);
+  }
+
+  .ceylon-card-stars-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 8px;
+    color: var(--color-accent-brass);
+  }
+
+  .ceylon-card-stars-{{ section.id }} svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  .ceylon-review-title-{{ section.id }} {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--color-text-primary);
+    margin: 0 0 8px 0;
+  }
+
+  .ceylon-review-body-{{ section.id }} {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+
+  /* Author Pill */
+  .ceylon-author-pill-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 0 20px 0 0;
+    border-radius: 50px;
+    background-color: rgba(184, 125, 86, 0.14);
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .ceylon-author-avatar-{{ section.id }} {
+    width: 60px;
+    height: 60px;
+    border-radius: 9999px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--color-accent-brass);
+    background-color: var(--color-bg-main);
+  }
+
+  .ceylon-author-meta-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .ceylon-author-name-{{ section.id }} {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+
+  .ceylon-author-badge-{{ section.id }} {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--color-brand-primary);
+    margin: 2px 0 0 0;
+  }
+
+  /* Navigation Arrows */
+  .ceylon-nav-btn-{{ section.id }} {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 1px solid rgba(197, 168, 128, 0.6);
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    padding: 0;
+  }
+
+  .ceylon-nav-btn-{{ section.id }}:hover {
+    background-color: var(--color-cta);
+    border-color: var(--color-cta);
+    color: var(--color-bg-main);
+  }
+
+  .ceylon-nav-btn-{{ section.id }} svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  /* Dots */
+  .ceylon-dots-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .ceylon-dot-{{ section.id }} {
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background-color: rgba(184, 125, 86, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .ceylon-dot-{{ section.id }}.is-active {
+    background-color: var(--color-text-primary);
+    transform: scale(1.1);
+  }
+
+  /* Tablet */
+  @media screen and (max-width: 1024px) {
+    .ceylon-review-slide-{{ section.id }} {
+      flex: 0 0 calc((100% - 16px) / 2);
+      min-width: calc((100% - 16px) / 2);
+    }
+  }
+
+  /* Mobile */
+  @media screen and (max-width: 767px) {
+    .ceylon-stories-heading-{{ section.id }} {
+      font-size: 28px;
+    }
+
+    .ceylon-stories-subtext-{{ section.id }} {
+      font-size: 13px;
+    }
+
+    .ceylon-marquee-group-{{ section.id }} {
+      gap: 10px;
+      padding-right: 10px;
+    }
+
+    .ceylon-marquee-item-{{ section.id }} {
+      width: 120px;
+      height: 120px;
+    }
+
+    .ceylon-review-slide-{{ section.id }} {
+      flex: 0 0 100%;
+      min-width: 100%;
+    }
+
+    .ceylon-nav-btn-{{ section.id }} {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 32px;
+      height: 32px;
+      background-color: rgba(247, 243, 237, 0.92);
+    }
+
+    .ceylon-nav-prev-{{ section.id }} {
+      left: 20px;
+    }
+
+    .ceylon-nav-next-{{ section.id }} {
+      right: 20px;
+    }
+  }
+{%- endstyle -%}
+
+{%- capture star_svg -%}
+  <svg viewBox="0 0 512 512" aria-hidden="true">
+    <path d="M115.584 494.176c-12.352 6.336 -26.368 -4.768 -23.872 -18.944l26.56 -151.36L5.536 216.48c-10.528 -10.048 -5.056 -28.416 9.056 -30.4l156.736 -22.272L241.216 25.344c6.304 -12.48 23.36 -12.48 29.664 0l69.888 138.464 156.736 22.272c14.112 1.984 19.584 20.352 9.024 30.4l-112.704 107.392 26.56 151.36c2.496 14.176 -11.52 25.28 -23.872 18.944L256 421.984l-140.448 72.192z"/>
+  </svg>
+{%- endcapture -%}
+
+<section class="ceylon-stories-{{ section.id }}">
+  <!-- Header -->
+  <div class="ceylon-stories-header-{{ section.id }}">
+    <div class="ceylon-stars-row-{{ section.id }}" aria-label="5 out of 5 stars">
+      {{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}
+    </div>
+
+    <h2 class="ceylon-stories-heading-{{ section.id }}">
+      {{ section.settings.heading_prefix | escape }}
+      {%- if section.settings.heading_highlight != blank -%}
+        <span>{{ section.settings.heading_highlight | escape }}</span>
+      {%- endif -%}
+    </h2>
+
+    {%- if section.settings.subtext != blank -%}
+      <p class="ceylon-stories-subtext-{{ section.id }}">{{ section.settings.subtext | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <!-- Photo Marquee -->
+  {%- assign marquee_blocks = section.blocks | where: 'type', 'marquee_photo' -%}
+  {%- if marquee_blocks.size > 0 -%}
+    <div class="ceylon-marquee-wrap-{{ section.id }}">
+      <div class="ceylon-marquee-track-{{ section.id }}">
+        {%- for pass in (1..2) -%}
+          <div class="ceylon-marquee-group-{{ section.id }}" {% if pass == 2 %}aria-hidden="true"{% endif %}>
+            {%- for block in marquee_blocks -%}
+              <div class="ceylon-marquee-item-{{ section.id }}" {% if pass == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 320 | image_tag: loading: 'lazy', alt: block.settings.alt_text | default: 'Customer story' }}
+                {%- elsif block.settings.fallback_url != blank -%}
+                  <img src="{{ block.settings.fallback_url }}" alt="{{ block.settings.alt_text | escape }}" width="160" height="160" loading="lazy">
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <!-- Testimonials Carousel -->
+  {%- assign review_blocks = section.blocks | where: 'type', 'review' -%}
+  {%- if review_blocks.size > 0 -%}
+    <div class="ceylon-carousel-outer-{{ section.id }}" data-ceylon-carousel="{{ section.id }}">
+      <div class="ceylon-carousel-stage-{{ section.id }}">
+        <button type="button" class="ceylon-nav-btn-{{ section.id }} ceylon-nav-prev-{{ section.id }}" aria-label="Previous review">
+          <svg viewBox="0 0 256 256" style="transform: rotate(180deg);"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+        </button>
+
+        <div class="ceylon-carousel-viewport-{{ section.id }}">
+          <div class="ceylon-carousel-track-{{ section.id }}">
+            {%- for block in review_blocks -%}
+              <div class="ceylon-review-slide-{{ section.id }}" {{ block.shopify_attributes }}>
+                <article class="ceylon-review-card-{{ section.id }}">
+                  <div>
+                    <div class="ceylon-card-stars-{{ section.id }}" aria-label="5 out of 5 stars">
+                      {{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}
+                    </div>
+
+                    {%- if block.settings.title != blank -%}
+                      <h3 class="ceylon-review-title-{{ section.id }}">{{ block.settings.title | escape }}</h3>
+                    {%- endif -%}
+
+                    {%- if block.settings.body != blank -%}
+                      <p class="ceylon-review-body-{{ section.id }}">{{ block.settings.body | escape }}</p>
+                    {%- endif -%}
+                  </div>
+
+                  <div class="ceylon-author-pill-{{ section.id }}">
+                    {%- if block.settings.avatar != blank -%}
+                      {{ block.settings.avatar | image_url: width: 120 | image_tag: class: 'ceylon-author-avatar-' | append: section.id, loading: 'lazy', alt: block.settings.author }}
+                    {%- elsif block.settings.avatar_url != blank -%}
+                      <img class="ceylon-author-avatar-{{ section.id }}" src="{{ block.settings.avatar_url }}" alt="{{ block.settings.author | escape }}" width="60" height="60" loading="lazy">
+                    {%- else -%}
+                      <div class="ceylon-author-avatar-{{ section.id }}" style="display:flex;align-items:center;justify-content:center;font-weight:500;color:#8A5436;">
+                        {{ block.settings.author | slice: 0 }}
+                      </div>
+                    {%- endif -%}
+
+                    <div class="ceylon-author-meta-{{ section.id }}">
+                      <p class="ceylon-author-name-{{ section.id }}">{{ block.settings.author | escape }}</p>
+                      <p class="ceylon-author-badge-{{ section.id }}">{{ block.settings.badge | escape }}</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <button type="button" class="ceylon-nav-btn-{{ section.id }} ceylon-nav-next-{{ section.id }}" aria-label="Next review">
+          <svg viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+        </button>
+      </div>
+
+      <div class="ceylon-dots-{{ section.id }}">
+        {%- for block in review_blocks -%}
+          <button
+            type="button"
+            class="ceylon-dot-{{ section.id }} {% if forloop.first %}is-active{% endif %}"
+            data-slide-to="{{ forloop.index0 }}"
+            aria-label="Go to review {{ forloop.index }}"
+          ></button>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (function() {
+    const root = document.querySelector('[data-ceylon-carousel="{{ section.id }}"]');
+    if (!root) return;
+
+    const track = root.querySelector('.ceylon-carousel-track-{{ section.id }}');
+    const slides = Array.from(root.querySelectorAll('.ceylon-review-slide-{{ section.id }}'));
+    const prevBtn = root.querySelector('.ceylon-nav-prev-{{ section.id }}');
+    const nextBtn = root.querySelector('.ceylon-nav-next-{{ section.id }}');
+    const dots = Array.from(root.querySelectorAll('.ceylon-dot-{{ section.id }}'));
+
+    let currentIndex = 0;
+
+    function getVisibleCount() {
+      if (window.innerWidth <= 767) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+
+    function updateCarousel(index) {
+      const visible = getVisibleCount();
+      const maxIndex = Math.max(0, slides.length - visible);
+
+      if (index > maxIndex) {
+        currentIndex = 0;
+      } else if (index < 0) {
+        currentIndex = maxIndex;
+      } else {
+        currentIndex = index;
+      }
+
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      const gap = 16;
+      const offset = currentIndex * (slideWidth + gap);
+      track.style.transform = `translateX(-${offset}px)`;
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === currentIndex);
+      });
+    }
+
+    prevBtn?.addEventListener('click', () => updateCarousel(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => updateCarousel(currentIndex + 1));
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => updateCarousel(i));
+    });
+
+    // Touch swipe support
+    let startX = 0;
+    track.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+
+    track.addEventListener('touchend', (e) => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) {
+        updateCarousel(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+    });
+
+    window.addEventListener('resize', () => updateCarousel(currentIndex));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Real Stories Reviews",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading Prefix",
+      "default": "Real Stories,"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading Highlight (Toasted Ceylon)",
+      "default": "Real Results"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subheading",
+      "default": "Honest experiences from people who tried everything else first."
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 12,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "label": "Photo Marquee Speed (Seconds per loop)",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "marquee_photo",
+      "name": "Customer Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Customer Photo"
+        },
+        {
+          "type": "text",
+          "id": "fallback_url",
+          "label": "Fallback Image URL (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Image Alt Text",
+          "default": "Verified customer holding product"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review Headline",
+          "default": "Magnesium plus"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Review Text",
+          "default": "Ever since my husband died, over 10 years ago, I have not slept well. Constantly waking up at 2 or 3 am and unable to go back to sleep for hours. I have tried many different items over the years until I came across this wonderful product."
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Customer Avatar"
+        },
+        {
+          "type": "text",
+          "id": "avatar_url",
+          "label": "Fallback Avatar URL (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer Name",
+          "default": "Linda"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Verification Badge",
+          "default": "Verified Customer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Real Stories Reviews",
+      "blocks": [
+        {
+          "type": "marquee_photo",
+          "settings": {
+            "fallback_url": "https://spnutrition-us.com/cdn/shop/files/WhatsApp_Image_2026-04-24_at_21.33.01_1.webp"
+          }
+        },
+        {
+          "type": "marquee_photo",
+          "settings": {
+            "fallback_url": "https://spnutrition-us.com/cdn/shop/files/hf_20260422_173047_1e4fbf30-4513-4571-ba32-426f4f1ba1d4.webp"
+          }
+        },
+        {
+          "type": "marquee_photo",
+          "settings": {
+            "fallback_url": "https://spnutrition-us.com/cdn/shop/files/WhatsApp_Image_2026-04-24_at_21.33.01.webp"
+          }
+        },
+        {
+          "type": "marquee_photo",
+          "settings": {
+            "fallback_url": "https://spnutrition-us.com/cdn/shop/files/WhatsApp_Image_2026-04-24_at_21.33.02_1.webp"
+          }
+        },
+        {
+          "type": "marquee_photo",
+          "settings": {
+            "fallback_url": "https://spnutrition-us.com/cdn/shop/files/WhatsApp_Image_2026-04-24_at_21.33.02_2.webp"
+          }
+        },
+        {
+          "type": "marquee_photo",
+          "settings": {
+            "fallback_url": "https://spnutrition-us.com/cdn/shop/files/WhatsApp_Image_2026-04-24_at_21.33.02_3.webp"
+          }
+        },
+        {
+          "type": "marquee_photo",
+          "settings": {
+            "fallback_url": "https://spnutrition-us.com/cdn/shop/files/hf_20260422_173756_5dc94db3-edd0-4d10-8f72-3a062c29788b.webp"
+          }
+        },
+        {
+          "type": "marquee_photo",
+          "settings": {
+            "fallback_url": "https://spnutrition-us.com/cdn/shop/files/WhatsApp_Image_2026-04-24_at_21.33.02.webp"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Magnesium plus",
+            "body": "Ever since my husband died, over 10 years ago, I have not slept well. Constantly waking up at 2 or 3 am and unable to go back to sleep for hours. I have tried many different items over the years until I came across this wonderful product. This specialized magnesium in the form of gummy bears really work. Last night I took two at 9 p.m., went to bed and woke up at 6:30 a.m. I slept all night long. I woke up refreshed and rested. I will sing praises for this wonderful product. Thank you.",
+            "avatar_url": "https://cdn.shopify.com/s/files/1/0949/2699/5721/files/hf_20260422_173047_1e4fbf30-4513-4571-ba32-426f4f1ba1d4.webp",
+            "author": "Linda",
+            "badge": "Verified Customer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Been using this for a month and my legs don't cramp at night anymore",
+            "body": "Sleep is deeper too like I dont wake up every 2 hrs now. Used to be I would fall asleep fine then bam 2am wide awake, mind racing, calculating how few hours I had left before the alarm. Some nights I'd get a charley horse so bad it would knock me off my feet and I'd be limping around at 3am trying to walk it out. Tried other magnesium before and honestly thought it just didn't work for me. The cheap stuff from the drugstore did nothing and tore up my stomach on top of it.",
+            "avatar_url": "https://cdn.shopify.com/s/files/1/0949/2699/5721/files/hf_20260422_194618_ab21366a-cdce-4e78-ab91-bbed87ffbeb7.webp",
+            "author": "Zara H.",
+            "badge": "Verified Customer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "I didn't expect it to work because I've tried everything",
+            "body": "I didn't expect it to work because I've tried sprays, drinks, pills. Ineffective. Melatonin made me feel drugged out the next day. So I went into this completely not expecting it to work. I was pleasantly surprised. I fell asleep easily, got up one time to pee and slept through the night. I woke up feeling refreshed and great.",
+            "avatar_url": "https://cdn.shopify.com/s/files/1/0949/2699/5721/files/hf_20260422_173756_5dc94db3-edd0-4d10-8f72-3a062c29788b.webp",
+            "author": "Lee B.",
+            "badge": "Verified Customer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

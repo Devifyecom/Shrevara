@@ -1,0 +1,336 @@
+{%- comment -%}
+  Pure Ceylon - Wellness journey (timeline)
+  File: sections/pure-ceylon-journey.liquid
+  Fonts: headings (subtitle + heading) Merriweather; description, week labels, bullets, button, guarantee Figtree.
+  Brand colors: bg #F7F3ED | text #241B17 | brand #B87D56 (labels, track, dots, checks, subtitle) |
+  button #8A5436 (hover #704229) | inactive track #ECE4D8.
+  Desktop: 1200px, two columns (60px gap): left = banner image, subtitle, heading, text, button, guarantee (sticky);
+  right = timeline with a track that fills as you scroll and dots that light up; each step can show an image under its label.
+  Mobile (<=767px): intro, timeline, then button + guarantee.
+  Clean code: every selector and script is scoped to #pcwj-{{ section.id }}; nothing outside is touched.
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+-%}
+
+{%- if s.load_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Merriweather:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+{%- style -%}
+  #pcwj-{{ sid }} {
+    --pcwj-bg: {{ s.bg_color }};
+    --pcwj-text: {{ s.text_color }};
+    --pcwj-brand: {{ s.brand_color }};
+    --pcwj-label-text: {{ s.label_text_color }};
+    --pcwj-track: {{ s.track_color }};
+    --pcwj-btn: {{ s.button_color }};
+    --pcwj-btn-hover: {{ s.button_hover_color }};
+    --pcwj-btn-text: {{ s.button_text_color }};
+    --pcwj-head: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --pcwj-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0 !important; border: 0 !important;
+    padding: {{ s.padding_top }}px 20px {{ s.padding_bottom }}px !important;
+    background: var(--pcwj-bg) !important; color: var(--pcwj-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  #pcwj-{{ sid }}, #pcwj-{{ sid }} *, #pcwj-{{ sid }} *::before, #pcwj-{{ sid }} *::after { box-sizing: border-box; }
+  #pcwj-{{ sid }} .pcwj-inner {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: start;
+    max-width: {{ s.max_width }}px; margin: 0 auto; padding: 0; border: 0 !important; background: none !important;
+  }
+
+  /* Left */
+  #pcwj-{{ sid }} .pcwj-left {
+    display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
+    position: sticky; top: {{ s.sticky_offset }}px; margin: 0; padding: 0; border: 0 !important; background: none !important;
+  }
+  #pcwj-{{ sid }} .pcwj-info, #pcwj-{{ sid }} .pcwj-cta {
+    display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%;
+    margin: 0; padding: 0; border: 0 !important; background: none !important;
+  }
+  #pcwj-{{ sid }} .pcwj-info { gap: 20px; }
+  #pcwj-{{ sid }} .pcwj-cta { gap: 8px; }
+  #pcwj-{{ sid }} .pcwj-banner {
+    position: relative; display: block; width: 100%; max-width: 390px; aspect-ratio: 390 / 162; margin: 0 auto; padding: 0;
+    border: 0 !important; border-radius: 16px; overflow: hidden; background: var(--pcwj-brand) !important;
+  }
+  #pcwj-{{ sid }} .pcwj-banner img {
+    display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover;
+    margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  }
+  #pcwj-{{ sid }} .pcwj-banner-text {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 20px;
+    font-family: var(--pcwj-head); font-size: clamp(34px, 4.6vw, 62px); line-height: 1.1; font-weight: 500; letter-spacing: -.01em; color: var(--pcwj-label-text);
+  }
+  #pcwj-{{ sid }} p.pcwj-subtitle, #pcwj-{{ sid }} h2.pcwj-heading {
+    padding: 0 !important; font-family: var(--pcwj-head) !important; font-size: clamp(24px, 3vw, 34px) !important; line-height: 1.25 !important;
+    font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important; text-align: center !important;
+  }
+  #pcwj-{{ sid }} p.pcwj-subtitle { margin: 0 0 -12px !important; color: var(--pcwj-brand) !important; }
+  #pcwj-{{ sid }} h2.pcwj-heading { margin: 0 !important; color: var(--pcwj-text) !important; }
+  #pcwj-{{ sid }} .pcwj-desc {
+    margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcwj-body); font-size: 15.5px; line-height: 1.65; font-weight: 400; letter-spacing: .01em; color: var(--pcwj-text); text-transform: none !important;
+  }
+  #pcwj-{{ sid }} .pcwj-desc p { margin: 0 !important; padding: 0 !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; text-transform: none !important; }
+  #pcwj-{{ sid }} .pcwj-desc strong { font-weight: 500; color: inherit !important; }
+  #pcwj-{{ sid }} .pcwj-btn {
+    display: block !important; width: 100%; margin: 0 !important; padding: 16px 32px !important; border: 0 !important; border-radius: 999px !important;
+    background: var(--pcwj-btn) !important; box-shadow: none !important; color: var(--pcwj-btn-text) !important; cursor: pointer; text-align: center; text-decoration: none !important;
+    font-family: var(--pcwj-body) !important; font-size: 16px !important; line-height: 1.3 !important; font-weight: 500 !important; letter-spacing: .01em !important; text-transform: none !important;
+    transition: background-color .2s ease, transform .15s ease;
+  }
+  #pcwj-{{ sid }} .pcwj-btn:hover { background: var(--pcwj-btn-hover) !important; transform: scale(1.02); }
+  #pcwj-{{ sid }} .pcwj-btn:focus-visible { outline: 2px solid var(--pcwj-btn); outline-offset: 3px; }
+  #pcwj-{{ sid }} p.pcwj-guarantee {
+    display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font-family: var(--pcwj-body) !important; font-size: 15px !important; line-height: 1.4 !important; font-weight: 400 !important; letter-spacing: .02em !important;
+    text-transform: none !important; color: var(--pcwj-text) !important;
+  }
+  #pcwj-{{ sid }} .pcwj-guarantee span { color: inherit !important; }
+  #pcwj-{{ sid }} .pcwj-guarantee svg { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
+
+  /* Timeline */
+  #pcwj-{{ sid }} .pcwj-right { min-width: 0; margin: 0; padding: 0; border: 0 !important; background: none !important; }
+  #pcwj-{{ sid }} .pcwj-steps { position: relative; margin: 0; padding: 0 0 0 36px; border: 0 !important; background: none !important; }
+  #pcwj-{{ sid }} .pcwj-track, #pcwj-{{ sid }} .pcwj-fill { position: absolute; left: 8px; top: 0; width: 2px; border-radius: 999px; pointer-events: none; z-index: 1; margin: 0; padding: 0; }
+  #pcwj-{{ sid }} .pcwj-track { bottom: 0; background: var(--pcwj-track) !important; }
+  #pcwj-{{ sid }} .pcwj-fill { height: 0; background: var(--pcwj-brand) !important; }
+  #pcwj-{{ sid }} .pcwj-step { position: relative; margin: 0 0 36px; padding: 0; border: 0 !important; background: none !important; }
+  #pcwj-{{ sid }} .pcwj-step:last-child { margin-bottom: 0; }
+  #pcwj-{{ sid }} .pcwj-dot {
+    position: absolute; left: -36px; top: 10px; z-index: 2; width: 18px; height: 18px; margin: 0; padding: 0; border-radius: 50%;
+    background: var(--pcwj-track) !important; border: 3px solid var(--pcwj-bg) !important; box-shadow: 0 0 0 2px var(--pcwj-track);
+    transition: background-color .4s ease, box-shadow .4s ease;
+  }
+  #pcwj-{{ sid }} .pcwj-dot.is-active { background: var(--pcwj-brand) !important; box-shadow: 0 0 0 2px var(--pcwj-brand); }
+  #pcwj-{{ sid }} .pcwj-label {
+    display: block; width: 100%; margin: 0 0 14px !important; padding: 10px 16px !important; border: 0 !important; border-radius: 8px;
+    background: var(--pcwj-brand) !important; color: var(--pcwj-label-text) !important;
+    font-family: var(--pcwj-body) !important; font-size: 14px !important; line-height: 1.3 !important; font-weight: 500 !important; letter-spacing: .02em !important; text-transform: none !important; text-align: left;
+  }
+  #pcwj-{{ sid }} .pcwj-step-img {
+    margin: 0 0 16px; padding: 0; border: 0 !important; border-radius: {{ s.step_image_radius }}px; overflow: hidden;
+    background: var(--pcwj-track) !important;
+  }
+  #pcwj-{{ sid }} .pcwj-step-img img {
+    display: block; width: 100% !important; height: auto !important; max-width: none !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  }
+  #pcwj-{{ sid }} .pcwj-step-img.pcwj-ratio-wide, #pcwj-{{ sid }} .pcwj-step-img.pcwj-ratio-landscape, #pcwj-{{ sid }} .pcwj-step-img.pcwj-ratio-square { position: relative; }
+  #pcwj-{{ sid }} .pcwj-step-img.pcwj-ratio-wide { aspect-ratio: 16 / 9; }
+  #pcwj-{{ sid }} .pcwj-step-img.pcwj-ratio-landscape { aspect-ratio: 4 / 3; }
+  #pcwj-{{ sid }} .pcwj-step-img.pcwj-ratio-square { aspect-ratio: 1 / 1; }
+  #pcwj-{{ sid }} .pcwj-step-img:not(.pcwj-ratio-natural) img { position: absolute; inset: 0; height: 100% !important; object-fit: cover; }
+  #pcwj-{{ sid }} ul.pcwj-bullets { display: flex; flex-direction: column; gap: 8px; margin: 0 !important; padding: 0 !important; list-style: none !important; border: 0 !important; background: none !important; }
+  #pcwj-{{ sid }} li.pcwj-bullet {
+    display: flex; align-items: flex-start; gap: 10px; margin: 0 !important; padding: 0 !important; list-style: none !important; border: 0 !important; background: none !important;
+    font-family: var(--pcwj-body); font-size: 15px; line-height: 1.55; font-weight: 400; letter-spacing: .02em; color: var(--pcwj-text); text-transform: none !important; text-align: left;
+  }
+  #pcwj-{{ sid }} li.pcwj-bullet::before, #pcwj-{{ sid }} li.pcwj-bullet::marker { content: none !important; display: none !important; }
+  #pcwj-{{ sid }} .pcwj-check { display: inline-flex; flex: 0 0 14px; width: 14px; height: 14px; margin-top: 5px; color: var(--pcwj-brand); }
+  #pcwj-{{ sid }} .pcwj-check svg { display: block; width: 100%; height: 100%; }
+  #pcwj-{{ sid }} .pcwj-bullet-text { color: inherit !important; }
+
+  @media (max-width: 767px) {
+    #pcwj-{{ sid }} { padding: 30px 20px !important; }
+    #pcwj-{{ sid }} .pcwj-inner { display: flex; flex-direction: column; gap: 36px; }
+    #pcwj-{{ sid }} .pcwj-left { display: contents; }
+    #pcwj-{{ sid }} .pcwj-info { order: 1; }
+    #pcwj-{{ sid }} .pcwj-right { order: 2; width: 100%; }
+    #pcwj-{{ sid }} .pcwj-cta { order: 3; margin-top: 12px; }
+    #pcwj-{{ sid }} .pcwj-banner { max-width: 100%; }
+    #pcwj-{{ sid }} p.pcwj-subtitle, #pcwj-{{ sid }} h2.pcwj-heading { font-size: 23px !important; }
+    #pcwj-{{ sid }} p.pcwj-guarantee { font-size: 14px !important; }
+    #pcwj-{{ sid }} .pcwj-steps { padding-left: 28px; }
+    #pcwj-{{ sid }} .pcwj-dot { left: -28px; width: 14px; height: 14px; top: 12px; }
+    #pcwj-{{ sid }} .pcwj-track, #pcwj-{{ sid }} .pcwj-fill { left: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #pcwj-{{ sid }} .pcwj-dot, #pcwj-{{ sid }} .pcwj-btn { transition: none; }
+    #pcwj-{{ sid }} .pcwj-btn:hover { transform: none; }
+  }
+{%- endstyle -%}
+
+{%- capture check_svg -%}<span class="pcwj-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>{%- endcapture -%}
+
+<section id="pcwj-{{ sid }}" class="pcwj">
+  <div class="pcwj-inner">
+    <div class="pcwj-left">
+      <div class="pcwj-info">
+        {%- if s.show_banner -%}
+          <div class="pcwj-banner">
+            {%- if s.banner_image != blank -%}
+              {{ s.banner_image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '390, 600, 780, 1000', sizes: '(min-width: 768px) 390px, 100vw', alt: s.banner_alt }}
+            {%- else -%}
+              <span class="pcwj-banner-text">{{ s.banner_text | escape }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if s.subtitle != blank -%}<p class="pcwj-subtitle">{{ s.subtitle | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="pcwj-heading">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="pcwj-desc">{{ s.text }}</div>{%- endif -%}
+      </div>
+
+      <div class="pcwj-cta">
+        {%- if s.button_label != blank -%}
+          {%- if s.button_link != blank -%}
+            <a class="pcwj-btn" href="{{ s.button_link }}">{{ s.button_label | escape }}</a>
+          {%- else -%}
+            <button type="button" class="pcwj-btn" data-pcwj-cta>{{ s.button_label | escape }}</button>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if s.guarantee_text != blank -%}
+          <p class="pcwj-guarantee">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 2L3 7v5c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><polyline points="8,12 11,15 16,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>{{ s.guarantee_text | escape }}</span>
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="pcwj-right">
+      <div class="pcwj-steps" data-pcwj-steps>
+        <span class="pcwj-track" aria-hidden="true"></span>
+        <span class="pcwj-fill" aria-hidden="true" data-pcwj-fill></span>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            <div class="pcwj-step" {{ block.shopify_attributes }}>
+              <span class="pcwj-dot" aria-hidden="true" data-pcwj-dot></span>
+              {%- if block.settings.label != blank -%}<h3 class="pcwj-label">{{ block.settings.label | escape }}</h3>{%- endif -%}
+              {%- if block.settings.image != blank -%}
+                <div class="pcwj-step-img pcwj-ratio-{{ block.settings.image_ratio }}">
+                  {{ block.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900, 1100', sizes: '(min-width: 768px) 440px, calc(100vw - 68px)', alt: block.settings.image_alt }}
+                </div>
+              {%- endif -%}
+              {%- assign lines = block.settings.bullets | newline_to_br | split: '<br />' -%}
+              <ul class="pcwj-bullets">
+                {%- for line in lines -%}
+                  {%- assign item = line | strip -%}
+                  {%- if item != blank -%}<li class="pcwj-bullet">{{ check_svg }}<span class="pcwj-bullet-text">{{ item | escape }}</span></li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('pcwj-{{ sid }}');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+
+    var steps = root.querySelector('[data-pcwj-steps]');
+    var fill = root.querySelector('[data-pcwj-fill]');
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-pcwj-dot]'));
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ticking = false;
+
+    /* fill starts when the timeline top reaches 70% of the screen and follows the scroll */
+    function update() {
+      ticking = false;
+      if (!steps || !fill) return;
+      var rect = steps.getBoundingClientRect();
+      var progress = reduce ? 1 : Math.max(0, Math.min((window.innerHeight * 0.7 - rect.top) / Math.max(1, rect.height), 1));
+      var fillPx = progress * rect.height;
+      fill.style.height = (progress * 100).toFixed(2) + '%';
+      dots.forEach(function (d) {
+        var r = d.getBoundingClientRect();
+        d.classList.toggle('is-active', fillPx >= r.top - rect.top + r.height / 2);
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+
+    /* "Start my routine" without a link: scroll to the product form on the page */
+    var cta = root.querySelector('[data-pcwj-cta]');
+    if (cta) cta.addEventListener('click', function () {
+      var target = document.querySelector('form[action*="/cart/add"], [data-product-form], .product-form, product-form');
+      if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      else window.location.href = '{{ routes.all_products_collection_url | default: "/collections/all" }}';
+    });
+
+    document.addEventListener('shopify:section:unload', function (e) {
+      if (!e.target.contains(root)) return;
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Ceylon Wellness journey",
+  "tag": "div",
+  "class": "pcwj-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Intro" },
+    { "type": "checkbox", "id": "show_banner", "label": "Show banner", "default": true },
+    { "type": "image_picker", "id": "banner_image", "label": "Banner image", "info": "Wide 2.4:1 image (e.g. 780 x 324). Without an image, a brand-color banner with the text below is shown." },
+    { "type": "text", "id": "banner_alt", "label": "Banner alt text", "default": "Your wellness journey with Pure Ceylon" },
+    { "type": "text", "id": "banner_text", "label": "Banner text (no image)", "default": "Pure Ceylon" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle (brand color)", "default": "Your Wellness" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Journey with Pure Ceylon" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Pure Ceylon is designed to support your daily wellness routine over time. Stay consistent with your softgel, follow your free movement plan, and build healthier habits week by week.</p>" },
+
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Label", "default": "Start My Routine" },
+    { "type": "url", "id": "button_link", "label": "Link", "info": "Leave empty to scroll to the product form on the same page." },
+    { "type": "text", "id": "guarantee_text", "label": "Guarantee line", "default": "90-day money back guarantee" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F7F3ED" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#241B17" },
+    { "type": "color", "id": "brand_color", "label": "Brand (labels, track, dots, checks, subtitle)", "default": "#B87D56" },
+    { "type": "color", "id": "label_text_color", "label": "Label and banner text", "default": "#F7F3ED" },
+    { "type": "color", "id": "track_color", "label": "Inactive track and dots", "default": "#ECE4D8" },
+    { "type": "color", "id": "button_color", "label": "Button", "default": "#8A5436" },
+    { "type": "color", "id": "button_hover_color", "label": "Button hover", "default": "#704229" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#F7F3ED" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "load_fonts", "label": "Load brand fonts (Merriweather + Figtree)", "default": true },
+    { "type": "range", "id": "max_width", "label": "Content width", "min": 800, "max": 1400, "step": 10, "unit": "px", "default": 980 },
+    { "type": "range", "id": "step_image_radius", "label": "Step image corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 8 },
+    { "type": "range", "id": "sticky_offset", "label": "Left column sticky offset", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Timeline step",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Week 1-2: Title" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional, shown under the label)" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        { "type": "select", "id": "image_ratio", "label": "Image shape", "options": [ { "value": "natural", "label": "Original" }, { "value": "wide", "label": "Wide (16:9)" }, { "value": "landscape", "label": "Landscape (4:3)" }, { "value": "square", "label": "Square (1:1)" } ], "default": "wide" },
+        { "type": "textarea", "id": "bullets", "label": "Bullets (one per line)", "info": "Only describe results you can substantiate.", "default": "First point\nSecond point" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ceylon Wellness journey",
+      "blocks": [
+        { "type": "step", "settings": { "label": "Week 1-2: Easy Start", "bullets": "One softgel per day fits easily into your routine\nMany adults notice more stable energy and fewer afternoon crashes\nReduced sugar cravings for some users\nBody begins responding to daily Ceylon cinnamon support" } },
+        { "type": "step", "settings": { "label": "Week 3-4: Daily Balance", "bullets": "Feeling more balanced throughout the day\nLess of the energy ups and downs many experienced before\nDaily routine starts to feel natural and sustainable\nConsistency becomes easier" } },
+        { "type": "step", "settings": { "label": "Week 5-6: Metabolic Support", "bullets": "Most people notice their biggest improvements here\nSupports healthy glucose metabolism already within normal range*\nGreater confidence in daily energy and overall well-being\nBenefits become more noticeable with continued use" } },
+        { "type": "step", "settings": { "label": "Week 7-8+: Long-Term Wellness", "bullets": "Ongoing metabolic and antioxidant support*\nDesigned for consistent, long-term daily use\nFocused on stability, not quick fixes\nResults depend on individual health, diet, and lifestyle" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

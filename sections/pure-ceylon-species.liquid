@@ -1,0 +1,210 @@
+{%- comment -%}
+  Pure Ceylon - Species comparison (Ceylon vs cassia)
+  File: sections/pure-ceylon-species.liquid
+  Colors (measured from the reference): text #2B212A | accent #AF5936 | label panel #F9F5EF | divider #D4C7B7
+  Desktop: centered eyebrow, 2-line heading (2nd line in accent), intro, 900px image (3:2) joined to a cream
+  label panel with two centered columns and a 1px divider, then a centered closing line.
+  Mobile (<=749px): same structure, smaller type, 20px side padding.
+  Clean code: every selector is scoped to #pcsp-{{ section.id }}; no global resets, nothing outside is touched.
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+  assign pt_m = s.padding_top | times: 0.94 | round
+  assign pb_m = s.padding_bottom | times: 0.75 | round
+-%}
+
+{%- if s.load_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Merriweather:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+{%- style -%}
+  #pcsp-{{ sid }} {
+    --pcsp-text: {{ s.text_color }};
+    --pcsp-accent: {{ s.accent_color }};
+    --pcsp-panel: {{ s.panel_color }};
+    --pcsp-line: {{ s.divider_color }};
+    --pcsp-head: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --pcsp-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0 !important; border: 0 !important;
+    padding: {{ s.padding_top }}px 20px {{ s.padding_bottom }}px !important;
+    background: {{ s.section_bg }} !important;
+    color: var(--pcsp-text);
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  #pcsp-{{ sid }}, #pcsp-{{ sid }} *, #pcsp-{{ sid }} *::before, #pcsp-{{ sid }} *::after { box-sizing: border-box; }
+  #pcsp-{{ sid }} .pcsp-wrap { max-width: {{ s.max_width }}px; margin: 0 auto; padding: 0; border: 0 !important; background: none !important; }
+
+  /* Eyebrow */
+  #pcsp-{{ sid }} p.pcsp-eyebrow {
+    margin: 0 !important; padding: 0 !important;
+    font-family: var(--pcsp-body) !important; font-size: 12px !important; line-height: 1.4 !important;
+    font-weight: 500 !important; letter-spacing: .15em !important; text-transform: uppercase !important;
+    color: var(--pcsp-accent) !important; text-align: center !important;
+  }
+
+  /* Heading */
+  #pcsp-{{ sid }} h2.pcsp-heading {
+    margin: 16px auto 0 !important; padding: 0 !important; max-width: 900px;
+    font-family: var(--pcsp-head) !important; font-size: 42px !important; line-height: 1.05 !important;
+    font-weight: 500 !important; letter-spacing: -.01em !important; text-transform: none !important;
+    color: var(--pcsp-text) !important; text-align: center !important;
+  }
+  #pcsp-{{ sid }} h2.pcsp-heading .pcsp-accent { display: block; font-style: normal !important; color: var(--pcsp-accent) !important; }
+
+  /* Intro */
+  #pcsp-{{ sid }} .pcsp-intro {
+    max-width: 660px; margin: 22px auto 0; padding: 0 !important;
+    font-family: var(--pcsp-body); font-size: 18px; line-height: 1.5; font-weight: 400; letter-spacing: .005em;
+    color: var(--pcsp-text);
+  }
+  #pcsp-{{ sid }} .pcsp-intro, #pcsp-{{ sid }} .pcsp-bottom { border: 0 !important; background: none !important; text-transform: none !important; }
+  #pcsp-{{ sid }} .pcsp-intro p, #pcsp-{{ sid }} .pcsp-bottom p { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; text-transform: none !important; text-align: center !important; }
+
+  /* Image + labels frame */
+  #pcsp-{{ sid }} .pcsp-frame {
+    margin: 44px 0 0; padding: 0 !important; overflow: hidden;
+    border-radius: {{ s.radius }}px; border: 0 !important; background: var(--pcsp-panel) !important;
+  }
+  #pcsp-{{ sid }} .pcsp-media { display: block; aspect-ratio: 3 / 2; margin: 0; padding: 0; border: 0 !important; background: var(--pcsp-panel); }
+  #pcsp-{{ sid }} .pcsp-media img, #pcsp-{{ sid }} .pcsp-media svg {
+    display: block; width: 100% !important; height: 100% !important; max-width: none !important;
+    object-fit: cover; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  }
+  #pcsp-{{ sid }} .pcsp-labels {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin: 0; padding: 25px 28px 28px; border: 0 !important; background: var(--pcsp-panel) !important;
+  }
+  #pcsp-{{ sid }} .pcsp-col { min-width: 0; margin: 0; padding: 8px 16px 0; border: 0 !important; background: none !important; }
+  #pcsp-{{ sid }} .pcsp-col + .pcsp-col { border-left: 1px solid var(--pcsp-line) !important; }
+  #pcsp-{{ sid }} .pcsp-col-eyebrow {
+    display: block; margin: 0; padding: 0;
+    font-family: var(--pcsp-body); font-size: 10px; line-height: 1.4; font-weight: 400; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--pcsp-accent);
+  }
+  #pcsp-{{ sid }} h3.pcsp-col-title {
+    margin: 11px 0 0 !important; padding: 0 !important;
+    font-family: var(--pcsp-head) !important; font-size: 25px !important; line-height: 1.15 !important;
+    font-weight: 400 !important; letter-spacing: -.01em !important; text-transform: none !important;
+    color: var(--pcsp-text) !important; text-align: center !important;
+  }
+  #pcsp-{{ sid }} p.pcsp-col-text {
+    margin: 7px 0 0 !important; padding: 0 !important;
+    font-family: var(--pcsp-body) !important; font-size: 15px !important; line-height: 1.4 !important;
+    font-weight: 400 !important; letter-spacing: .02em !important; text-transform: none !important;
+    color: var(--pcsp-text) !important; text-align: center !important;
+  }
+  #pcsp-{{ sid }} .pcsp-col-text i, #pcsp-{{ sid }} .pcsp-col-text em { font-style: italic; }
+
+  /* Closing line */
+  #pcsp-{{ sid }} .pcsp-bottom {
+    margin: 26px auto 0; padding: 0 !important;
+    font-family: var(--pcsp-body); font-size: 18px; line-height: 1.5; font-weight: 400; letter-spacing: .01em;
+    color: var(--pcsp-text);
+  }
+  #pcsp-{{ sid }} .pcsp-bottom strong, #pcsp-{{ sid }} .pcsp-bottom b { font-weight: 700 !important; color: inherit !important; }
+  #pcsp-{{ sid }} .pcsp-intro strong, #pcsp-{{ sid }} .pcsp-intro em, #pcsp-{{ sid }} .pcsp-intro a { color: inherit !important; }
+
+  @media (max-width: 749px) {
+    #pcsp-{{ sid }} { padding: {{ pt_m }}px 20px {{ pb_m }}px !important; }
+    #pcsp-{{ sid }} p.pcsp-eyebrow { font-size: 9px !important; letter-spacing: .12em !important; }
+    #pcsp-{{ sid }} h2.pcsp-heading { margin-top: 15px !important; font-size: 33px !important; max-width: 330px; }
+    #pcsp-{{ sid }} .pcsp-intro { margin-top: 15px; font-size: 14px; }
+    #pcsp-{{ sid }} .pcsp-frame { margin-top: 22px; }
+    #pcsp-{{ sid }} .pcsp-labels { padding: 17px 8px 17px; }
+    #pcsp-{{ sid }} .pcsp-col { padding: 0 6px; }
+    #pcsp-{{ sid }} .pcsp-col-eyebrow { font-size: 6.5px; letter-spacing: .08em; }
+    #pcsp-{{ sid }} h3.pcsp-col-title { margin-top: 14px !important; font-size: 22px !important; }
+    #pcsp-{{ sid }} p.pcsp-col-text { margin-top: 8px !important; font-size: 10.5px !important; line-height: 1.38 !important; }
+    #pcsp-{{ sid }} .pcsp-bottom { margin-top: 18px; font-size: 15px; line-height: 1.4; }
+  }
+{%- endstyle -%}
+
+<section id="pcsp-{{ sid }}" class="pcsp">
+  <div class="pcsp-wrap">
+    {%- if s.eyebrow != blank -%}<p class="pcsp-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    {%- if s.heading != blank or s.heading_accent != blank -%}
+      <h2 class="pcsp-heading">{{ s.heading | escape }}{% if s.heading_accent != blank %} <span class="pcsp-accent">{{ s.heading_accent | escape }}</span>{% endif %}</h2>
+    {%- endif -%}
+    {%- if s.intro != blank -%}<div class="pcsp-intro">{{ s.intro }}</div>{%- endif -%}
+
+    <div class="pcsp-frame">
+      <div class="pcsp-media">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200, 1500, 1800', sizes: '(min-width: 950px) 900px, calc(100vw - 40px)', alt: s.image_alt }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag }}
+        {%- endif -%}
+      </div>
+      <div class="pcsp-labels">
+        <div class="pcsp-col">
+          {%- if s.left_eyebrow != blank -%}<span class="pcsp-col-eyebrow">{{ s.left_eyebrow | escape }}</span>{%- endif -%}
+          {%- if s.left_title != blank -%}<h3 class="pcsp-col-title">{{ s.left_title | escape }}</h3>{%- endif -%}
+          <p class="pcsp-col-text">{% if s.left_line_1 != blank %}<i>{{ s.left_line_1 | escape }}</i>{% endif %}{% if s.left_line_1 != blank and s.left_line_2 != blank %}<br>{% endif %}{{ s.left_line_2 | escape }}</p>
+        </div>
+        <div class="pcsp-col">
+          {%- if s.right_eyebrow != blank -%}<span class="pcsp-col-eyebrow">{{ s.right_eyebrow | escape }}</span>{%- endif -%}
+          {%- if s.right_title != blank -%}<h3 class="pcsp-col-title">{{ s.right_title | escape }}</h3>{%- endif -%}
+          <p class="pcsp-col-text">{{ s.right_line_1 | escape }}{% if s.right_line_1 != blank and s.right_line_2 != blank %}<br>{% endif %}{{ s.right_line_2 | escape }}</p>
+        </div>
+      </div>
+    </div>
+
+    {%- if s.bottom_text != blank -%}<div class="pcsp-bottom">{{ s.bottom_text }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pure Ceylon \u2013 Species",
+  "tag": "div",
+  "class": "pcsp-section",
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Peace of mind starts with the right kind" },
+    { "type": "text", "id": "heading", "label": "Heading line 1", "default": "Choose your daily cinnamon" },
+    { "type": "text", "id": "heading_accent", "label": "Heading line 2 (accent color)", "default": "with confidence." },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>For a habit you plan to keep, the kind of cinnamon matters. True Ceylon is naturally low in coumarin, a compound found at much higher levels in cassia.</p>" },
+
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Comparison image", "info": "3:2 landscape (e.g. 1536 x 1024): Ceylon on the left, cassia on the right." },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Fine, papery Ceylon cinnamon layers beside thick cassia bark rolls" },
+
+    { "type": "header", "content": "Left label" },
+    { "type": "text", "id": "left_eyebrow", "label": "Eyebrow", "default": "The Pure Ceylon choice" },
+    { "type": "text", "id": "left_title", "label": "Title", "default": "True Ceylon" },
+    { "type": "text", "id": "left_line_1", "label": "Line 1 (italic)", "default": "Cinnamomum verum" },
+    { "type": "text", "id": "left_line_2", "label": "Line 2", "default": "The true Ceylon species" },
+
+    { "type": "header", "content": "Right label" },
+    { "type": "text", "id": "right_eyebrow", "label": "Eyebrow", "default": "Common grocery cinnamon" },
+    { "type": "text", "id": "right_title", "label": "Title", "default": "Cassia" },
+    { "type": "text", "id": "right_line_1", "label": "Line 1", "default": "Common grocery cinnamon" },
+    { "type": "text", "id": "right_line_2", "label": "Line 2", "default": "A different cinnamon family" },
+
+    { "type": "header", "content": "Closing line" },
+    { "type": "richtext", "id": "bottom_text", "label": "Text", "info": "Bold text renders bold.", "default": "<p>Pure Ceylon names <strong>the species right on the label.</strong> One less thing to second-guess.</p>" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "section_bg", "label": "Section background", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2B212A" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#AF5936" },
+    { "type": "color", "id": "panel_color", "label": "Label panel", "default": "#F9F5EF" },
+    { "type": "color", "id": "divider_color", "label": "Divider", "default": "#D4C7B7" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "load_fonts", "label": "Load brand fonts (Merriweather + Figtree)", "default": true },
+    { "type": "range", "id": "max_width", "label": "Content width", "min": 600, "max": 1200, "step": 10, "unit": "px", "default": 900 },
+    { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 32, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 48 }
+  ],
+  "presets": [
+    { "name": "Pure Ceylon \u2013 Species" }
+  ]
+}
+{% endschema %}
