@@ -42,7 +42,6 @@
         },
         "price": {
           "type": "price",
-          "disabled": true,
           "settings": {
             "show_tax_included": false,
             "show_shipping_policy": false,
@@ -311,13 +310,13 @@
         "play_label": "Play film",
         "show_cue": true,
         "cue_text": "Scroll to explore",
-        "dark_color": "#1F110C",
-        "mobile_bg": "#1F1721",
+        "dark_color": "#1f110c",
+        "mobile_bg": "#1f1721",
         "shade_opacity": 85,
         "mobile_shade": 0,
-        "text_color": "#FFFCF8",
-        "eyebrow_color": "#E6B495",
-        "bar_color": "#DCA882",
+        "text_color": "#fffcf8",
+        "eyebrow_color": "#e6b495",
+        "bar_color": "#dca882",
         "load_fonts": true,
         "desktop_height": 100,
         "media_position": "center center"
